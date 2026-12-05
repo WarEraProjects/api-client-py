@@ -1,0 +1,35 @@
+{
+ "procedure": "tournamentTeam.getById",
+ "input": {
+  "tournamentTeamId": "6b1300ce7da99c08dc45fbe1"
+ },
+ "response": {
+  "_id": "6b1300ce7da99c08dc45fbe1",
+  "tournament": "6b0cbc85f81afd59ff9cfba0",
+  "number": 1,
+  "countries": [
+   "6873d0ea1758b40e712b5f3a",
+   "6813b6d446e731854c7ac7b2",
+   "6813b6d446e731854c7ac7fb"
+  ],
+  "mus": [],
+  "users": [],
+  "participants": [
+   "6821815078d7280250d1d9e1",
+   "6842843ed0e381ccda5746ec",
+   "685d86e6a4eebc64d9f8f725"
+  ],
+  "colorScheme": "lime",
+  "estimatedUsers": 64853,
+  "status": "active",
+  "totalDamage": 29311342,
+  "damageByEntity": {
+   "6813b6d446e731854c7ac7a4": 2876739,
+   "691cd68b92948e91cb5d9768": 91009,
+   "69bfeca032fb887b699d98be": 258570
+  },
+  "createdAt": "2026-12-04T18:05:02.115Z",
+  "updatedAt": "2026-12-05T05:03:17.400Z",
+  "__v": 0
+ }
+}

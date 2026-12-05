@@ -4,15 +4,16 @@ import typing
 from collections.abc import AsyncIterator
 
 from ..models.common import CursorPage
-from ..models.military_unit import MilitaryUnit
-from ._base import BaseResource
+from ..models.military_unit import MilitaryUnit, MuReputationBuyStatus
+from ._base import PaginatedResource
 
 
-class MUResource(BaseResource):
+class MUResource(PaginatedResource):
     """
     Endpoints:
       • mu.getById
-      • mu.getManyPaginated  (cursor-paginated)
+      • mu.getManyPaginated  (also backs get_by_country)  (cursor-paginated)
+      • mu.getReputationBuyStatus
     """
 
     async def get(self, mu_id: str) -> MilitaryUnit:
@@ -24,7 +25,7 @@ class MUResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         member_id: str | None = None,
         user_id: str | None = None,
@@ -38,7 +39,7 @@ class MUResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         member_id: str | None = None,
         user_id: str | None = None,
@@ -51,7 +52,7 @@ class MUResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         member_id: str | None = None,
         user_id: str | None = None,
@@ -69,25 +70,15 @@ class MUResource(BaseResource):
             search:     Text search across MU names.
         """
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_paginated,
                 max_pages=max_pages,
                 cursor_end=cursor_end,
-                **{
-                    k: v
-                    for k, v in locals().items()
-                    if k
-                    not in (
-                        "self",
-                        "auto_paginate",
-                        "auto_items",
-                        "max_pages",
-                        "cursor_end",
-                        "kwargs",
-                    )
-                },
+                limit=limit,
+                cursor=cursor,
+                member_id=member_id,
+                user_id=user_id,
+                search=search,
             )
 
         raw = await self._get(
@@ -108,29 +99,21 @@ class MUResource(BaseResource):
         results = await asyncio.gather(*futs, return_exceptions=True)
         return [r if not isinstance(r, BaseException) else None for r in results]
 
-    async def collect_all(self, **kwargs: typing.Any) -> list[MilitaryUnit]:
-        """Fetch all items across all pages concurrently using parallel time-slicing."""
-        import warnings
+    async def get_by_country(self, country_id: str) -> list[MilitaryUnit]:
+        """
+        Every military unit based in ``country_id``.
 
-        warnings.warn(
-            "`collect_all()` is deprecated. Use `get_paginated(auto_items=True)` directly.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        from .._pagination import parallel_collect_all
+        The API has no country filter for MUs (``mu.getManyPaginated`` ignores
+        ``countryId``), so this pages through all MUs, 100 per request (the server max),
+        and filters on :attr:`MilitaryUnit.country_id`. About 20 requests for 2,000 MUs.
+        """
+        return [
+            mu
+            async for mu in await self.get_paginated(auto_items=True)
+            if mu.country_id == country_id
+        ]
 
-        fetch_fn = (
-            getattr(self, "get_paginated", None)
-            or getattr(self, "get_many", None)
-            or getattr(self, "get_all", None)
-        )
-        if fetch_fn is None:
-            raise NotImplementedError("Pagination not supported on this resource")
-
-        return await parallel_collect_all(
-            fetch_fn,
-            oldest_date=kwargs.pop("oldest_date", None),
-            time_slice_days=kwargs.pop("time_slice_days", 0.2),
-            concurrency=kwargs.pop("concurrency", 500),
-            **kwargs,
-        )
+    async def get_reputation_buy_status(self, mu_id: str) -> MuReputationBuyStatus:
+        """Get whether an MU can buy mercenary reputation now, and at what cost."""
+        raw = await self._get("mu.getReputationBuyStatus", muId=mu_id)
+        return MuReputationBuyStatus.model_validate(raw)

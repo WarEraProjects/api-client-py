@@ -1,0 +1,11 @@
+{
+ "procedure": "search.searchUsers",
+ "input": {
+  "searchText": "war"
+ },
+ "response": [
+  "69d3f702238d99b4897c11b9",
+  "6a6681cdbabbe2e9699d7738",
+  "69761f39693b0f7fe8a222bd"
+ ]
+}

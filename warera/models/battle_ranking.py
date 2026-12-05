@@ -18,3 +18,19 @@ class BattleRankingEntry(WareraModel):
     )
     value: float | None = None  # damage / points / money depending on dataType
     side: str | None = None  # "attacker" | "defender"
+
+
+class SideAmounts(WareraModel):
+    """A value per battle side."""
+
+    attacker: float | None = None
+    defender: float | None = None
+
+
+class PrivateMercenaryDamage(WareraModel):
+    """Private mercenary damage per side (battleRanking.getPrivateMercenaryDamage)."""
+
+    attacker: float | None = None
+    defender: float | None = None
+    ground: SideAmounts | None = None
+    money: SideAmounts | None = None

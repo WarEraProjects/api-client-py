@@ -1,0 +1,25 @@
+{
+ "procedure": "upgrade.getUpgradeByTypeAndEntity",
+ "input": {
+  "upgradeType": "bunker",
+  "regionId": "6813b7039403bc4170a5d68a"
+ },
+ "response": {
+  "_id": "69b84d7fe94a969626d5cdd1",
+  "region": "6813b7039403bc4170a5d68a",
+  "upgradeType": "bunker",
+  "level": 5,
+  "status": "disabled",
+  "lastUpgradeAt": "2026-08-20T08:56:00.039Z",
+  "investedMoney": 0,
+  "investedConcrete": 0,
+  "investedSteel": 2000,
+  "dependantUsersCount": 0,
+  "createdAt": "2026-03-16T18:35:43.274Z",
+  "updatedAt": "2026-11-11T19:04:01.838Z",
+  "__v": 0,
+  "statusChangedAt": "2026-11-11T19:04:01.838Z",
+  "willBeActiveAt": "2026-11-10T00:59:59.999Z",
+  "lastDowngradeAt": "2026-04-13T08:14:57.268Z"
+ }
+}

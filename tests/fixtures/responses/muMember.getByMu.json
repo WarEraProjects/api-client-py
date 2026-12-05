@@ -1,0 +1,22 @@
+{
+ "procedure": "muMember.getByMu",
+ "input": {
+  "muId": "6b1390a9439b258d0eabeb39"
+ },
+ "response": [
+  {
+   "_id": "6b1390a9439b258d0eabeb46",
+   "mu": "6b1390a9439b258d0eabeb39",
+   "user": "6af7524baeabc5cba770e47d",
+   "totalDamagesCount": 0,
+   "monthlyDamagesCount": 0,
+   "weeklyDamagesCount": 0,
+   "totalHelpCount": 0,
+   "monthlyHelpCount": 0,
+   "weeklyHelpCount": 0,
+   "createdAt": "2026-12-05T04:18:49.711Z",
+   "updatedAt": "2026-12-05T04:18:49.711Z",
+   "__v": 0
+  }
+ ]
+}

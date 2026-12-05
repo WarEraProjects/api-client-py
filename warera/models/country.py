@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+from pydantic import Field
+
 from .common import WareraModel
+from .region import RegionIncome
 from .user import RankingDetail
 
 
 class CountryTaxes(WareraModel):
     income: float | None = None
     market: float | None = None
+    manager: float | None = None
     self_work: float | None = None
 
 
@@ -14,6 +18,9 @@ class CountryUnrest(WareraModel):
     bar: float | None = None
     bar_max: float | None = None
     last_contribution_at: str | None = None
+    # Only returned by country.getUnrestData:
+    is_full: bool | None = None
+    is_on_revolution_cooldown: bool | None = None
 
 
 class CountryStrategicResourceMap(WareraModel):
@@ -30,6 +37,8 @@ class CountryStrategicResourceMap(WareraModel):
 class CountryStrategicBonuses(WareraModel):
     production_percent: float | None = None
     development_percent: float | None = None
+    skills: dict[str, float] | None = None
+    """Bonus by skill code (``energy``, ``precision``, ``lootChance``, ...)."""
 
 
 class CountryStrategicResources(WareraModel):
@@ -49,7 +58,15 @@ class CountryRankings(WareraModel):
     country_production_bonus: RankingDetail | None = None
 
 
+class CountryDates(WareraModel):
+    gov_type_changed_at: str | None = None
+    last_alliance_left_at: str | None = None
+
+
 class Country(WareraModel):
+    gov_type: str | None = None
+    dates: CountryDates | None = None
+    income: RegionIncome | None = None
     name: str | None = None
     code: str | None = None
     money: float | None = None
@@ -81,3 +98,13 @@ class Country(WareraModel):
     rankings: CountryRankings | None = None
     created_at: str | None = None
     updated_at: str | None = None
+
+
+class StrategicResourceBonuses(WareraModel):
+    """Strategic resources held by an alliance (or a lone country) and the bonuses they give."""
+
+    alliance_id: str | None = None
+    """Absent for a country outside every alliance."""
+    country_ids: list[str] = Field(default_factory=list)
+    region_ids: CountryStrategicResourceMap | None = None
+    bonuses: CountryStrategicBonuses | None = None

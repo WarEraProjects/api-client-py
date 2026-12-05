@@ -1,0 +1,39 @@
+{
+ "procedure": "itemTrading.getItemTrading",
+ "input": {
+  "itemCode": "bread"
+ },
+ "response": {
+  "_id": "6813b74b26a5eec125e18cda",
+  "itemCode": "bread",
+  "minPrice": 2,
+  "maxPrice": 20,
+  "values": [
+   {
+    "valueAt": "2026-11-06",
+    "avgValue": 1.6146183594969026,
+    "totalValue": 46593.04200000212,
+    "totalQuantity": 28857,
+    "transactionsCount": 8974
+   },
+   {
+    "valueAt": "2026-11-07",
+    "avgValue": 1.582399222654016,
+    "totalValue": 39898.61399999836,
+    "totalQuantity": 25214,
+    "transactionsCount": 8618
+   },
+   {
+    "valueAt": "2026-11-08",
+    "avgValue": 1.5618469591225723,
+    "totalValue": 46995.9749999982,
+    "totalQuantity": 30090,
+    "transactionsCount": 8328
+   }
+  ],
+  "sellOrders": [],
+  "buyOrders": [],
+  "__v": 0,
+  "currentValue": 1.5009747235387345
+ }
+}

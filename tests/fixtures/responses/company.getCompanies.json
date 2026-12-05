@@ -1,0 +1,12 @@
+{
+ "procedure": "company.getCompanies",
+ "input": {
+  "userId": "6b1378446fb909c72ed79ab8",
+  "perPage": 5
+ },
+ "response": {
+  "items": [
+   "6b1378446fb909c72ed79ace"
+  ]
+ }
+}

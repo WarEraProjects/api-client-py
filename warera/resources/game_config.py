@@ -9,6 +9,7 @@ class GameConfigResource(BaseResource):
     Endpoints:
       • gameConfig.getDates
       • gameConfig.getGameConfig
+      • gameConfig.getMaxBountyRate
     """
 
     async def get_dates(self) -> GameDates:
@@ -20,3 +21,10 @@ class GameConfigResource(BaseResource):
         """Get the full static game configuration (items, resources, industries, etc.)."""
         raw = await self._get_swr("gameConfig.getGameConfig", ttl_seconds=3600)
         return GameConfig.model_validate(raw)
+
+    async def get_max_bounty_rate(self) -> float:
+        """Get the maximum bounty rate."""
+        raw = await self._get("gameConfig.getMaxBountyRate")
+        if raw is None:
+            return 0.0
+        return float(raw)

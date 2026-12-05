@@ -1215,6 +1215,7 @@ class GameConfig(WareraModel):
 
 class GameDates(WareraModel):
     next_day_at: str | None = Field(default=None, alias="nextDayAt")
+    monthly_mission_regen_at: str | None = None
     next_regen_at: str | None = Field(default=None, alias="nextRegenAt")
     previous_day_at: str | None = Field(default=None, alias="previousDayAt")
     next_congress_elections_at: str | None = Field(default=None, alias="nextCongressElectionsAt")

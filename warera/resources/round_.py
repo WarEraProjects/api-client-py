@@ -17,16 +17,23 @@ class RoundResource(BaseResource):
         return Round.model_validate(raw)
 
     async def get_last_hits(self, round_id: str) -> list[Hit]:
-        """Get the most recent hits in a battle round."""
+        """
+        Get the most recent hits in a battle round, newest first.
+
+        The API groups hits by side (``{attacker: [...], defender: [...]}``); they are
+        merged here and each :class:`Hit` carries its ``side``.
+        """
         raw = await self._get("round.getLastHits", roundId=round_id)
-        if isinstance(raw, list):
+        if isinstance(raw, list):  # legacy flat shape
             return [Hit.model_validate(h) for h in raw]
+        hits: list[Hit] = []
         if isinstance(raw, dict):
-            raw_items = raw.get("items", raw.get("data", []))
-            items = raw_items if isinstance(raw_items, list) else []
-        else:
-            items = []
-        return [Hit.model_validate(h) for h in items]
+            for side in ("attacker", "defender"):
+                for h in raw.get(side) or []:
+                    if isinstance(h, dict):
+                        hits.append(Hit.model_validate({**h, "side": side}))
+        hits.sort(key=lambda h: h.hit_at or "", reverse=True)
+        return hits
 
     async def get_many(self, round_ids: list[str]) -> list[Round | None]:
         """Fetch multiple rounds by ID concurrently using the auto-batcher."""

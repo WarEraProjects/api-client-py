@@ -1,0 +1,7 @@
+{
+ "procedure": "employeeEvent.getHistory",
+ "input": {
+  "employeeId": "6adf6c1ba94f21983414f483"
+ },
+ "response": []
+}

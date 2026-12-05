@@ -49,7 +49,12 @@ def get_pydantic_models_from_type(t: Any, seen: set[Any] | None = None) -> set[t
 def clean_type_str(t: Any) -> str:
     # simplify type hints for display
     s = str(t)
-    s = s.replace("typing.", "").replace("warera.resources.", "").replace("warera.models.", "").replace("warera._enums.", "")
+    s = (
+        s.replace("typing.", "")
+        .replace("warera.resources.", "")
+        .replace("warera.models.", "")
+        .replace("warera._enums.", "")
+    )
     s = re.sub(r"<class '([^']+)'>", r"\1", s)
     s = s.replace(" | None", "").replace("None | ", "")
     s = s.replace("|", "&#124;")
@@ -59,7 +64,12 @@ def clean_type_str(t: Any) -> str:
 def format_type_with_link(t: str) -> str:
     def repl(m: re.Match[str]) -> str:
         word = m.group(0)
-        if len(word) > 1 and word[0].isupper() and any(c.islower() for c in word[1:]) and word not in ["Any", "None", "Optional"]:
+        if (
+            len(word) > 1
+            and word[0].isupper()
+            and any(c.islower() for c in word[1:])
+            and word not in ["Any", "None", "Optional"]
+        ):
             return f'<a href="#{word.lower()}">{word}</a>'
         return word
 
@@ -147,7 +157,11 @@ def generate_method_markdown(method_name: str, method: Any, resource_name: str) 
         for name, param in sig.parameters.items():
             if name == "self":
                 continue
-            ptype = clean_type_str(param.annotation) if param.annotation != inspect.Parameter.empty else "Any"
+            ptype = (
+                clean_type_str(param.annotation)
+                if param.annotation != inspect.Parameter.empty
+                else "Any"
+            )
             pdef = param.default if param.default != inspect.Parameter.empty else "*Required*"
             pdef_str = f"`{pdef}`" if pdef != "*Required*" else pdef
             ptype_formatted = format_type_with_link(ptype)
@@ -239,9 +253,7 @@ def run() -> None:
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(md)
 
-        api_ref_lines.append(
-            f"- [`client.{name}`]({page_slug}.md) - {res.__class__.__name__}"
-        )
+        api_ref_lines.append(f"- [`client.{name}`]({page_slug}.md) - {res.__class__.__name__}")
 
     print("Generating reference/index.md...")
     with open(os.path.join(REFERENCE_DIR, "index.md"), "w", encoding="utf-8") as f:

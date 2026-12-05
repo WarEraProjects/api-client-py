@@ -68,5 +68,8 @@ class TournamentTeam(WareraModel):
     color_scheme: str | None = None
     estimated_users: int | None = None
     status: str | None = None
+    total_damage: float | None = None
+    # Damage dealt per entity id (country / MU / user).
+    damage_by_entity: dict[str, float] = Field(default_factory=dict)
     created_at: str | None = None
     updated_at: str | None = None

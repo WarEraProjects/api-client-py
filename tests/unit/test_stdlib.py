@@ -143,35 +143,9 @@ def run(coro):
 
 
 class TestEnums(unittest.TestCase):
-    def test_article_type_values(self):
-        expected = {
-            "daily",
-            "weekly",
-            "top",
-            "my",
-            "subscriptions",
-            "last",
-            "country",
-            "mu",
-            "user",
-        }
-        self.assertEqual({e.value for e in ArticleType}, expected)
-
     def test_battle_filter_values(self):
         self.assertIn("yourCountry", [e.value for e in BattleFilter])
         self.assertIn("yourEnemies", [e.value for e in BattleFilter])
-
-    def test_ranking_type_has_34_values(self):
-        self.assertEqual(len(RankingType), 34)
-
-    def test_event_type_has_26_values(self):
-        self.assertEqual(len(EventType), 26)
-        values = {e.value for e in EventType}
-        self.assertIn("allianceMemberJoined", values)
-        self.assertIn("allianceMemberLeft", values)
-        self.assertIn("allianceMemberExcluded", values)
-        self.assertIn("defensivePactFormed", values)
-        self.assertIn("defensivePactBroken", values)
 
     def test_transaction_type_values(self):
         values = {e.value for e in TransactionType}
@@ -621,29 +595,6 @@ class TestCountryResourceLogic(unittest.TestCase):
         self.assertIsNone(found)
 
 
-class TestWorkerResourceLogic(unittest.TestCase):
-    def _resource(self, return_value):
-        from warera.resources.worker import WorkerResource  # noqa: PLC0415
-
-        http = mock.MagicMock()
-        http.get = mock.AsyncMock(return_value=return_value)
-        http.get_swr = mock.AsyncMock(return_value=return_value)
-        return WorkerResource(http)
-
-    def test_get_total_count_from_dict(self):
-        raw = {"total": 42}
-        result = run(self._resource(raw).get_total_count("u1"))
-        self.assertEqual(result, 42)
-
-    def test_get_total_count_from_int(self):
-        result = run(self._resource(17).get_total_count("u1"))
-        self.assertEqual(result, 17)
-
-    def test_get_total_count_fallback_zero(self):
-        result = run(self._resource({}).get_total_count("u1"))
-        self.assertEqual(result, 0)
-
-
 class TestUpgradeResourceValidation(unittest.TestCase):
     def _resource(self, return_value=None):
         from warera.resources.upgrade import UpgradeResource  # noqa: PLC0415
@@ -703,9 +654,9 @@ class TestClientAssembly(unittest.TestCase):
         with mock.patch("warera.client.HttpSession", return_value=fake_http):
             client = WareraClient(api_key="test")
 
-        import warera
+        from warera.client import resource_classes  # noqa: PLC0415
 
-        for attr in warera._RESOURCE_NAMES:
+        for attr in resource_classes():
             self.assertTrue(hasattr(client, attr), f"Missing resource: {attr}")
 
     def test_batch_returns_batch_session(self):

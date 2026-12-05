@@ -1,0 +1,12 @@
+{
+ "procedure": "rankingSnapshot.getPreviousRanks",
+ "input": {
+  "rankingType": "userDamages",
+  "entityIds": [
+   "6a762d9a9b7e078fa64c5782"
+  ]
+ },
+ "response": {
+  "6a762d9a9b7e078fa64c5782": 6952
+ }
+}

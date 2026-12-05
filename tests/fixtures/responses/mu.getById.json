@@ -1,0 +1,44 @@
+{
+ "procedure": "mu.getById",
+ "input": {
+  "muId": "6b1390a9439b258d0eabeb39"
+ },
+ "response": {
+  "_id": "6b1390a9439b258d0eabeb39",
+  "user": "6af7524baeabc5cba770e47d",
+  "region": "696a81f5882256e1db118212",
+  "country": "6813b6d546e731854c7ac848",
+  "name": "Reconnaissance Corps",
+  "members": [
+   "6af7524baeabc5cba770e47d"
+  ],
+  "roles": {
+   "managers": [
+    "6af7524baeabc5cba770e47d"
+   ],
+   "commanders": [
+    "6af7524baeabc5cba770e47d"
+   ]
+  },
+  "leveling": {
+   "level": 1,
+   "monthlyDamages": 0
+  },
+  "mercenaryReputation": 0,
+  "createdAt": "2026-12-05T04:18:49.698Z",
+  "updatedAt": "2026-12-05T05:01:39.145Z",
+  "__v": 0,
+  "activeUpgradeLevels": {
+   "dormitories": 1
+  },
+  "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b1390a9439b258d0eabeb39-1796444953825-joxxscl1.jpg",
+  "lastAnnouncementAt": "2026-12-05T04:30:11.222Z",
+  "rankings": {
+   "muWealth": {
+    "value": 0,
+    "rank": 1841,
+    "tier": "bronze"
+   }
+  }
+ }
+}

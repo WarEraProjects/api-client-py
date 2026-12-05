@@ -6,10 +6,10 @@ from collections.abc import AsyncIterator
 from .._enums import EventType
 from ..models.common import CursorPage
 from ..models.event import Event
-from ._base import BaseResource
+from ._base import PaginatedResource
 
 
-class EventResource(BaseResource):
+class EventResource(PaginatedResource):
     """
     Endpoints:
       • event.getEventsPaginated  (cursor-paginated)
@@ -19,7 +19,7 @@ class EventResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         country_id: str | None = None,
         event_types: list[EventType | str] | None = None,
@@ -32,7 +32,7 @@ class EventResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         country_id: str | None = None,
         event_types: list[EventType | str] | None = None,
@@ -44,7 +44,7 @@ class EventResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         country_id: str | None = None,
         event_types: list[EventType | str] | None = None,
@@ -54,25 +54,14 @@ class EventResource(BaseResource):
     ) -> CursorPage[Event] | AsyncIterator[Event]:
         """Get game events, optionally filtered by country and/or event type."""
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_paginated,
                 max_pages=max_pages,
                 cursor_end=cursor_end,
-                **{
-                    k: v
-                    for k, v in locals().items()
-                    if k
-                    not in (
-                        "self",
-                        "auto_paginate",
-                        "auto_items",
-                        "max_pages",
-                        "cursor_end",
-                        "kwargs",
-                    )
-                },
+                limit=limit,
+                cursor=cursor,
+                country_id=country_id,
+                event_types=event_types,
             )
 
         raw = await self._get(
@@ -83,30 +72,3 @@ class EventResource(BaseResource):
             eventTypes=event_types,
         )
         return CursorPage.from_raw(raw, Event)
-
-    async def collect_all(self, **kwargs: typing.Any) -> list[Event]:
-        """Fetch all items across all pages concurrently using parallel time-slicing."""
-        import warnings
-
-        warnings.warn(
-            "`collect_all()` is deprecated. Use `get_paginated(auto_items=True)` directly.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        from .._pagination import parallel_collect_all
-
-        fetch_fn = (
-            getattr(self, "get_paginated", None)
-            or getattr(self, "get_many", None)
-            or getattr(self, "get_all", None)
-        )
-        if fetch_fn is None:
-            raise NotImplementedError("Pagination not supported on this resource")
-
-        return await parallel_collect_all(
-            fetch_fn,
-            oldest_date=kwargs.pop("oldest_date", None),
-            time_slice_days=kwargs.pop("time_slice_days", 0.2),
-            concurrency=kwargs.pop("concurrency", 500),
-            **kwargs,
-        )

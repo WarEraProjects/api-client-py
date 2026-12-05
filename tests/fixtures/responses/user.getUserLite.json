@@ -1,0 +1,48 @@
+{
+ "procedure": "user.getUserLite",
+ "input": {
+  "userId": "6b1378446fb909c72ed79ab8"
+ },
+ "response": {
+  "_id": "6b1378446fb909c72ed79ab8",
+  "username": "EdmanLaraLocochon",
+  "country": "6813b6d546e731854c7ac85c",
+  "dates": {
+   "lastConnectionAt": "2026-12-05T02:41:55.111Z",
+   "lastNotificationsCheckAt": "2026-12-05T02:34:44.200Z",
+   "lastCountryMessageCheckAt": "2026-12-05T02:34:44.200Z",
+   "lastGlobalMessageCheckAt": "2026-12-05T02:34:44.200Z",
+   "lastEventsCheckAt": "2026-12-05T02:34:44.200Z",
+   "lastDailyCalendarClaimedAt": "2026-12-05T02:36:07.142Z",
+   "lastWorkAt": "2026-12-05T02:43:42.901Z"
+  },
+  "leveling": {
+   "level": 1,
+   "xp": 10,
+   "totalXp": 10,
+   "dailyXpLeft": 100,
+   "availableSkillPoints": 4,
+   "spentSkillPoints": 0,
+   "totalSkillPoints": 4,
+   "freeReset": 2,
+   "prestige": 0,
+   "prestigeLevel": 0
+  },
+  "isActive": true,
+  "militaryRank": 1,
+  "createdAt": "2026-12-05T02:34:44.202Z",
+  "stats": {},
+  "rankings": {
+   "userWealth": {
+    "value": 561.422,
+    "rank": 24985,
+    "tier": "bronze"
+   },
+   "userLevel": {
+    "value": 10,
+    "rank": 26292,
+    "tier": "bronze"
+   }
+  }
+ }
+}

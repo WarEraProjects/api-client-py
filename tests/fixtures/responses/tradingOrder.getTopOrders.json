@@ -1,0 +1,74 @@
+{
+ "procedure": "tradingOrder.getTopOrders",
+ "input": {
+  "itemCode": "bread",
+  "limit": 3
+ },
+ "response": {
+  "buyOrders": [
+   {
+    "_id": "6b135d3cb5a4d84703d15608",
+    "user": "6a7640523cd32df786c4cc42",
+    "itemCode": "bread",
+    "quantity": 311,
+    "price": 1.497,
+    "offerAt": "2026-12-05T00:39:24.798Z",
+    "type": "buy",
+    "__v": 0
+   },
+   {
+    "_id": "6b130dcea8aecbc8f1f112f3",
+    "user": "688e2575779d04817c1d08a6",
+    "itemCode": "bread",
+    "quantity": 420,
+    "price": 1.496,
+    "offerAt": "2026-12-04T19:00:30.959Z",
+    "type": "buy",
+    "__v": 0
+   },
+   {
+    "_id": "6b1317e5197c7a90a592d305",
+    "user": "69df604874e82e4c54606671",
+    "itemCode": "bread",
+    "quantity": 1000,
+    "price": 1.496,
+    "offerAt": "2026-12-04T19:43:33.589Z",
+    "type": "buy",
+    "__v": 0
+   }
+  ],
+  "sellOrders": [
+   {
+    "_id": "6b138c7704df21e3fc7a5bda",
+    "user": "69ae362f445e36e405fcc236",
+    "itemCode": "bread",
+    "quantity": 1,
+    "price": 1.504,
+    "offerAt": "2026-12-05T04:00:55.567Z",
+    "type": "sell",
+    "__v": 0
+   },
+   {
+    "_id": "6b136ae157bc80c8fee1a532",
+    "user": "698b6865dfbe6deaf757ff6f",
+    "mu": "69b59035ee712fef89421f7f",
+    "itemCode": "bread",
+    "quantity": 3660,
+    "price": 1.505,
+    "offerAt": "2026-12-05T01:37:37.131Z",
+    "type": "sell",
+    "__v": 0
+   },
+   {
+    "_id": "6b12dd4d856dd8011f49fa75",
+    "user": "69a48523597691a341980ae3",
+    "itemCode": "bread",
+    "quantity": 66,
+    "price": 1.506,
+    "offerAt": "2026-12-04T15:33:33.834Z",
+    "type": "sell",
+    "__v": 0
+   }
+  ]
+ }
+}

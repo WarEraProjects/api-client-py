@@ -1,0 +1,13 @@
+{
+ "procedure": "muLeague.getMuLeague",
+ "input": {
+  "muId": "6b1390a9439b258d0eabeb39"
+ },
+ "response": {
+  "yearWeek": "2026-49",
+  "weekEndsAt": "2026-12-07T00:00:00.000Z",
+  "rows": [],
+  "shares": [],
+  "placePots": []
+ }
+}

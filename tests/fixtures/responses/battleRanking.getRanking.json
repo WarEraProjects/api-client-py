@@ -1,0 +1,47 @@
+{
+ "procedure": "battleRanking.getRanking",
+ "input": {
+  "battleId": "6b138936c239dd13d1888e41",
+  "dataType": "damage",
+  "type": "user",
+  "side": "attacker",
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b1389ea4def05404ccb1fbb",
+    "ranking": "6b1389ea70aa169823a76378",
+    "user": "699889d944117712e06246fd",
+    "value": 106046,
+    "rank": 1,
+    "badge": "battleTop1",
+    "createdAt": "2026-12-05T03:50:02.498Z",
+    "updatedAt": "2026-12-05T03:50:02.498Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b138daaf3bc0f410fe3238e",
+    "ranking": "6b1389ea70aa169823a76378",
+    "user": "69ff9a07248107433da1a2db",
+    "value": 8967,
+    "rank": 2,
+    "createdAt": "2026-12-05T04:06:02.048Z",
+    "updatedAt": "2026-12-05T04:06:02.048Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b138adadf99b98206133653",
+    "ranking": "6b1389ea70aa169823a76378",
+    "user": "6872694c80d2db2a8e1f0e26",
+    "value": 1950,
+    "rank": 3,
+    "createdAt": "2026-12-05T03:54:02.146Z",
+    "updatedAt": "2026-12-05T04:06:02.048Z",
+    "__v": 0
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6Im51bSIsInYiOjN9LHsidCI6InN0ciIsInYiOiI2YjEzOGFkYWRmOTliOTgyMDYxMzM2NTMifV0",
+  "itemCount": 22
+ }
+}

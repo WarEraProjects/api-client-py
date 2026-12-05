@@ -1,0 +1,18 @@
+{
+ "procedure": "shop.getTopGiftGivers",
+ "input": null,
+ "response": [
+  {
+   "_id": "6a33160cd20284bc2140ae74",
+   "giftCount": 11
+  },
+  {
+   "_id": "698f6021922ea51b23ca98d6",
+   "giftCount": 10
+  },
+  {
+   "_id": "6976895caed8e4532606d9dc",
+   "giftCount": 7
+  }
+ ]
+}

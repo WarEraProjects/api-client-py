@@ -1,0 +1,80 @@
+{
+ "procedure": "rankingSnapshot.getEntityRecentRanks",
+ "input": {
+  "entityId": "6a762d9a9b7e078fa64c5782"
+ },
+ "response": {
+  "days": [
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27"
+  ],
+  "ranks": {
+   "weeklyUserDamages": [
+    5660,
+    5624,
+    5775
+   ],
+   "userDamages": [
+    6702,
+    6704,
+    6750
+   ],
+   "userWealth": [
+    7870,
+    7776,
+    7599
+   ],
+   "userLevel": [
+    8168,
+    8141,
+    8135
+   ],
+   "userReferrals": [
+    394,
+    393,
+    391
+   ],
+   "userSubscribers": [
+    2057,
+    2065,
+    2070
+   ],
+   "userTerrain": [
+    7885,
+    7895,
+    7861
+   ],
+   "userCasesOpened": [
+    5443,
+    5300,
+    5287
+   ],
+   "userBounty": [
+    6178,
+    6152,
+    6189
+   ],
+   "userMercenaryEarnings": [
+    5735,
+    5737,
+    5784
+   ],
+   "userSkinsOwned": [
+    3585,
+    3579,
+    3581
+   ],
+   "userMilestoneTiers": [
+    6124,
+    6198,
+    6151
+   ],
+   "userMissionsClaimed": [
+    8396,
+    8356,
+    8331
+   ]
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "procedure": "mu.getReputationBuyStatus",
+ "input": {
+  "muId": "6b1390a9439b258d0eabeb39"
+ },
+ "response": {
+  "canBuy": false,
+  "cost": 200,
+  "amount": 1,
+  "currentReputation": 0
+ }
+}

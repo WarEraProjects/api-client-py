@@ -1,0 +1,12 @@
+{
+ "procedure": "muLeague.getDivisionCounts",
+ "input": null,
+ "response": {
+  "yearWeek": "2026-49",
+  "mus": [
+   276,
+   119,
+   103
+  ]
+ }
+}

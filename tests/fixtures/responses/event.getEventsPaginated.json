@@ -1,0 +1,63 @@
+{
+ "procedure": "event.getEventsPaginated",
+ "input": {
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b139a442b509f4736ed1e4a",
+    "countries": [
+     "6813b6d546e731854c7ac8ce",
+     "6813b6d446e731854c7ac7a0"
+    ],
+    "priority": "2",
+    "data": {
+     "type": "battleOpened",
+     "battle": "6b139a442b509f4736ed1e41",
+     "defenderCountry": "6813b6d446e731854c7ac7a0",
+     "attackerCountry": "6813b6d546e731854c7ac8ce",
+     "defenderRegion": "6813b70d9403bc4170a5db5b"
+    },
+    "createdAt": "2026-12-05T04:59:48.830Z",
+    "updatedAt": "2026-12-05T04:59:48.830Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b1398d972f3f5ecba132166",
+    "countries": [
+     "6813b6d546e731854c7ac8cb",
+     "683ddd2c24b5a2e114af15c7"
+    ],
+    "priority": "2",
+    "data": {
+     "type": "warDeclared",
+     "war": "6b1398d972f3f5ecba132161",
+     "attackerCountry": "6813b6d546e731854c7ac8cb",
+     "defenderCountry": "683ddd2c24b5a2e114af15c7"
+    },
+    "createdAt": "2026-12-05T04:53:45.514Z",
+    "updatedAt": "2026-12-05T04:53:45.514Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b1398ccec7c8280e555640d",
+    "countries": [
+     "6813b6d546e731854c7ac8cb",
+     "683ddd2c24b5a2e114af1606"
+    ],
+    "priority": "2",
+    "data": {
+     "type": "warDeclared",
+     "war": "6b1398ccec7c8280e5556408",
+     "attackerCountry": "6813b6d546e731854c7ac8cb",
+     "defenderCountry": "683ddd2c24b5a2e114af1606"
+    },
+    "createdAt": "2026-12-05T04:53:32.232Z",
+    "updatedAt": "2026-12-05T04:53:32.232Z",
+    "__v": 0
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wNVQwNDo1MzozMi4yMzJaIn0seyJ0Ijoic3RyIiwidiI6IjZiMTM5OGNjZWM3YzgyODBlNTU1NjQwZCJ9XQ"
+ }
+}

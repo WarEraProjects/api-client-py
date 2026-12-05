@@ -24,44 +24,62 @@ Batch requests (one HTTP round-trip for many calls):
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, get_type_hints
 
 from ._batch import MAX_BATCH_SIZE, BatchSession
 from ._http import DEFAULT_BASE_URL, HttpSession, OnRetryCallback
 from .cache_backends import CacheBackend
+from .resources._base import BaseResource
 from .resources.action_log import ActionLogResource
 from .resources.alliance import AllianceResource
 from .resources.article import ArticleResource
+from .resources.article_interaction import ArticleInteractionResource
+from .resources.asset_sale import AssetSaleResource
 from .resources.battle import BattleResource
 from .resources.battle_loot_summary import BattleLootSummaryResource
 from .resources.battle_order import BattleOrderResource
 from .resources.battle_ranking import BattleRankingResource
 from .resources.company import CompanyResource
+from .resources.contribution import ContributionResource
 from .resources.country import CountryResource
+from .resources.country_diplomacy import CountryDiplomacyResource
 from .resources.donation import DonationResource
 from .resources.election import ElectionResource
+from .resources.employee import EmployeeResource
+from .resources.employee_event import EmployeeEventResource
 from .resources.event import EventResource
 from .resources.game_config import GameConfigResource
 from .resources.game_stat import GameStatResource
+from .resources.giveaway import GiveawayResource
 from .resources.government import GovernmentResource
 from .resources.inventory import InventoryResource
 from .resources.item_trading import ItemTradingResource
+from .resources.league import LeagueResource
+from .resources.manager import ManagerResource
+from .resources.manager_offer import ManagerOfferResource
+from .resources.map import MapResource
 from .resources.mercenary_contract_auction import MercenaryContractAuctionResource
 from .resources.mu import MUResource
+from .resources.mu_league import MuLeagueResource
 from .resources.mu_member import MuMemberResource
+from .resources.mu_sponsorship import MuSponsorshipResource
 from .resources.party import PartyResource
+from .resources.poll import PollResource
 from .resources.ranking import RankingResource
+from .resources.ranking_snapshot import RankingSnapshotResource
 from .resources.region import RegionResource
 from .resources.round_ import RoundResource
 from .resources.search import SearchResource
+from .resources.shop import ShopResource
+from .resources.state_army_expense import StateArmyExpenseResource
+from .resources.sub_gift_drop import SubGiftDropResource
 from .resources.tournament import TournamentResource
 from .resources.transaction import TransactionResource
 from .resources.upgrade import UpgradeResource
+from .resources.upgrade_construction import UpgradeConstructionResource
 from .resources.user import UserResource
 from .resources.war import WarResource
 from .resources.work import WorkResource
-from .resources.work_offer import WorkOfferResource
-from .resources.worker import WorkerResource
 from .telemetry import TelemetryHooks
 
 
@@ -86,8 +104,6 @@ class WareraClient:
         client.round         → RoundResource
         client.event         → EventResource
         client.item_trading  → ItemTradingResource
-        client.work_offer    → WorkOfferResource
-        client.worker        → WorkerResource
         client.work          → WorkResource
         client.mu            → MUResource
         client.mu_member     → MuMemberResource
@@ -109,6 +125,59 @@ class WareraClient:
         client.alliance      → AllianceResource
         client.war           → WarResource
     """
+
+    # Resource namespaces. This annotation list is the single registry: the
+    # constructor, the sync shim and the module-level shortcuts all derive from it.
+    action_log: ActionLogResource
+    alliance: AllianceResource
+    article: ArticleResource
+    article_interaction: ArticleInteractionResource
+    asset_sale: AssetSaleResource
+    battle: BattleResource
+    battle_loot_summary: BattleLootSummaryResource
+    battle_order: BattleOrderResource
+    battle_ranking: BattleRankingResource
+    company: CompanyResource
+    contribution: ContributionResource
+    country: CountryResource
+    country_diplomacy: CountryDiplomacyResource
+    donation: DonationResource
+    election: ElectionResource
+    employee: EmployeeResource
+    employee_event: EmployeeEventResource
+    event: EventResource
+    game_config: GameConfigResource
+    game_stat: GameStatResource
+    giveaway: GiveawayResource
+    government: GovernmentResource
+    inventory: InventoryResource
+    item_trading: ItemTradingResource
+    league: LeagueResource
+    manager: ManagerResource
+    manager_offer: ManagerOfferResource
+    map: MapResource
+    mercenary_contract_auction: MercenaryContractAuctionResource
+    mu: MUResource
+    mu_league: MuLeagueResource
+    mu_member: MuMemberResource
+    mu_sponsorship: MuSponsorshipResource
+    party: PartyResource
+    poll: PollResource
+    ranking: RankingResource
+    ranking_snapshot: RankingSnapshotResource
+    region: RegionResource
+    round: RoundResource
+    search: SearchResource
+    shop: ShopResource
+    state_army_expense: StateArmyExpenseResource
+    sub_gift_drop: SubGiftDropResource
+    tournament: TournamentResource
+    transaction: TransactionResource
+    upgrade: UpgradeResource
+    upgrade_construction: UpgradeConstructionResource
+    user: UserResource
+    war: WarResource
+    work: WorkResource
 
     def __init__(
         self,
@@ -181,39 +250,9 @@ class WareraClient:
         self._concurrency = concurrency
 
         # --- Resource namespaces ---
-        self.alliance = AllianceResource(self._http)
-        self.user = UserResource(self._http)
-        self.company = CompanyResource(self._http)
-        self.country = CountryResource(self._http)
-        self.government = GovernmentResource(self._http)
-        self.region = RegionResource(self._http)
-        self.battle = BattleResource(self._http)
-        self.battle_loot_summary = BattleLootSummaryResource(self._http)
-        self.battle_ranking = BattleRankingResource(self._http)
-        self.battle_order = BattleOrderResource(self._http)
-        self.round = RoundResource(self._http)
-        self.event = EventResource(self._http)
-        self.item_trading = ItemTradingResource(self._http)
-        self.work_offer = WorkOfferResource(self._http)
-        self.worker = WorkerResource(self._http)
-        self.work = WorkResource(self._http)
-        self.mercenary_contract_auction = MercenaryContractAuctionResource(self._http)
-        self.mu = MUResource(self._http)
-        self.mu_member = MuMemberResource(self._http)
-        self.party = PartyResource(self._http)
-        self.donation = DonationResource(self._http)
-        self.election = ElectionResource(self._http)
-        self.game_stat = GameStatResource(self._http)
-        self.ranking = RankingResource(self._http)
-        self.transaction = TransactionResource(self._http)
-        self.upgrade = UpgradeResource(self._http)
-        self.article = ArticleResource(self._http)
-        self.search = SearchResource(self._http)
-        self.game_config = GameConfigResource(self._http)
-        self.inventory = InventoryResource(self._http)
-        self.action_log = ActionLogResource(self._http)
-        self.tournament = TournamentResource(self._http)
-        self.war = WarResource(self._http)
+        # Declared once as class annotations above; instantiated here.
+        for name, resource_cls in resource_classes().items():
+            setattr(self, name, resource_cls(self._http))
 
     # ------------------------------------------------------------------
     # Lifecycle
@@ -351,3 +390,19 @@ class WareraClient:
 
     def __str__(self) -> str:
         return repr(self)
+
+
+def resource_classes() -> dict[str, type[BaseResource]]:
+    """Map attribute name -> resource class, derived from ``WareraClient`` annotations."""
+    global _RESOURCE_CLASSES
+    if _RESOURCE_CLASSES is None:
+        hints = get_type_hints(WareraClient)
+        _RESOURCE_CLASSES = {
+            name: hint
+            for name, hint in hints.items()
+            if isinstance(hint, type) and issubclass(hint, BaseResource)
+        }
+    return _RESOURCE_CLASSES
+
+
+_RESOURCE_CLASSES: dict[str, type[BaseResource]] | None = None

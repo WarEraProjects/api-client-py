@@ -1,0 +1,55 @@
+{
+ "procedure": "assetSale.getLastSkinGifts",
+ "input": null,
+ "response": [
+  {
+   "createdAt": "2026-12-05T03:05:21.533Z",
+   "buyer": "681cf480427137e17d2e0ee8",
+   "giftedTo": "699679e34f89f5df12e44265",
+   "skins": [
+    {
+     "key": "femboyPants",
+     "slot": "pants"
+    }
+   ]
+  },
+  {
+   "createdAt": "2026-12-04T23:00:30.454Z",
+   "buyer": "6a1f5ba88bd7c7639103bbdf",
+   "giftedTo": "69ee3b2f915e8c144eb6662d",
+   "skins": [
+    {
+     "key": "femboyKnife",
+     "slot": "knife"
+    },
+    {
+     "key": "femboyGun",
+     "slot": "gun"
+    },
+    {
+     "key": "femboyRifle",
+     "slot": "rifle"
+    }
+   ]
+  },
+  {
+   "createdAt": "2026-12-04T22:57:53.866Z",
+   "buyer": "69ee3b2f915e8c144eb6662d",
+   "giftedTo": "6a1f5ba88bd7c7639103bbdf",
+   "skins": [
+    {
+     "key": "femboyKnife",
+     "slot": "knife"
+    },
+    {
+     "key": "femboyGun",
+     "slot": "gun"
+    },
+    {
+     "key": "femboyRifle",
+     "slot": "rifle"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "procedure": "rankingSnapshot.getHistory",
+ "input": {
+  "entityId": "6a762d9a9b7e078fa64c5782",
+  "rankingType": "userDamages",
+  "range": "7d"
+ },
+ "response": [
+  {
+   "day": "2026-11-28",
+   "rank": 6776,
+   "value": 20094005,
+   "count": 21304
+  },
+  {
+   "day": "2026-11-29",
+   "rank": 6804,
+   "value": 20184379,
+   "count": 21498
+  },
+  {
+   "day": "2026-11-30",
+   "rank": 6825,
+   "value": 20276863,
+   "count": 21634
+  }
+ ]
+}

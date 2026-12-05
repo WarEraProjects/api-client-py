@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
 T = TypeVar("T")
+PageT = TypeVar("PageT", bound="CursorPage[Any]")
 
 
 def _base_config() -> ConfigDict:
@@ -67,7 +68,7 @@ class CursorPage(WareraModel, Generic[T]):
             next_page = await client.user.get_by_country("7", cursor=page.next_cursor)
     """
 
-    items: list[T]
+    items: list[T] = Field(default_factory=list)
     next_cursor: str | None = None
     has_more: bool = False
 
@@ -80,7 +81,7 @@ class CursorPage(WareraModel, Generic[T]):
         return len(self.items)
 
     @classmethod
-    def from_raw(cls, raw: Any, item_type: type[T]) -> CursorPage[T]:
+    def from_raw(cls: type[PageT], raw: Any, item_type: type[Any]) -> PageT:
         """
         Parse a raw API response dict into a typed CursorPage.
         Handles both wrapped `{items, nextCursor}` and plain list responses.

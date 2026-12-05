@@ -1,0 +1,12 @@
+{
+ "procedure": "stateArmyExpense.getOverview",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c",
+  "days": 7
+ },
+ "response": {
+  "byKind": [],
+  "byUnit": [],
+  "byDay": []
+ }
+}

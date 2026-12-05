@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 from pydantic import AliasChoices, Field
 
-from .common import WareraModel
+from .common import CursorPage, WareraModel
 
 
 class RankingEntry(WareraModel):
@@ -15,6 +17,22 @@ class RankingEntry(WareraModel):
     )
     value: float | None = None
     tier: str | None = None
+    type: str | None = None
     user: str | None = None
     mu: str | None = None
     image: str | None = None
+
+
+class RankingInfo(WareraModel):
+    """Leaderboard metadata: tier thresholds, entry count and last refresh."""
+
+    type: str | None = None
+    tier_values: dict[str, float] | None = None
+    count: int | None = None
+    updated_at: str | None = None
+
+
+class RankingPage(CursorPage[RankingEntry]):
+    """One page of ``ranking.getRankingPage``, with the leaderboard metadata."""
+
+    ranking: RankingInfo | None = None

@@ -21,6 +21,7 @@ class UserDates(UserLiteDates):
     last_skills_reset_at: str | None = None
     last_help_asked_at: str | None = None
     last_citizenship_change_at: str | None = None
+    last_daily_calendar_claimed_at: str | None = None
 
 
 class UserLeveling(WareraModel):
@@ -31,6 +32,9 @@ class UserLeveling(WareraModel):
     spent_skill_points: int | None = None
     total_skill_points: int | None = None
     free_reset: int | None = None
+    xp: int | None = None
+    prestige_level: int | None = None
+    prestige: int | None = None
 
 
 class SkillDetail(WareraModel):
@@ -49,10 +53,13 @@ class SkillDetail(WareraModel):
     buffs_percent: float | None = None
     debuffs_percent: float | None = None
     military_rank_percent: float | None = None
+    prestige: float | None = None
+    strategic: float | None = None
 
 
 class UserSkills(WareraModel):
     energy: SkillDetail | None = None
+    stamina: SkillDetail | None = None
     health: SkillDetail | None = None
     hunger: SkillDetail | None = None
     attack: SkillDetail | None = None
@@ -98,6 +105,8 @@ class UserStats(WareraModel):
     damages_count: int | None = None
     wealth: UserStatsWealth | None = None
     case1: UserStatsCase1 | None = None
+    daily_reward_streak: int | None = None
+    daily_reward_best_streak: int | None = None
 
 
 class RankingDetail(WareraModel):
@@ -163,6 +172,8 @@ class UserPreferences(WareraModel):
     locale: str | None = None
     sfx: bool | None = None
     colorblind: bool | None = None
+    vibrations: bool | None = None
+    skin_sfx: bool | None = None
 
 
 class UserLite(WareraModel):
@@ -201,3 +212,21 @@ class User(UserLite):
     should_update_profile: bool | None = None
     orgs: list[str] | None = None
     preferences: UserPreferences | None = None
+    region: str | None = None
+    location: str | None = None
+
+
+class UserSkillsDates(WareraModel):
+    """Skill-related dates returned by user.getUserSkills."""
+
+    last_skills_reset_at: str | None = None
+
+
+class UserSkillSheet(WareraModel):
+    """A user's skills and leveling (user.getUserSkills); ``id`` is the user id."""
+
+    skills: UserSkills | None = None
+    # Skill key -> {source: expiry date}.
+    skills_expiration: dict[str, dict[str, str]] | None = None
+    leveling: UserLeveling | None = None
+    dates: UserSkillsDates | None = None

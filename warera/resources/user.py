@@ -8,7 +8,7 @@ from datetime import datetime
 from typing import Any
 
 from ..models.common import CursorPage
-from ..models.user import User, UserLite
+from ..models.user import User, UserLite, UserSkillSheet
 from ._base import BaseResource
 
 
@@ -18,6 +18,8 @@ class UserResource(BaseResource):
       • user.getUserById
       • user.getUserLite
       • user.getUsersByCountry  (cursor-paginated)
+      • user.getUserSkills
+      • user.getTodayClaimCount
     """
 
     async def get_by_id(self, user_id: str) -> User:
@@ -35,7 +37,7 @@ class UserResource(BaseResource):
         self,
         country_id: str,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         auto_items: typing.Literal[True],
         max_pages: int | float = float("inf"),
@@ -47,7 +49,7 @@ class UserResource(BaseResource):
         self,
         country_id: str,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         auto_items: typing.Literal[False] = False,
         max_pages: int | float = float("inf"),
@@ -58,7 +60,7 @@ class UserResource(BaseResource):
         self,
         country_id: str,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         auto_items: bool = False,
         max_pages: int | float = float("inf"),
@@ -66,15 +68,13 @@ class UserResource(BaseResource):
     ) -> CursorPage[UserLite] | AsyncIterator[UserLite]:
         """Get users belonging to a country (cursor-paginated)."""
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_by_country,
                 max_pages=max_pages,
-                cursor=cursor,
                 cursor_end=cursor_end,
                 country_id=country_id,
                 limit=limit,
+                cursor=cursor,
             )
 
         raw = await self._get(
@@ -174,7 +174,31 @@ class UserResource(BaseResource):
 
         return all_users
 
-    async def get_users_by_country(self, country_id: str) -> list[User]:
-        """Get users by country."""
-        res = await self._http.get("user.getUsersByCountry", {"countryId": country_id})
-        return [User.parse_obj(r) for r in res]
+    async def get_users_by_country(self, country_id: str) -> list[UserLite]:
+        """
+        Deprecated: every user of a country, all pages.
+
+        Use ``get_by_country(country_id, auto_items=True)``. Note the API now returns
+        only ``id`` and ``created_at`` per user; fetch details with ``get_many()``.
+        """
+        import warnings
+
+        warnings.warn(
+            "`user.get_users_by_country()` is deprecated; use "
+            "`get_by_country(country_id, auto_items=True)`.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return [u async for u in await self.get_by_country(country_id, auto_items=True)]
+
+    async def get_skills(self, user_id: str) -> UserSkillSheet:
+        """Get a user's skills, leveling and last skills reset date."""
+        raw = await self._get("user.getUserSkills", userId=user_id)
+        return UserSkillSheet.model_validate(raw)
+
+    async def get_today_claim_count(self) -> int:
+        """Get today's global daily-reward claim count (not the key owner's)."""
+        raw = await self._get("user.getTodayClaimCount")
+        if raw is None:
+            return 0
+        return int(raw)

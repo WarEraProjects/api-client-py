@@ -1,0 +1,47 @@
+{
+ "procedure": "managerOffer.getManyPaginated",
+ "input": {
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b13922bfc3b965cea842577",
+    "company": "6b02ad3ae285d6a0254b10da",
+    "user": "69cdc2aa7f7a80367a74d35c",
+    "region": "6813b7069403bc4170a5d831",
+    "rateManagement": 0.018765499,
+    "maxHourlyWage": 0.20642,
+    "minManagement": 10,
+    "createdAt": "2026-12-05T04:25:15.848Z",
+    "updatedAt": "2026-12-05T04:25:15.848Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b13921d7a8fd746060feab6",
+    "company": "6ac337526924e9223e16b1bf",
+    "user": "69cdc2aa7f7a80367a74d35c",
+    "region": "6813b7069403bc4170a5d831",
+    "rateManagement": 0.018765499,
+    "maxHourlyWage": 0.20642,
+    "minManagement": 10,
+    "createdAt": "2026-12-05T04:25:01.865Z",
+    "updatedAt": "2026-12-05T04:25:01.865Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b139181f1a7b6a0c4115de9",
+    "company": "6ad57fcbde8e367bfac28526",
+    "user": "69cdc2aa7f7a80367a74d35c",
+    "region": "6813b7069403bc4170a5d831",
+    "rateManagement": 0.018765499,
+    "maxHourlyWage": 0.20642,
+    "minManagement": 10,
+    "createdAt": "2026-12-05T04:22:25.884Z",
+    "updatedAt": "2026-12-05T04:23:42.413Z",
+    "__v": 0
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6Im51bSIsInYiOjAuMjA2NDJ9LHsidCI6InN0ciIsInYiOiI2YjEzOTE4MWYxYTdiNmEwYzQxMTVkZTkifV0"
+ }
+}

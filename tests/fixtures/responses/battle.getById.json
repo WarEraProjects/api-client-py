@@ -1,0 +1,46 @@
+{
+ "procedure": "battle.getById",
+ "input": {
+  "battleId": "6b138936c239dd13d1888e41"
+ },
+ "response": {
+  "_id": "6b138936c239dd13d1888e41",
+  "war": "6b09208912ccdfb9e8009eb7",
+  "type": "war",
+  "defender": {
+   "region": "6813b7089403bc4170a5d8f1",
+   "country": "6813b6d546e731854c7ac82f",
+   "wonRoundsCount": 0,
+   "countryOrders": [
+    "6813b6d546e731854c7ac82f"
+   ],
+   "muOrders": [],
+   "damages": 0,
+   "hitCount": 110
+  },
+  "attacker": {
+   "region": "6813b7089403bc4170a5d8f7",
+   "country": "6813b6d546e731854c7ac8a0",
+   "wonRoundsCount": 0,
+   "countryOrders": [
+    "6813b6d546e731854c7ac8a0"
+   ],
+   "muOrders": [],
+   "damages": 0,
+   "hitCount": 98
+  },
+  "rounds": [
+   "6b138936c239dd13d1888e43"
+  ],
+  "roundsHistory": [],
+  "isActive": true,
+  "roundsToWin": 2,
+  "stats": {
+   "hitCount": 0
+  },
+  "createdAt": "2026-12-05T03:47:02.410Z",
+  "updatedAt": "2026-12-05T05:03:02.177Z",
+  "__v": 0,
+  "currentRound": "6b138936c239dd13d1888e43"
+ }
+}

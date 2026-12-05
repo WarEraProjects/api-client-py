@@ -5,10 +5,10 @@ from collections.abc import AsyncIterator
 
 from ..models.common import CursorPage
 from ..models.donation import Donation, DonationTotals
-from ._base import BaseResource
+from ._base import PaginatedResource
 
 
-class DonationResource(BaseResource):
+class DonationResource(PaginatedResource):
     """
     Endpoints:
       • donation.getManyPaginated  (cursor-paginated)
@@ -22,7 +22,7 @@ class DonationResource(BaseResource):
         mu_id: str | None = None,
         country_id: str | None = None,
         party_id: str | None = None,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         direction: str | None = None,
         auto_items: typing.Literal[True],
@@ -37,7 +37,7 @@ class DonationResource(BaseResource):
         mu_id: str | None = None,
         country_id: str | None = None,
         party_id: str | None = None,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         direction: str | None = None,
         auto_items: typing.Literal[False] = False,
@@ -51,7 +51,7 @@ class DonationResource(BaseResource):
         mu_id: str | None = None,
         country_id: str | None = None,
         party_id: str | None = None,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         direction: str | None = None,
         auto_items: bool = False,
@@ -67,25 +67,16 @@ class DonationResource(BaseResource):
             direction: ``"forward"`` (default) or ``"backward"`` pagination.
         """
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_paginated,
                 max_pages=max_pages,
                 cursor_end=cursor_end,
-                **{
-                    k: v
-                    for k, v in locals().items()
-                    if k
-                    not in (
-                        "self",
-                        "auto_paginate",
-                        "auto_items",
-                        "max_pages",
-                        "cursor_end",
-                        "kwargs",
-                    )
-                },
+                mu_id=mu_id,
+                country_id=country_id,
+                party_id=party_id,
+                limit=limit,
+                cursor=cursor,
+                direction=direction,
             )
 
         raw = await self._get(
@@ -121,30 +112,3 @@ class DonationResource(BaseResource):
             partyId=party_id,
         )
         return DonationTotals.model_validate(raw)
-
-    async def collect_all(self, **kwargs: typing.Any) -> list[Donation]:
-        """Fetch all items across all pages concurrently using parallel time-slicing."""
-        import warnings
-
-        warnings.warn(
-            "`collect_all()` is deprecated. Use `get_paginated(auto_items=True)` directly.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        from .._pagination import parallel_collect_all
-
-        fetch_fn = (
-            getattr(self, "get_paginated", None)
-            or getattr(self, "get_many", None)
-            or getattr(self, "get_all", None)
-        )
-        if fetch_fn is None:
-            raise NotImplementedError("Pagination not supported on this resource")
-
-        return await parallel_collect_all(
-            fetch_fn,
-            oldest_date=kwargs.pop("oldest_date", None),
-            time_slice_days=kwargs.pop("time_slice_days", 0.2),
-            concurrency=kwargs.pop("concurrency", 500),
-            **kwargs,
-        )

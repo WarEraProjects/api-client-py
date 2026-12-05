@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import typing
+from collections.abc import AsyncIterator
+
+from ..models.common import CursorPage
 from ..models.tournament import Tournament, TournamentTeam
 from ._base import BaseResource
 
@@ -8,6 +12,8 @@ class TournamentResource(BaseResource):
     """
     Endpoints:
       • tournament.getLastTournament
+      • tournament.getById
+      • tournament.getManyPaginated  (cursor-paginated)
       • tournamentTeam.getById
       • tournamentTeam.getByTournamentId
     """
@@ -37,5 +43,53 @@ class TournamentResource(BaseResource):
 
     async def get_by_id(self, tournament_id: str) -> Tournament:
         """Get tournament by ID."""
-        res = await self._get("tournament.getById", id=tournament_id)
+        res = await self._get("tournament.getById", tournamentId=tournament_id)
         return Tournament.model_validate(res)
+
+    @typing.overload
+    async def get_paginated(
+        self,
+        *,
+        limit: int | None = None,
+        cursor: str | None = None,
+        auto_items: typing.Literal[True],
+        max_pages: int | float = float("inf"),
+        cursor_end: str | None = None,
+    ) -> AsyncIterator[Tournament]: ...
+
+    @typing.overload
+    async def get_paginated(
+        self,
+        *,
+        limit: int | None = None,
+        cursor: str | None = None,
+        auto_items: typing.Literal[False] = False,
+        max_pages: int | float = float("inf"),
+        cursor_end: str | None = None,
+    ) -> CursorPage[Tournament]: ...
+
+    async def get_paginated(
+        self,
+        *,
+        limit: int | None = None,
+        cursor: str | None = None,
+        auto_items: bool = False,
+        max_pages: int | float = float("inf"),
+        cursor_end: str | None = None,
+    ) -> CursorPage[Tournament] | AsyncIterator[Tournament]:
+        """Get tournaments, newest first (cursor-paginated)."""
+        if auto_items:
+            return self._auto_items(
+                self.get_paginated,
+                max_pages=max_pages,
+                cursor_end=cursor_end,
+                limit=limit,
+                cursor=cursor,
+            )
+
+        raw = await self._get(
+            "tournament.getManyPaginated",
+            limit=limit,
+            cursor=cursor,
+        )
+        return CursorPage.from_raw(raw, Tournament)

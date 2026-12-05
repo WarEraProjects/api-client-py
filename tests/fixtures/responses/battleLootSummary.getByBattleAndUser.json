@@ -1,0 +1,23 @@
+{
+ "procedure": "battleLootSummary.getByBattleAndUser",
+ "input": {
+  "battleId": "6b138936c239dd13d1888e41",
+  "userId": "6a762d9a9b7e078fa64c5782"
+ },
+ "response": {
+  "_id": "6b13983470aa169823a77241",
+  "user": "6a762d9a9b7e078fa64c5782",
+  "battle": "6b138936c239dd13d1888e41",
+  "__v": 0,
+  "case1Count": 1,
+  "case2Count": 0,
+  "createdAt": "2026-12-05T04:51:00.002Z",
+  "hits": 2,
+  "poolLoot": [],
+  "toolboxCount": 0,
+  "totalDmg": 695,
+  "totalMoneyFromBounty": 0,
+  "totalMoneyFromContract": 0,
+  "updatedAt": "2026-12-05T04:51:06.544Z"
+ }
+}

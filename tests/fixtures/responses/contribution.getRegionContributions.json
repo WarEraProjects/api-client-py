@@ -1,0 +1,51 @@
+{
+ "procedure": "contribution.getRegionContributions",
+ "input": {
+  "regionId": "6813b7039403bc4170a5d68a"
+ },
+ "response": {
+  "results": [
+   {
+    "_id": "6b0a94f135b202819d0c88be",
+    "type": "resistance",
+    "user": "69dfa56974e82e4c54e08305",
+    "region": "6813b7039403bc4170a5d68a",
+    "country": "6813b6d446e731854c7ac7a6",
+    "amount": 1,
+    "resource": "health",
+    "createdAt": "2026-11-28T08:46:41.162Z",
+    "updatedAt": "2026-11-28T08:46:41.162Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b09aa6120d4547b6e2d88c5",
+    "type": "resistance",
+    "user": "69fb81ef8e99a5a53aa7f32d",
+    "region": "6813b7039403bc4170a5d68a",
+    "country": "6813b6d446e731854c7ac7a6",
+    "amount": 1,
+    "resource": "health",
+    "createdAt": "2026-11-27T16:05:53.634Z",
+    "updatedAt": "2026-11-27T16:05:53.634Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b099b1c3bb14a0995e479b7",
+    "type": "resistance",
+    "user": "69fb81ef8e99a5a53aa7f32d",
+    "region": "6813b7039403bc4170a5d68a",
+    "country": "6813b6d446e731854c7ac7a6",
+    "amount": 1,
+    "resource": "health",
+    "createdAt": "2026-11-27T15:00:44.278Z",
+    "updatedAt": "2026-11-27T15:00:44.278Z",
+    "__v": 0
+   }
+  ],
+  "count": 1790,
+  "limit": 10,
+  "page": 1,
+  "pages": 179,
+  "nextPage": 2
+ }
+}

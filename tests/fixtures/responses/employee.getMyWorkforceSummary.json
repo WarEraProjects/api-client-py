@@ -1,0 +1,18 @@
+{
+ "procedure": "employee.getMyWorkforceSummary",
+ "input": null,
+ "response": {
+  "employeeCount": 15,
+  "trainableCount": 1,
+  "managerCount": 2,
+  "foundToolboxes": 0,
+  "production": 63.41,
+  "productionByItem": {
+   "steak": 26.42,
+   "cookedFish": 36.99
+  },
+  "toolboxesPerHour": 0.08,
+  "wageCost": 2.301147,
+  "managerCost": 0.20016
+ }
+}

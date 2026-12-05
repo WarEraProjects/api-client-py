@@ -1,0 +1,139 @@
+{
+ "procedure": "user.getUserSkills",
+ "input": {
+  "userId": "6a762d9a9b7e078fa64c5782"
+ },
+ "response": {
+  "_id": "6a762d9a9b7e078fa64c5782",
+  "skills": {
+   "energy": {
+    "level": 0,
+    "currentBarValue": 12,
+    "value": 100,
+    "total": 120,
+    "hourlyBarRegen": 12,
+    "prestige": 0,
+    "strategic": 20
+   },
+   "stamina": {
+    "level": 0,
+    "currentBarValue": 100,
+    "value": 100,
+    "total": 100,
+    "hourlyBarRegen": 10,
+    "prestige": 0
+   },
+   "health": {
+    "level": 4,
+    "currentBarValue": 18.200000000000372,
+    "value": 140,
+    "total": 170,
+    "hourlyBarRegen": 17,
+    "prestige": 0,
+    "strategic": 30
+   },
+   "hunger": {
+    "level": 1,
+    "currentBarValue": 1,
+    "value": 5,
+    "total": 5,
+    "hourlyBarRegen": 0.5,
+    "prestige": 0
+   },
+   "attack": {
+    "level": 2,
+    "ammoPercent": 0,
+    "buffsPercent": 0,
+    "debuffsPercent": 0,
+    "militaryRankPercent": 48.5,
+    "value": 150,
+    "weapon": 36,
+    "overflow": 64,
+    "total": 371,
+    "prestige": 0
+   },
+   "companies": {
+    "level": 6,
+    "value": 8,
+    "total": 8,
+    "prestige": 0
+   },
+   "production": {
+    "level": 0,
+    "currentBarValue": 10,
+    "value": 30,
+    "total": 36,
+    "hourlyBarRegen": 3.6,
+    "prestige": 0,
+    "strategic": 6
+   },
+   "criticalChance": {
+    "level": 1,
+    "value": 15,
+    "weapon": 1,
+    "total": 16,
+    "prestige": 0
+   },
+   "criticalDamages": {
+    "level": 0,
+    "value": 100,
+    "total": 100,
+    "prestige": 0
+   },
+   "armor": {
+    "level": 6,
+    "value": 36,
+    "equipment": 21,
+    "total": 57,
+    "totalAfterSoftCap": 59,
+    "prestige": 0
+   },
+   "precision": {
+    "level": 9,
+    "value": 95,
+    "equipment": 11,
+    "limited": -16,
+    "total": 100,
+    "prestige": 0,
+    "strategic": 10
+   },
+   "dodge": {
+    "level": 2,
+    "value": 8,
+    "equipment": 11,
+    "total": 19,
+    "totalAfterSoftCap": 32,
+    "prestige": 0
+   },
+   "lootChance": {
+    "level": 10,
+    "value": 25,
+    "total": 29,
+    "prestige": 0,
+    "strategic": 4
+   },
+   "management": {
+    "level": 0,
+    "value": 1,
+    "total": 2,
+    "prestige": 0,
+    "strategic": 1
+   }
+  },
+  "leveling": {
+   "level": 40,
+   "totalXp": 59460,
+   "dailyXpLeft": 100,
+   "availableSkillPoints": 0,
+   "spentSkillPoints": 160,
+   "totalSkillPoints": 160,
+   "freeReset": 0,
+   "xp": 59460,
+   "prestigeLevel": 0,
+   "prestige": 0
+  },
+  "dates": {
+   "lastSkillsResetAt": "2026-11-27T09:38:13.588Z"
+  }
+ }
+}

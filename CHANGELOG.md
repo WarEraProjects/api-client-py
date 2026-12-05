@@ -1,5 +1,93 @@
 # Changelog
 
+## [0.3.0] — 2026-12-05
+
+Brings the client back in line with the live API (`api2.warera.io`, checked 2026-12-05
+against the OpenAPI docs and the WarEraProjects/TRPC wrapper). Every procedure the client
+calls now has a contract test built on a recorded live response.
+
+### ⚠️ Breaking changes
+- **`client.worker` and `client.work_offer` removed.** The API deleted `worker.*` and
+  `workOffer.*` (every call returned 404). Use `client.employee`, `client.manager` and
+  `client.manager_offer` instead. See the migration guide.
+- **`work.get_stats_by_worker_and_company()` removed** (procedure gone). Use
+  `work.get_stats_by_employee()`.
+- **Enum values the server rejects were removed:** `ArticleType.MU`, `ArticleType.USER`,
+  `ArticleType.COUNTRY` and `RankingType.COUNTRY_PRODUCTION_BONUS` (all return HTTP 400).
+- **`ranking.get_page()` returns `RankingPage`** and `battle_ranking.get()` takes
+  `limit`/`cursor`, matching the new server responses.
+
+### Bug fixes
+- **`auto_items=True` crashed** on `party.get_by_country()`, `mu.get_paginated()` and
+  every other paginated method that forwarded `locals()` (`TypeError` from
+  `auto_paginate_items`). All 13 paginated resources now pass their parameters explicitly.
+- **`MilitaryUnit.country_id` was always `None`** (the API sends `country`). Same class of
+  bug fixed in `MilitaryUnit.owner_id` (`user`), `Company.owner_id` (`user`),
+  `Government.country_id`, `BattleOrder`, and the production-bonus field
+  (`strategicResourcesBonus`).
+- **Input-less procedures returned HTTP 400** (`gameStat.*`, `gameConfig.*`,
+  `itemTrading.getPrices`, …): the client sent `input={}`. It now omits the input when a
+  method takes no parameters, and sends `{}` for object inputs with all-default fields.
+- **Pagination with v2 cursors:** the server switched to `v2.<base64 JSON>` cursors.
+  `cursor_end` was silently ignored for them and `collect_all()` could not read them.
+  Both now handle v2, legacy `"{iso}|{id}"` and numeric cursors.
+- **`collect_all()` re-scanned the dataset per time slice.** Simulated benchmark (50 ms
+  per request, 2,000 items over 30 days): 4,951 requests and 5.4 s before, 150 requests
+  and 0.2 s now. At 20,000 items: 49,951 requests and 53.5 s before, 300 requests and
+  0.6 s now. A failed slice now raises instead of returning partial data.
+- `search.*` sends `searchText`; `tournament.get_by_id` sends `tournamentId`;
+  `company.get_recommended_region_ids_by_item_code` returns region ids again;
+  `round.get_last_hits` merges both sides; `battle.get_live` parses the new nested shape.
+- `mercenaryContractAuction`, `battleLootSummary`, `region`, `country`, `party`, `war`,
+  `gameConfig` and `round` models gained the fields the API now sends.
+- The sync shim no longer leaks an event loop or warns "coroutine was never awaited" on
+  close, and exposes the `war` resource (it was missing from its resource list).
+
+### Performance
+- `auto_items=True` now requests the largest page the server allows (100, or 50 where
+  the server caps it) unless you pass `limit`. Scanning 2,000 military units takes 20
+  requests instead of 100.
+
+### New endpoints
+19 new resources: `article_interaction`, `asset_sale`, `contribution`,
+`country_diplomacy`, `employee`, `employee_event`, `giveaway`, `league`, `manager`,
+`manager_offer`, `map`, `mu_league`, `mu_sponsorship`, `poll`, `ranking_snapshot`, `shop`,
+`state_army_expense`, `sub_gift_drop`, `upgrade_construction`.
+
+New methods on existing resources: `alliance.get_strategic_resource_bonuses`,
+`article.get_pinned` / `get_welcome_by_country`, `battle.get_active_by_country` /
+`get_viewers_count`, `battle_ranking.get_private_mercenary_damage`,
+`country.get_strategic_resource_bonuses` / `get_unrest_data`, `election.get`,
+`game_config.get_max_bounty_rate`, `game_stat.get_badge_stats` / `get_milestone_stats` /
+`get_pp_money_value` / `get_pp_money_value_by_item` / `get_world_development`,
+`government.get_congress_seats`, `item_trading.get_top_orders_per_item_code` /
+`get_item_history`, `mercenary_contract_auction.get_active_auctions` /
+`get_bid_eligibility`, `mu.get_by_country` / `get_reputation_buy_status`,
+`party.get_inactive_member_ids`, `ranking.get_info` / `get_page` / `get_around`,
+`tournament.get_paginated`, `upgrade.get_map_upgrades`, `user.get_skills` /
+`get_today_claim_count`, `work.get_last_by_employee` / `get_stats_by_employee`.
+
+New enum values: `ArticleType.SAVED`, `BattleRankingEntityType.ALLIANCE`, five new
+`RankingType` values; new `StateArmyExpenseKind` and `RankingHistoryRange` enums.
+
+`mu.get_by_country(country_id)` filters on the client: the API ignores `countryId` on
+`mu.getManyPaginated`, so it pages through every unit (about 20 requests).
+
+### Deprecated
+- `ranking.get_ranking()`: use `ranking.get()` or `ranking.get_page()`.
+- `battle.get_ranking()`: use `client.battle_ranking.get()`.
+- `user.get_users_by_country()`: use `user.get_by_country(country_id, auto_items=True)`.
+
+### Internal
+- One resource registry: `WareraClient`'s annotations drive the async client, the sync
+  shim and the module-level `warera.<resource>` access, so the three can no longer drift.
+- Tests: contract tests on 129 recorded live responses check the procedure name, the
+  exact input and that no field is lost or stale. `WARERA_LIVE=1` runs the same tests
+  against the live API to detect drift (CI runs this daily). Hypothesis property tests
+  cover pagination and parameter forwarding. Invariant tests check every procedure is
+  documented and tested, every model field is optional, and enums match the spec.
+- CI runs on Python 3.10 and 3.13 and checks `ruff format`.
+
 ## [0.2.4] — 2026-08-12
 
 ### Bug Fixes

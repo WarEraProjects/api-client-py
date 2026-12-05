@@ -1,0 +1,71 @@
+{
+ "procedure": "transaction.getPaginatedTransactions",
+ "input": {
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b139cde24a032dbdac6c3a7",
+    "itemCode": "scraps",
+    "quantity": 2,
+    "sellerId": "6a92ed351c9eb12d57131f10",
+    "buyerId": "6a92ed351c9eb12d57131f10",
+    "transactionType": "dismantleItem",
+    "item": {
+     "_id": "6b0e3f0682a90ff37ef454ff",
+     "code": "knife",
+     "skills": {
+      "attack": 30,
+      "criticalChance": 1
+     },
+     "state": 0,
+     "maxState": 100,
+     "quantity": 1,
+     "lastAcquisitionAt": "2026-12-01T03:29:10.245Z"
+    },
+    "createdAt": "2026-12-05T05:10:54.411Z",
+    "updatedAt": "2026-12-05T05:10:54.411Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b139cde5a41345b3c9d5fa9",
+    "money": 4.5,
+    "itemCode": "iron",
+    "quantity": 50,
+    "sellerId": "699675a47bb099ced6938191",
+    "buyerId": "6b0b4647e288a96fcad389e2",
+    "sellerMuId": "6998fbe178786caeb63b959a",
+    "transactionType": "trading",
+    "offerCreatedAt": "2026-12-04T06:13:28.992Z",
+    "createdAt": "2026-12-05T05:10:54.147Z",
+    "updatedAt": "2026-12-05T05:10:54.147Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b139cde99f9c5983f69721f",
+    "itemCode": "case1",
+    "quantity": 1,
+    "sellerId": "6b092a71560710e6ac2da3c5",
+    "buyerId": "6b092a71560710e6ac2da3c5",
+    "transactionType": "openCase",
+    "item": {
+     "_id": "6b139cde99f9c5983f69721d",
+     "code": "rifle",
+     "skills": {
+      "attack": 83,
+      "criticalChance": 13
+     },
+     "state": 100,
+     "maxState": 100,
+     "quantity": 1,
+     "lastAcquisitionAt": "2026-12-05T05:10:54.043Z"
+    },
+    "createdAt": "2026-12-05T05:10:54.044Z",
+    "updatedAt": "2026-12-05T05:10:54.044Z",
+    "__v": 0
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wNVQwNToxMDo1NC4wNDRaIn0seyJ0Ijoic3RyIiwidiI6IjZiMTM5Y2RlOTlmOWM1OTgzZjY5NzIxZiJ9XQ"
+ }
+}

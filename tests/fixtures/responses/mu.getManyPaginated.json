@@ -1,0 +1,131 @@
+{
+ "procedure": "mu.getManyPaginated",
+ "input": {
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b1390a9439b258d0eabeb39",
+    "user": "6af7524baeabc5cba770e47d",
+    "region": "696a81f5882256e1db118212",
+    "country": "6813b6d546e731854c7ac848",
+    "name": "Reconnaissance Corps",
+    "members": [
+     "6af7524baeabc5cba770e47d"
+    ],
+    "roles": {
+     "managers": [
+      "6af7524baeabc5cba770e47d"
+     ],
+     "commanders": [
+      "6af7524baeabc5cba770e47d"
+     ]
+    },
+    "leveling": {
+     "level": 1,
+     "monthlyDamages": 0
+    },
+    "mercenaryReputation": 0,
+    "createdAt": "2026-12-05T04:18:49.698Z",
+    "updatedAt": "2026-12-05T05:01:39.145Z",
+    "__v": 0,
+    "activeUpgradeLevels": {
+     "dormitories": 1
+    },
+    "avatarUrl": "https://media.warera.io/avatars/mu/mu-6b1390a9439b258d0eabeb39-1796444953825-joxxscl1.jpg",
+    "lastAnnouncementAt": "2026-12-05T04:30:11.222Z",
+    "rankings": {
+     "muWealth": {
+      "value": 0,
+      "rank": 1841,
+      "tier": "bronze"
+     }
+    }
+   },
+   {
+    "_id": "6b1362ec412cebe3cb175b0e",
+    "user": "6aff84a5416c884d78eba8c4",
+    "region": "6813b7099403bc4170a5d987",
+    "country": "6813b6d546e731854c7ac84b",
+    "name": "My new military unit",
+    "members": [
+     "6aff84a5416c884d78eba8c4"
+    ],
+    "roles": {
+     "managers": [
+      "6aff84a5416c884d78eba8c4"
+     ],
+     "commanders": [
+      "6aff84a5416c884d78eba8c4"
+     ]
+    },
+    "leveling": {
+     "level": 1,
+     "monthlyDamages": 0
+    },
+    "mercenaryReputation": 0,
+    "createdAt": "2026-12-05T01:03:40.082Z",
+    "updatedAt": "2026-12-05T05:01:38.979Z",
+    "__v": 0,
+    "activeUpgradeLevels": {
+     "dormitories": 1
+    },
+    "rankings": {
+     "muWeeklyDamages": {
+      "value": 20166,
+      "rank": 1139,
+      "tier": "bronze"
+     },
+     "muDamages": {
+      "value": 20166,
+      "rank": 1820,
+      "tier": "bronze"
+     },
+     "muWealth": {
+      "value": 0,
+      "rank": 1841,
+      "tier": "bronze"
+     }
+    }
+   },
+   {
+    "_id": "6b13433a72f3f5ecbaee64cd",
+    "user": "6afff76a80319e23062440ed",
+    "region": "6813b70b9403bc4170a5dada",
+    "country": "6813b6d546e731854c7ac8ac",
+    "name": "Shadowcompany",
+    "members": [
+     "6afff76a80319e23062440ed"
+    ],
+    "roles": {
+     "managers": [
+      "6afff76a80319e23062440ed"
+     ],
+     "commanders": [
+      "6afff76a80319e23062440ed"
+     ]
+    },
+    "leveling": {
+     "level": 1,
+     "monthlyDamages": 0
+    },
+    "mercenaryReputation": 0,
+    "createdAt": "2026-12-04T22:48:26.845Z",
+    "updatedAt": "2026-12-05T05:01:39.127Z",
+    "__v": 0,
+    "activeUpgradeLevels": {
+     "dormitories": 1
+    },
+    "rankings": {
+     "muWealth": {
+      "value": 5,
+      "rank": 1744,
+      "tier": "bronze"
+     }
+    }
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wNFQyMjo0ODoyNi44NDVaIn0seyJ0Ijoic3RyIiwidiI6IjZiMTM0MzNhNzJmM2Y1ZWNiYWVlNjRjZCJ9XQ"
+ }
+}

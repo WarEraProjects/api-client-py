@@ -1,0 +1,5 @@
+{
+ "procedure": "user.getTodayClaimCount",
+ "input": null,
+ "response": 7905
+}

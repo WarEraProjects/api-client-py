@@ -1,0 +1,57 @@
+{
+ "procedure": "government.getByCountryId",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c"
+ },
+ "response": {
+  "_id": "6813b6f23e57e0601e792d9a",
+  "country": "6813b6d546e731854c7ac85c",
+  "congressMembers": [
+   "686c6d8fbe1cef5842840efe",
+   "68bf04ef22e66b5a24d4eac4",
+   "68ebeeee8170e6e1978e2c9c"
+  ],
+  "__v": 1,
+  "dates": {
+   "announcementCreatedAts": [
+    "2026-07-28T08:30:14.618Z"
+   ]
+  },
+  "president": "686c6d8fbe1cef5842840efe",
+  "vicePresident": "68bf04ef22e66b5a24d4eac4",
+  "ministers": [
+   {
+    "user": "69bae809a9ceb0160d9d6237",
+    "title": "minOfDefense",
+    "rights": [
+     "setOrders",
+     "manageResistance"
+    ],
+    "appointedAt": "2026-11-07T15:19:11.485Z",
+    "badgeGrantedAt": "2026-11-07T15:19:11.485Z"
+   },
+   {
+    "user": "68ebeeee8170e6e1978e2c9c",
+    "title": "minOfEconomy",
+    "rights": [
+     "manageInventory",
+     "manageMercenaryContracts",
+     "manageMercenaryContractProposals"
+    ],
+    "appointedAt": "2026-11-07T15:19:11.485Z",
+    "badgeGrantedAt": "2026-11-07T15:19:11.485Z"
+   },
+   {
+    "user": "6818ee3f286675c6788aff28",
+    "title": "minOfForeignAffairs",
+    "rights": [
+     "setOrders",
+     "pinArticle",
+     "pinMessage"
+    ],
+    "appointedAt": "2026-12-04T17:51:29.773Z",
+    "badgeGrantedAt": "2026-11-07T15:19:11.485Z"
+   }
+  ]
+ }
+}

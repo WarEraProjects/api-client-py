@@ -1,0 +1,30 @@
+{
+ "procedure": "election.getElection",
+ "input": {
+  "electionId": "6b135404ffa81d12de8a3903"
+ },
+ "response": {
+  "_id": "6b135404ffa81d12de8a3903",
+  "country": "6813b6d546e731854c7ac85c",
+  "electedCandidates": [],
+  "isActive": true,
+  "type": "congressList",
+  "candidates": [],
+  "votesStartAt": "2026-12-06T00:00:04.928Z",
+  "votesEndAt": "2026-12-07T00:00:04.929Z",
+  "votesCount": 0,
+  "electedCount": 5,
+  "createdAt": "2026-12-05T00:00:04.929Z",
+  "status": "candidate",
+  "lists": [
+   {
+    "party": "698cfccb842d2f3f5866bcad",
+    "registeredAt": "2026-12-05T00:32:06.311Z",
+    "registeredBy": "686c6d8fbe1cef5842840efe",
+    "members": []
+   }
+  ],
+  "__v": 0,
+  "votes": {}
+ }
+}

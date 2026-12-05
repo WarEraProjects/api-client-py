@@ -1,0 +1,18 @@
+{
+ "procedure": "battleRanking.getPrivateMercenaryDamage",
+ "input": {
+  "battleId": "6b138936c239dd13d1888e41"
+ },
+ "response": {
+  "attacker": 0,
+  "defender": 0,
+  "ground": {
+   "attacker": 0,
+   "defender": 0
+  },
+  "money": {
+   "attacker": 0,
+   "defender": 0
+  }
+ }
+}

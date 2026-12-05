@@ -1,0 +1,27 @@
+{
+ "procedure": "search.searchAnything",
+ "input": {
+  "searchText": "war"
+ },
+ "response": {
+  "userIds": [
+   "69d3f702238d99b4897c11b9",
+   "6a6681cdbabbe2e9699d7738",
+   "69761f39693b0f7fe8a222bd"
+  ],
+  "muIds": [
+   "6a65407be7c4b6238f92566f",
+   "6a10c761ac477bc85ab9947b",
+   "6955c186b1fc6d0b7b00fadc"
+  ],
+  "countryIds": [],
+  "regionIds": [],
+  "partyIds": [
+   "69ee8da3502247f11a68c06d",
+   "6a75fa999b7e078fa62f0898",
+   "6a1b69df2d3a67516ae12b11"
+  ],
+  "allianceIds": [],
+  "hasData": true
+ }
+}

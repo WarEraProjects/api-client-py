@@ -30,7 +30,8 @@ async def main() -> None:
     # To fetch multiple things concurrently, just use asyncio.gather!
     # The client's Auto-Batcher intercepts these requests, chunks them into
     # batches of 50, and sends them over the network in a single POST request.
-    user_ids = ["1", "2", "3", "4", "5"]
+    first_page = await warera.user.get_by_country(next(iter(all_countries)), limit=5)
+    user_ids = [u.id for u in first_page.items if u.id]
     print(f"\nFetching {len(user_ids)} users concurrently...")
 
     users = await asyncio.gather(

@@ -1,0 +1,27 @@
+{
+ "procedure": "company.getById",
+ "input": {
+  "companyId": "696fd77058b9cb99aa106eaa"
+ },
+ "response": {
+  "_id": "696fd77058b9cb99aa106eaa",
+  "user": "69635b3837d9d2bf6f331b22",
+  "region": "6813b7059403bc4170a5d76e",
+  "itemCode": "cookedFish",
+  "isFull": false,
+  "name": "KK",
+  "concreteInvested": 150,
+  "production": 31.46249999999905,
+  "activeUpgradeLevels": {
+   "storage": 2,
+   "automatedEngine": 7,
+   "breakRoom": 3
+  },
+  "createdAt": "2026-01-20T19:28:48.254Z",
+  "updatedAt": "2026-12-05T05:03:13.104Z",
+  "__v": 0,
+  "estimatedValue": 2787.032039277968,
+  "movedUpAt": "2026-12-05T04:51:24.997Z",
+  "freeMoves": 0
+ }
+}

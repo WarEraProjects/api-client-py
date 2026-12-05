@@ -1,0 +1,3423 @@
+{
+ "procedure": "gameConfig.getGameConfig",
+ "input": null,
+ "response": {
+  "user": {
+   "maxHunger": 10,
+   "maxEnergy": 100,
+   "maxConstructionPoints": 30,
+   "dailyXp": 100,
+   "isInactiveAfterDays": 3,
+   "fieldsToPopulate": "_id avatar username infos country skills currentValues leveling isActive buffs dates avatarUrl createdAt rankings militaryRank stats.damagesCount",
+   "dailyReward": {
+    "xp": 50,
+    "money": 10,
+    "case1": 1
+   },
+   "constructionEnergyCost": 10,
+   "xpPerAction": 10,
+   "energyCostPerAction": 10,
+   "resetSkillsCostPerPoint": 0.5,
+   "resetSkillDaysCooldown": 7,
+   "skillPresets": {
+    "nonPremiumMax": 3,
+    "premiumMax": 10
+   },
+   "takeControlCooldownInDays": 1,
+   "citizenshipDaysCooldown": 30,
+   "canTakeControlAtLevel": 25,
+   "regenDividedBy": 10,
+   "marketMinLevel": 5,
+   "featureUnlockLevels": {
+    "market": 5,
+    "managerJob": 10,
+    "mu": 5,
+    "party": 15,
+    "produceAll": 7,
+    "craft": 7,
+    "openAllCases": 7,
+    "bulkDismantle": 7,
+    "workforceChart": 15,
+    "fightSkills": 10
+   },
+   "equipmentSets": {
+    "nonPremiumMax": 1,
+    "premiumMax": 5
+   },
+   "kits": {
+    "nonPremiumMax": 6,
+    "premiumMax": 30
+   },
+   "donationMinLevel": 5,
+   "chatSlowmode": {
+    "liftedAtLevel": 15,
+    "duplicateWindowSeconds": 600,
+    "tiers": [
+     {
+      "minLevel": 1,
+      "cooldownSeconds": 30,
+      "maxPerHour": 20,
+      "newDirectPerDay": 3
+     },
+     {
+      "minLevel": 5,
+      "cooldownSeconds": 15,
+      "maxPerHour": 40,
+      "newDirectPerDay": 5
+     },
+     {
+      "minLevel": 10,
+      "cooldownSeconds": 5,
+      "maxPerHour": 120,
+      "newDirectPerDay": 10
+     }
+    ]
+   },
+   "activeCitizenMinLevel": 10,
+   "prestige": {
+    "enabled": true,
+    "enabledLevel": 50,
+    "xpPenalty": 65000,
+    "xpMultiplierPercent": 50,
+    "xpMultiplierPerLevelPercent": 10,
+    "skillBonusLevels": 1
+   }
+  },
+  "skills": {
+   "energy": {
+    "levels": {
+     "0": {
+      "value": 100,
+      "totalCost": 0,
+      "isABar": true,
+      "unlockAtLevel": 1
+     },
+     "1": {
+      "value": 110,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 1
+     },
+     "2": {
+      "value": 120,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 1
+     },
+     "3": {
+      "value": 130,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 1
+     },
+     "4": {
+      "value": 140,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 1
+     },
+     "5": {
+      "value": 150,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 1
+     },
+     "6": {
+      "value": 160,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 1
+     },
+     "7": {
+      "value": 170,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 1
+     },
+     "8": {
+      "value": 180,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 1
+     },
+     "9": {
+      "value": 190,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 1
+     },
+     "10": {
+      "value": 200,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 1
+     }
+    }
+   },
+   "stamina": {
+    "levels": {
+     "0": {
+      "value": 100,
+      "totalCost": 0,
+      "isABar": true,
+      "unlockAtLevel": 1
+     }
+    }
+   },
+   "health": {
+    "levels": {
+     "0": {
+      "value": 100,
+      "totalCost": 0,
+      "isABar": true,
+      "unlockAtLevel": 5
+     },
+     "1": {
+      "value": 110,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 5
+     },
+     "2": {
+      "value": 120,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 5
+     },
+     "3": {
+      "value": 130,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 5
+     },
+     "4": {
+      "value": 140,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 5
+     },
+     "5": {
+      "value": 150,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 5
+     },
+     "6": {
+      "value": 160,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 5
+     },
+     "7": {
+      "value": 170,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 5
+     },
+     "8": {
+      "value": 180,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 5
+     },
+     "9": {
+      "value": 190,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 5
+     },
+     "10": {
+      "value": 200,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 5
+     }
+    }
+   },
+   "hunger": {
+    "levels": {
+     "0": {
+      "value": 4,
+      "totalCost": 0,
+      "isABar": true,
+      "unlockAtLevel": 10
+     },
+     "1": {
+      "value": 5,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 10
+     },
+     "2": {
+      "value": 6,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 10
+     },
+     "3": {
+      "value": 7,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 10
+     },
+     "4": {
+      "value": 8,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 10
+     },
+     "5": {
+      "value": 9,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 10
+     },
+     "6": {
+      "value": 10,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 10
+     },
+     "7": {
+      "value": 11,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 10
+     },
+     "8": {
+      "value": 12,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 10
+     },
+     "9": {
+      "value": 13,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 10
+     },
+     "10": {
+      "value": 14,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 10
+     }
+    }
+   },
+   "attack": {
+    "levels": {
+     "0": {
+      "value": 100,
+      "totalCost": 0,
+      "unlockAtLevel": 1
+     },
+     "1": {
+      "value": 125,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 1
+     },
+     "2": {
+      "value": 150,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 1
+     },
+     "3": {
+      "value": 175,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 1
+     },
+     "4": {
+      "value": 200,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 1
+     },
+     "5": {
+      "value": 225,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 1
+     },
+     "6": {
+      "value": 250,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 1
+     },
+     "7": {
+      "value": 275,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 1
+     },
+     "8": {
+      "value": 300,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 1
+     },
+     "9": {
+      "value": 325,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 1
+     },
+     "10": {
+      "value": 350,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 1
+     }
+    }
+   },
+   "companies": {
+    "levels": {
+     "0": {
+      "value": 2,
+      "totalCost": 0,
+      "unlockAtLevel": 1
+     },
+     "1": {
+      "value": 3,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 1
+     },
+     "2": {
+      "value": 4,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 1
+     },
+     "3": {
+      "value": 5,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 1
+     },
+     "4": {
+      "value": 6,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 1
+     },
+     "5": {
+      "value": 7,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 1
+     },
+     "6": {
+      "value": 8,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 1
+     },
+     "7": {
+      "value": 9,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 1
+     },
+     "8": {
+      "value": 10,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 1
+     },
+     "9": {
+      "value": 11,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 1
+     },
+     "10": {
+      "value": 12,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 1
+     }
+    }
+   },
+   "production": {
+    "levels": {
+     "0": {
+      "value": 30,
+      "totalCost": 0,
+      "isABar": true,
+      "unlockAtLevel": 1
+     },
+     "1": {
+      "value": 33,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 1
+     },
+     "2": {
+      "value": 36,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 1
+     },
+     "3": {
+      "value": 39,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 1
+     },
+     "4": {
+      "value": 42,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 1
+     },
+     "5": {
+      "value": 45,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 1
+     },
+     "6": {
+      "value": 48,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 1
+     },
+     "7": {
+      "value": 51,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 1
+     },
+     "8": {
+      "value": 54,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 1
+     },
+     "9": {
+      "value": 57,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 1
+     },
+     "10": {
+      "value": 60,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 1
+     }
+    }
+   },
+   "criticalChance": {
+    "skillOverflow": "criticalDamages",
+    "skillOverflowValue": 4,
+    "levels": {
+     "0": {
+      "value": 10,
+      "totalCost": 0,
+      "unlockAtLevel": 5
+     },
+     "1": {
+      "value": 15,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 5
+     },
+     "2": {
+      "value": 20,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 5
+     },
+     "3": {
+      "value": 25,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 5
+     },
+     "4": {
+      "value": 30,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 5
+     },
+     "5": {
+      "value": 35,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 5
+     },
+     "6": {
+      "value": 40,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 5
+     },
+     "7": {
+      "value": 45,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 5
+     },
+     "8": {
+      "value": 50,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 5
+     },
+     "9": {
+      "value": 55,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 5
+     },
+     "10": {
+      "value": 60,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 5
+     }
+    }
+   },
+   "criticalDamages": {
+    "levels": {
+     "0": {
+      "value": 100,
+      "totalCost": 0,
+      "unlockAtLevel": 10
+     },
+     "1": {
+      "value": 120,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 10
+     },
+     "2": {
+      "value": 140,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 10
+     },
+     "3": {
+      "value": 160,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 10
+     },
+     "4": {
+      "value": 180,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 10
+     },
+     "5": {
+      "value": 200,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 10
+     },
+     "6": {
+      "value": 220,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 10
+     },
+     "7": {
+      "value": 240,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 10
+     },
+     "8": {
+      "value": 260,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 10
+     },
+     "9": {
+      "value": 280,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 10
+     },
+     "10": {
+      "value": 300,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 10
+     }
+    }
+   },
+   "armor": {
+    "softCap": 40,
+    "levels": {
+     "0": {
+      "value": 0,
+      "totalCost": 0,
+      "unlockAtLevel": 5
+     },
+     "1": {
+      "value": 6,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 5
+     },
+     "2": {
+      "value": 12,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 5
+     },
+     "3": {
+      "value": 18,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 5
+     },
+     "4": {
+      "value": 24,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 5
+     },
+     "5": {
+      "value": 30,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 5
+     },
+     "6": {
+      "value": 36,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 5
+     },
+     "7": {
+      "value": 42,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 5
+     },
+     "8": {
+      "value": 48,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 5
+     },
+     "9": {
+      "value": 54,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 5
+     },
+     "10": {
+      "value": 60,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 5
+     }
+    }
+   },
+   "precision": {
+    "skillOverflow": "attack",
+    "skillOverflowValue": 4,
+    "levels": {
+     "0": {
+      "value": 50,
+      "totalCost": 0,
+      "unlockAtLevel": 1
+     },
+     "1": {
+      "value": 55,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 1
+     },
+     "2": {
+      "value": 60,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 1
+     },
+     "3": {
+      "value": 65,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 1
+     },
+     "4": {
+      "value": 70,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 1
+     },
+     "5": {
+      "value": 75,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 1
+     },
+     "6": {
+      "value": 80,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 1
+     },
+     "7": {
+      "value": 85,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 1
+     },
+     "8": {
+      "value": 90,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 1
+     },
+     "9": {
+      "value": 95,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 1
+     },
+     "10": {
+      "value": 100,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 1
+     }
+    }
+   },
+   "dodge": {
+    "softCap": 40,
+    "levels": {
+     "0": {
+      "value": 0,
+      "totalCost": 0,
+      "unlockAtLevel": 10
+     },
+     "1": {
+      "value": 4,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 10
+     },
+     "2": {
+      "value": 8,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 10
+     },
+     "3": {
+      "value": 12,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 10
+     },
+     "4": {
+      "value": 16,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 10
+     },
+     "5": {
+      "value": 20,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 10
+     },
+     "6": {
+      "value": 24,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 10
+     },
+     "7": {
+      "value": 28,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 10
+     },
+     "8": {
+      "value": 32,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 10
+     },
+     "9": {
+      "value": 36,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 10
+     },
+     "10": {
+      "value": 40,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 10
+     }
+    }
+   },
+   "lootChance": {
+    "levels": {
+     "0": {
+      "value": 5,
+      "totalCost": 0,
+      "unlockAtLevel": 1
+     },
+     "1": {
+      "value": 7,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 1
+     },
+     "2": {
+      "value": 9,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 1
+     },
+     "3": {
+      "value": 11,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 1
+     },
+     "4": {
+      "value": 13,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 1
+     },
+     "5": {
+      "value": 15,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 1
+     },
+     "6": {
+      "value": 17,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 1
+     },
+     "7": {
+      "value": 19,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 1
+     },
+     "8": {
+      "value": 21,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 1
+     },
+     "9": {
+      "value": 23,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 1
+     },
+     "10": {
+      "value": 25,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 1
+     }
+    }
+   },
+   "management": {
+    "levels": {
+     "0": {
+      "value": 1,
+      "totalCost": 0,
+      "unlockAtLevel": 1
+     },
+     "1": {
+      "value": 2,
+      "totalCost": 1,
+      "cost": 1,
+      "unlockAtLevel": 1
+     },
+     "2": {
+      "value": 3,
+      "totalCost": 3,
+      "cost": 2,
+      "unlockAtLevel": 1
+     },
+     "3": {
+      "value": 4,
+      "totalCost": 6,
+      "cost": 3,
+      "unlockAtLevel": 1
+     },
+     "4": {
+      "value": 5,
+      "totalCost": 10,
+      "cost": 4,
+      "unlockAtLevel": 1
+     },
+     "5": {
+      "value": 6,
+      "totalCost": 15,
+      "cost": 5,
+      "unlockAtLevel": 1
+     },
+     "6": {
+      "value": 7,
+      "totalCost": 21,
+      "cost": 6,
+      "unlockAtLevel": 1
+     },
+     "7": {
+      "value": 8,
+      "totalCost": 28,
+      "cost": 7,
+      "unlockAtLevel": 1
+     },
+     "8": {
+      "value": 9,
+      "totalCost": 36,
+      "cost": 8,
+      "unlockAtLevel": 1
+     },
+     "9": {
+      "value": 10,
+      "totalCost": 45,
+      "cost": 9,
+      "unlockAtLevel": 1
+     },
+     "10": {
+      "value": 11,
+      "totalCost": 55,
+      "cost": 10,
+      "unlockAtLevel": 1
+     }
+    }
+   }
+  },
+  "battle": {
+   "locationGateEnabled": false,
+   "roundsToWin": 2,
+   "maxRounds": 15,
+   "pointsToWinRound": 300,
+   "tickPoints": {
+    "1": 1,
+    "100": 2,
+    "200": 3,
+    "300": 4,
+    "400": 5,
+    "500": 6
+   },
+   "healthCost": 10,
+   "countryOrderBonusPercent": 10,
+   "muOrderBonusPercent": 10,
+   "allianceDamagesBonusPercent": 10,
+   "enemyDamagesBonusPercent": 10,
+   "regionNotLinkedToCapitalMalusPercent": -25,
+   "lostAttackingRegionMalusPercent": -25,
+   "setCountryOrderMoneyCost": 30,
+   "setMuOrderMoneyCost": 10,
+   "setOrderMoneyCost": 40,
+   "patrioticBonusPercent": 20,
+   "occupyingYourRegionsMalusPercent": -50,
+   "govMemberBountyRewardPercent": 50,
+   "govMemberBountyMinPpPer1k": 1,
+   "hitFor1CaseInPool": 20,
+   "casesPer1kDamagesInPool": 1,
+   "rankingsLootPercentPer1kDmg": 1.5
+  },
+  "mapTravel": {
+   "movementEnabled": false,
+   "mapCasesEnabled": false,
+   "positionMarkerEnabled": false,
+   "staminaBarEnabled": true
+  },
+  "org": {
+   "constructionCost": 1000,
+   "moveCost": 5
+  },
+  "company": {
+   "constructionCostIncreasePerCompany": 50,
+   "moveCost": 5,
+   "changeItemCost": 5,
+   "depositResourceBonus": 30,
+   "destructionValuePercent": 80
+  },
+  "mu": {
+   "constructionCost": 300,
+   "moveCost": 5,
+   "destructionValuePercent": 80,
+   "maxOwnedMus": 3,
+   "helpCooldownHours": 12,
+   "healthPerHelp": 2,
+   "helperHealthPerHelp": 1,
+   "helpValue": 2,
+   "nationalityChangeCooldownDays": 30,
+   "nationalityChangeConcreteCost": 150
+  },
+  "law": {
+   "abusiveLawPossibleVotersNeeded": 5,
+   "abusiveLawsCooldownInDays": 3,
+   "lawVotesDurationHours": 24,
+   "votersRatioNeeded": 0.5,
+   "create_alliance": {
+    "cost": 20,
+    "maintenanceCost": 1
+   },
+   "leave_alliance": {
+    "cost": 0
+   },
+   "accept_join_alliance": {
+    "cost": 0
+   },
+   "define_enemy_country": {
+    "cost": 10,
+    "maintenanceCost": 3
+   },
+   "set_color_scheme": {
+    "cost": 5
+   },
+   "sendMoneyToCountry": {
+    "allianceTaxRate": 0.5,
+    "externalTaxRate": 1
+   }
+  },
+  "election": {
+   "candidateDurationHours": 24,
+   "electionVoteDurationHours": 24,
+   "voteMinLevel": 20,
+   "voteMinDaysSinceCitizenshipChange": 7,
+   "voteCitizenshipLockNewCountryMultiplier": 2,
+   "candidateMinLevel": 20,
+   "congressMaxSeats": 50
+  },
+  "badge": {
+   "referral": {
+    "reward": 0,
+    "rewardPp": 400,
+    "legacyReward": 20,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "foundingFather": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "countryPresident": {
+    "reward": 0,
+    "availabilities": [
+     "user"
+    ],
+    "cooldownDays": 20
+   },
+   "congressMember": {
+    "reward": 0,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "vicePresident": {
+    "reward": 0,
+    "availabilities": [
+     "user"
+    ],
+    "cooldownDays": 20
+   },
+   "govMember": {
+    "reward": 0,
+    "availabilities": [
+     "user"
+    ],
+    "cooldownDays": 20
+   },
+   "battleTop1": {
+    "reward": 0,
+    "rewardPp": 200,
+    "legacyReward": 10,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "roundTop1": {
+    "reward": 0,
+    "rewardPp": 100,
+    "legacyReward": 5,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "hardWorker": {
+    "reward": 0,
+    "rewardPp": 100,
+    "legacyReward": 5,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "battleTerrainTop1": {
+    "reward": 0,
+    "rewardPp": 200,
+    "legacyReward": 10,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "roundTerrainTop1": {
+    "reward": 0,
+    "rewardPp": 100,
+    "legacyReward": 5,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "voted": {
+    "reward": 0,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "coffee": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "alphaTester": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "bugFinder": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "resetSurvivor": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "prestige": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "premium": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "staff": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "giftPremium": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "welcomer": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "christmas2026": {
+    "reward": 0,
+    "uniqueMetadataKey": "skinPack",
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "sugarDaddy": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "babyBoomer": {
+    "reward": 0,
+    "rewardPp": 2000,
+    "legacyReward": 100,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "countryTournamentWinner": {
+    "reward": 0,
+    "rewardPp": 1000,
+    "legacyReward": 50,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "country",
+     "user"
+    ]
+   },
+   "muTournamentWinner": {
+    "reward": 0,
+    "rewardPp": 1000,
+    "legacyReward": 50,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "mu",
+     "user"
+    ]
+   },
+   "giveawayWinner": {
+    "reward": 0,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "popularArticle": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "uniqueMetadataKey": "article",
+    "availabilities": [
+     "user"
+    ]
+   },
+   "leagueWinner": {
+    "reward": 0,
+    "uniqueMetadataKey": "league",
+    "availabilities": [
+     "user"
+    ]
+   },
+   "muLeagueWinnerBronze": {
+    "reward": 0,
+    "uniqueMetadataKey": "muLeague",
+    "availabilities": [
+     "mu",
+     "user"
+    ]
+   },
+   "muLeagueWinnerSilver": {
+    "reward": 0,
+    "uniqueMetadataKey": "muLeague",
+    "availabilities": [
+     "mu",
+     "user"
+    ]
+   },
+   "muLeagueWinner": {
+    "reward": 0,
+    "uniqueMetadataKey": "muLeague",
+    "availabilities": [
+     "mu",
+     "user"
+    ]
+   },
+   "muLeagueWinnerPlatinum": {
+    "reward": 0,
+    "uniqueMetadataKey": "muLeague",
+    "availabilities": [
+     "mu",
+     "user"
+    ]
+   },
+   "muLeagueWinnerDiamond": {
+    "reward": 0,
+    "uniqueMetadataKey": "muLeague",
+    "availabilities": [
+     "mu",
+     "user"
+    ]
+   },
+   "muLeagueWinnerMaster": {
+    "reward": 0,
+    "uniqueMetadataKey": "muLeague",
+    "availabilities": [
+     "mu",
+     "user"
+    ]
+   },
+   "translator": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   },
+   "exploitFinder": {
+    "reward": 0,
+    "preserveBetweenReset": true,
+    "availabilities": [
+     "user"
+    ]
+   }
+  },
+  "mergingCost": {
+   "common": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 16,
+   "legendary": 32,
+   "mythic": 64
+  },
+  "upgradesConfig": {
+   "headquarters": {
+    "canBeDisabled": true,
+    "pendingDurationHours": 3,
+    "canDowngrade": true,
+    "levels": {
+     "1": {
+      "level": 1,
+      "steelCost": 100,
+      "maintenanceCost": 1,
+      "stats": {
+       "attackBonus": 5
+      }
+     },
+     "2": {
+      "level": 2,
+      "steelCost": 200,
+      "maintenanceCost": 2,
+      "stats": {
+       "attackBonus": 10
+      }
+     },
+     "3": {
+      "level": 3,
+      "steelCost": 300,
+      "maintenanceCost": 5,
+      "stats": {
+       "attackBonus": 15
+      }
+     },
+     "4": {
+      "level": 4,
+      "steelCost": 600,
+      "maintenanceCost": 10,
+      "stats": {
+       "attackBonus": 20
+      }
+     }
+    }
+   },
+   "dormitories": {
+    "canDowngrade": true,
+    "levels": {
+     "1": {
+      "level": 1,
+      "steelCost": 0,
+      "stats": {
+       "members": 5
+      }
+     },
+     "2": {
+      "level": 2,
+      "steelCost": 200,
+      "stats": {
+       "members": 10
+      }
+     },
+     "3": {
+      "level": 3,
+      "steelCost": 300,
+      "stats": {
+       "members": 15
+      }
+     },
+     "4": {
+      "level": 4,
+      "steelCost": 400,
+      "stats": {
+       "members": 20
+      }
+     },
+     "5": {
+      "level": 5,
+      "steelCost": 500,
+      "stats": {
+       "members": 25
+      }
+     }
+    }
+   },
+   "bunker": {
+    "canDowngrade": true,
+    "pendingDurationHours": 12,
+    "canBeDisabled": true,
+    "canBeDestroyed": true,
+    "levels": {
+     "1": {
+      "level": 1,
+      "steelCost": 100,
+      "constructionPointsCost": 100,
+      "maintenanceCostCountryDevScale": 0.04,
+      "minimumMaintenanceCost": 1,
+      "stats": {
+       "defenseBonus": 5
+      }
+     },
+     "2": {
+      "level": 2,
+      "steelCost": 200,
+      "constructionPointsCost": 200,
+      "maintenanceCostCountryDevScale": 0.08,
+      "minimumMaintenanceCost": 2,
+      "stats": {
+       "defenseBonus": 10
+      }
+     },
+     "3": {
+      "level": 3,
+      "steelCost": 300,
+      "constructionPointsCost": 300,
+      "maintenanceCostCountryDevScale": 0.16,
+      "minimumMaintenanceCost": 5,
+      "stats": {
+       "defenseBonus": 15
+      }
+     },
+     "4": {
+      "level": 4,
+      "steelCost": 500,
+      "constructionPointsCost": 500,
+      "maintenanceCostCountryDevScale": 0.32,
+      "minimumMaintenanceCost": 10,
+      "stats": {
+       "defenseBonus": 20
+      }
+     },
+     "5": {
+      "level": 5,
+      "steelCost": 1000,
+      "constructionPointsCost": 1000,
+      "maintenanceCostCountryDevScale": 0.64,
+      "minimumMaintenanceCost": 25,
+      "stats": {
+       "defenseBonus": 25
+      }
+     }
+    }
+   },
+   "pacificationCenter": {
+    "canDowngrade": true,
+    "pendingDurationHours": 12,
+    "canBeDisabled": true,
+    "canBeDestroyed": true,
+    "levels": {
+     "1": {
+      "level": 1,
+      "steelCost": 100,
+      "constructionPointsCost": 100,
+      "maintenanceCostRegionDevScale": 0.05,
+      "minimumMaintenanceCost": 1,
+      "stats": {
+       "resistanceGrowthReduction": 0.05
+      }
+     },
+     "2": {
+      "level": 2,
+      "steelCost": 200,
+      "constructionPointsCost": 200,
+      "maintenanceCostRegionDevScale": 0.1,
+      "minimumMaintenanceCost": 2,
+      "stats": {
+       "resistanceGrowthReduction": 0.1
+      }
+     },
+     "3": {
+      "level": 3,
+      "steelCost": 300,
+      "constructionPointsCost": 300,
+      "maintenanceCostRegionDevScale": 0.2,
+      "minimumMaintenanceCost": 5,
+      "stats": {
+       "resistanceGrowthReduction": 0.15
+      }
+     },
+     "4": {
+      "level": 4,
+      "steelCost": 500,
+      "constructionPointsCost": 500,
+      "maintenanceCostRegionDevScale": 0.4,
+      "minimumMaintenanceCost": 10,
+      "stats": {
+       "resistanceGrowthReduction": 0.2
+      }
+     },
+     "5": {
+      "level": 5,
+      "steelCost": 1000,
+      "constructionPointsCost": 1000,
+      "maintenanceCostRegionDevScale": 0.8,
+      "minimumMaintenanceCost": 25,
+      "stats": {
+       "resistanceGrowthReduction": 0.25
+      }
+     }
+    }
+   },
+   "base": {
+    "canDowngrade": true,
+    "pendingDurationHours": 12,
+    "canBeDisabled": true,
+    "canBeDestroyed": true,
+    "levels": {
+     "1": {
+      "level": 1,
+      "steelCost": 100,
+      "constructionPointsCost": 100,
+      "maintenanceCostCountryDevScale": 0.04,
+      "minimumMaintenanceCost": 1,
+      "stats": {
+       "attackBonus": 5
+      }
+     },
+     "2": {
+      "level": 2,
+      "steelCost": 200,
+      "constructionPointsCost": 200,
+      "maintenanceCostCountryDevScale": 0.08,
+      "minimumMaintenanceCost": 2,
+      "stats": {
+       "attackBonus": 10
+      }
+     },
+     "3": {
+      "level": 3,
+      "steelCost": 300,
+      "constructionPointsCost": 300,
+      "maintenanceCostCountryDevScale": 0.16,
+      "minimumMaintenanceCost": 5,
+      "stats": {
+       "attackBonus": 15
+      }
+     },
+     "4": {
+      "level": 4,
+      "steelCost": 500,
+      "constructionPointsCost": 500,
+      "maintenanceCostCountryDevScale": 0.32,
+      "minimumMaintenanceCost": 10,
+      "stats": {
+       "attackBonus": 20
+      }
+     },
+     "5": {
+      "level": 5,
+      "steelCost": 1000,
+      "constructionPointsCost": 1000,
+      "maintenanceCostCountryDevScale": 0.64,
+      "minimumMaintenanceCost": 25,
+      "stats": {
+       "attackBonus": 25
+      }
+     }
+    }
+   },
+   "storage": {
+    "canDowngrade": true,
+    "pendingDurationHours": 6,
+    "levels": {
+     "1": {
+      "level": 1,
+      "steelCost": 0,
+      "constructionPointsCost": 0,
+      "stats": {
+       "maxProduction": 200
+      }
+     },
+     "2": {
+      "level": 2,
+      "steelCost": 10,
+      "constructionPointsCost": 20,
+      "stats": {
+       "maxProduction": 400
+      }
+     },
+     "3": {
+      "level": 3,
+      "steelCost": 20,
+      "constructionPointsCost": 40,
+      "stats": {
+       "maxProduction": 600
+      }
+     },
+     "4": {
+      "level": 4,
+      "steelCost": 40,
+      "constructionPointsCost": 80,
+      "stats": {
+       "maxProduction": 800
+      }
+     },
+     "5": {
+      "level": 5,
+      "steelCost": 80,
+      "constructionPointsCost": 160,
+      "stats": {
+       "maxProduction": 1000
+      }
+     },
+     "6": {
+      "level": 6,
+      "steelCost": 160,
+      "constructionPointsCost": 320,
+      "stats": {
+       "maxProduction": 1200
+      }
+     },
+     "7": {
+      "level": 7,
+      "steelCost": 320,
+      "constructionPointsCost": 680,
+      "stats": {
+       "maxProduction": 1400
+      }
+     }
+    }
+   },
+   "automatedEngine": {
+    "canDowngrade": true,
+    "pendingDurationHours": 6,
+    "levels": {
+     "1": {
+      "level": 1,
+      "steelCost": 0,
+      "constructionPointsCost": 0,
+      "stats": {
+       "dailyProd": 24
+      }
+     },
+     "2": {
+      "level": 2,
+      "steelCost": 20,
+      "constructionPointsCost": 20,
+      "stats": {
+       "dailyProd": 48
+      }
+     },
+     "3": {
+      "level": 3,
+      "steelCost": 40,
+      "constructionPointsCost": 40,
+      "stats": {
+       "dailyProd": 72
+      }
+     },
+     "4": {
+      "level": 4,
+      "steelCost": 80,
+      "constructionPointsCost": 80,
+      "stats": {
+       "dailyProd": 96
+      }
+     },
+     "5": {
+      "level": 5,
+      "steelCost": 160,
+      "constructionPointsCost": 160,
+      "stats": {
+       "dailyProd": 120
+      }
+     },
+     "6": {
+      "level": 6,
+      "steelCost": 320,
+      "constructionPointsCost": 320,
+      "stats": {
+       "dailyProd": 144
+      }
+     },
+     "7": {
+      "level": 7,
+      "steelCost": 640,
+      "constructionPointsCost": 680,
+      "stats": {
+       "dailyProd": 168
+      }
+     }
+    }
+   },
+   "breakRoom": {
+    "canDowngrade": true,
+    "levels": {
+     "1": {
+      "level": 1,
+      "steelCost": 0,
+      "stats": {
+       "maxWorkers": 1
+      }
+     },
+     "2": {
+      "level": 2,
+      "steelCost": 20,
+      "stats": {
+       "maxWorkers": 2
+      }
+     },
+     "3": {
+      "level": 3,
+      "steelCost": 80,
+      "stats": {
+       "maxWorkers": 3
+      }
+     }
+    }
+   }
+  },
+  "upgrade": {
+   "refundPercent": 80,
+   "regionUpgradeCooldownHours": 8,
+   "regionDowngradeCooldownHours": 8,
+   "constructionPointsPerContribution": 10,
+   "constructionContributionMinLevel": 15
+  },
+  "items": {
+   "limestone": {
+    "type": "raw",
+    "code": "limestone",
+    "rarity": "common",
+    "productionPoints": 1,
+    "isDeposit": true,
+    "climates": [
+     "moderate",
+     "arid"
+    ],
+    "isTradable": true
+   },
+   "grain": {
+    "type": "raw",
+    "code": "grain",
+    "rarity": "common",
+    "productionPoints": 1,
+    "isDeposit": true,
+    "climates": [
+     "moderate",
+     "tropical"
+    ],
+    "isTradable": true,
+    "IconComponent": {
+     "compare": null
+    }
+   },
+   "livestock": {
+    "type": "raw",
+    "code": "livestock",
+    "rarity": "common",
+    "productionPoints": 20,
+    "isDeposit": true,
+    "climates": [
+     "moderate",
+     "tropical"
+    ],
+    "isTradable": true,
+    "IconComponent": {
+     "compare": null
+    }
+   },
+   "fish": {
+    "type": "raw",
+    "code": "fish",
+    "rarity": "common",
+    "productionPoints": 40,
+    "isDeposit": true,
+    "climates": [
+     "polar"
+    ],
+    "isTradable": true,
+    "IconComponent": {
+     "compare": null
+    }
+   },
+   "iron": {
+    "type": "raw",
+    "code": "iron",
+    "rarity": "common",
+    "productionPoints": 1,
+    "isDeposit": true,
+    "climates": [
+     "moderate",
+     "arid",
+     "tropical"
+    ],
+    "isTradable": true
+   },
+   "coca": {
+    "type": "raw",
+    "code": "coca",
+    "rarity": "common",
+    "productionPoints": 1,
+    "climates": [
+     "tropical"
+    ],
+    "isDeposit": true,
+    "IconComponent": {
+     "compare": null
+    },
+    "isTradable": true
+   },
+   "lead": {
+    "type": "raw",
+    "code": "lead",
+    "rarity": "common",
+    "productionPoints": 1,
+    "isDeposit": true,
+    "climates": [
+     "moderate",
+     "arid",
+     "polar"
+    ],
+    "isTradable": true
+   },
+   "petroleum": {
+    "type": "raw",
+    "code": "petroleum",
+    "rarity": "common",
+    "IconComponent": {
+     "compare": null
+    },
+    "productionPoints": 1,
+    "isDeposit": true,
+    "climates": [
+     "moderate",
+     "arid",
+     "tropical"
+    ],
+    "isTradable": true
+   },
+   "wood": {
+    "type": "raw",
+    "code": "wood",
+    "rarity": "common",
+    "IconComponent": {
+     "compare": null
+    },
+    "productionPoints": 1,
+    "isDeposit": true,
+    "climates": [
+     "moderate",
+     "tropical",
+     "polar"
+    ],
+    "isTradable": true
+   },
+   "concrete": {
+    "type": "product",
+    "code": "concrete",
+    "rarity": "uncommon",
+    "productionPoints": 10,
+    "productionNeeds": {
+     "limestone": 10
+    },
+    "isTradable": true
+   },
+   "steel": {
+    "type": "product",
+    "code": "steel",
+    "rarity": "uncommon",
+    "productionPoints": 10,
+    "productionNeeds": {
+     "iron": 10
+    },
+    "isTradable": true
+   },
+   "bread": {
+    "type": "product",
+    "code": "bread",
+    "rarity": "uncommon",
+    "productionPoints": 10,
+    "IconComponent": {
+     "compare": null
+    },
+    "productionNeeds": {
+     "grain": 10
+    },
+    "flatStats": {
+     "healthRegenPercent": 10
+    },
+    "isConsumable": true,
+    "isTradable": true,
+    "iconImg": "bread.webp"
+   },
+   "steak": {
+    "type": "product",
+    "code": "steak",
+    "rarity": "rare",
+    "productionPoints": 20,
+    "productionNeeds": {
+     "livestock": 1
+    },
+    "flatStats": {
+     "healthRegenPercent": 15
+    },
+    "isConsumable": true,
+    "isTradable": true,
+    "IconComponent": {
+     "compare": null
+    }
+   },
+   "cookedFish": {
+    "type": "product",
+    "code": "cookedFish",
+    "rarity": "epic",
+    "productionPoints": 40,
+    "productionNeeds": {
+     "fish": 1
+    },
+    "flatStats": {
+     "healthRegenPercent": 20
+    },
+    "isConsumable": true,
+    "isTradable": true
+   },
+   "lightAmmo": {
+    "type": "product",
+    "code": "lightAmmo",
+    "usage": "ammo",
+    "skinSlot": "lightAmmo",
+    "rarity": "uncommon",
+    "productionPoints": 1,
+    "productionNeeds": {
+     "lead": 1
+    },
+    "flatStats": {
+     "percentAttack": 10
+    },
+    "isTradable": true
+   },
+   "ammo": {
+    "type": "product",
+    "code": "ammo",
+    "usage": "ammo",
+    "skinSlot": "ammo",
+    "rarity": "rare",
+    "productionPoints": 4,
+    "productionNeeds": {
+     "lead": 4
+    },
+    "flatStats": {
+     "percentAttack": 20
+    },
+    "isTradable": true
+   },
+   "cocain": {
+    "type": "product",
+    "code": "cocain",
+    "rarity": "epic",
+    "IconComponent": {
+     "compare": null
+    },
+    "productionPoints": 200,
+    "productionNeeds": {
+     "coca": 200
+    },
+    "flatStats": {
+     "percentAttack": 60,
+     "buffDurationHours": 8,
+     "debuffDurationHours": 15.5
+    },
+    "isTradable": true
+   },
+   "oil": {
+    "type": "product",
+    "code": "oil",
+    "rarity": "uncommon",
+    "IconComponent": {
+     "compare": null
+    },
+    "productionPoints": 1,
+    "productionNeeds": {
+     "petroleum": 1
+    },
+    "isTradable": true
+   },
+   "paper": {
+    "type": "product",
+    "code": "paper",
+    "rarity": "uncommon",
+    "IconComponent": {
+     "compare": null
+    },
+    "productionPoints": 1,
+    "productionNeeds": {
+     "wood": 1
+    },
+    "isTradable": true
+   },
+   "heavyAmmo": {
+    "type": "product",
+    "code": "heavyAmmo",
+    "usage": "ammo",
+    "skinSlot": "heavyAmmo",
+    "rarity": "epic",
+    "IconComponent": {
+     "compare": null
+    },
+    "flatStats": {
+     "percentAttack": 40
+    },
+    "productionPoints": 16,
+    "productionNeeds": {
+     "lead": 16
+    },
+    "isTradable": true
+   },
+   "knife": {
+    "type": "weapon",
+    "code": "knife",
+    "usage": "weapon",
+    "skinSlot": "knife",
+    "rarity": "common",
+    "IconComponent": {
+     "compare": null
+    },
+    "dynamicStats": {
+     "attack": [
+      21,
+      40
+     ],
+     "criticalChance": [
+      1,
+      5
+     ]
+    }
+   },
+   "gun": {
+    "type": "weapon",
+    "code": "gun",
+    "usage": "weapon",
+    "skinSlot": "gun",
+    "rarity": "uncommon",
+    "IconComponent": {
+     "compare": null
+    },
+    "dynamicStats": {
+     "attack": [
+      51,
+      60
+     ],
+     "criticalChance": [
+      6,
+      10
+     ]
+    }
+   },
+   "rifle": {
+    "type": "weapon",
+    "code": "rifle",
+    "usage": "weapon",
+    "skinSlot": "rifle",
+    "rarity": "rare",
+    "dynamicStats": {
+     "attack": [
+      71,
+      90
+     ],
+     "criticalChance": [
+      11,
+      15
+     ]
+    }
+   },
+   "sniper": {
+    "type": "weapon",
+    "code": "sniper",
+    "usage": "weapon",
+    "skinSlot": "sniper",
+    "rarity": "epic",
+    "dynamicStats": {
+     "attack": [
+      101,
+      130
+     ],
+     "criticalChance": [
+      16,
+      20
+     ]
+    }
+   },
+   "tank": {
+    "type": "weapon",
+    "code": "tank",
+    "usage": "weapon",
+    "skinSlot": "tank",
+    "rarity": "legendary",
+    "IconComponent": {
+     "compare": null
+    },
+    "dynamicStats": {
+     "attack": [
+      141,
+      170
+     ],
+     "criticalChance": [
+      26,
+      35
+     ]
+    }
+   },
+   "jet": {
+    "type": "weapon",
+    "code": "jet",
+    "usage": "weapon",
+    "skinSlot": "jet",
+    "rarity": "mythic",
+    "dynamicStats": {
+     "attack": [
+      221,
+      300
+     ],
+     "criticalChance": [
+      41,
+      50
+     ]
+    }
+   },
+   "case1": {
+    "usage": "case",
+    "type": "case",
+    "code": "case1",
+    "rarity": "legendary",
+    "isTradable": true
+   },
+   "case2": {
+    "usage": "case",
+    "type": "case",
+    "code": "case2",
+    "rarity": "mythic",
+    "isTradable": true
+   },
+   "woodenCase": {
+    "usage": "case",
+    "type": "case",
+    "code": "woodenCase",
+    "rarity": "legendary",
+    "isTradable": false
+   },
+   "toolbox": {
+    "usage": "case",
+    "type": "case",
+    "code": "toolbox",
+    "rarity": "legendary",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolbox.webp",
+    "isTradable": false
+   },
+   "scraps": {
+    "type": "product",
+    "code": "scraps",
+    "rarity": "rare",
+    "isTradable": true
+   },
+   "toolScraps": {
+    "type": "product",
+    "code": "toolScraps",
+    "rarity": "rare",
+    "IconComponent": {
+     "compare": null
+    },
+    "isTradable": false
+   },
+   "helmet1": {
+    "type": "equipment",
+    "code": "helmet1",
+    "usage": "helmet",
+    "skinSlot": "helmet",
+    "rarity": "common",
+    "iconImg": "helmet.webp",
+    "dynamicStats": {
+     "criticalDamages": [
+      1,
+      15
+     ]
+    }
+   },
+   "helmet2": {
+    "type": "equipment",
+    "code": "helmet2",
+    "usage": "helmet",
+    "skinSlot": "helmet",
+    "rarity": "uncommon",
+    "iconImg": "helmet.webp",
+    "dynamicStats": {
+     "criticalDamages": [
+      16,
+      30
+     ]
+    }
+   },
+   "helmet3": {
+    "type": "equipment",
+    "code": "helmet3",
+    "usage": "helmet",
+    "skinSlot": "helmet",
+    "rarity": "rare",
+    "iconImg": "helmet.webp",
+    "dynamicStats": {
+     "criticalDamages": [
+      31,
+      50
+     ]
+    }
+   },
+   "helmet4": {
+    "type": "equipment",
+    "code": "helmet4",
+    "usage": "helmet",
+    "skinSlot": "helmet",
+    "rarity": "epic",
+    "iconImg": "helmet.webp",
+    "dynamicStats": {
+     "criticalDamages": [
+      71,
+      90
+     ]
+    }
+   },
+   "helmet5": {
+    "type": "equipment",
+    "code": "helmet5",
+    "usage": "helmet",
+    "skinSlot": "helmet",
+    "rarity": "legendary",
+    "iconImg": "helmet.webp",
+    "dynamicStats": {
+     "criticalDamages": [
+      91,
+      110
+     ]
+    }
+   },
+   "helmet6": {
+    "type": "equipment",
+    "code": "helmet6",
+    "usage": "helmet",
+    "skinSlot": "helmet",
+    "rarity": "mythic",
+    "iconImg": "helmet.webp",
+    "dynamicStats": {
+     "criticalDamages": [
+      121,
+      150
+     ]
+    }
+   },
+   "chest1": {
+    "type": "equipment",
+    "code": "chest1",
+    "usage": "chest",
+    "skinSlot": "chest",
+    "rarity": "common",
+    "iconImg": "chest.webp",
+    "dynamicStats": {
+     "armor": [
+      1,
+      5
+     ]
+    }
+   },
+   "chest2": {
+    "type": "equipment",
+    "code": "chest2",
+    "usage": "chest",
+    "skinSlot": "chest",
+    "rarity": "uncommon",
+    "iconImg": "chest.webp",
+    "dynamicStats": {
+     "armor": [
+      6,
+      10
+     ]
+    }
+   },
+   "chest3": {
+    "type": "equipment",
+    "code": "chest3",
+    "usage": "chest",
+    "skinSlot": "chest",
+    "rarity": "rare",
+    "iconImg": "chest.webp",
+    "dynamicStats": {
+     "armor": [
+      11,
+      15
+     ]
+    }
+   },
+   "chest4": {
+    "type": "equipment",
+    "code": "chest4",
+    "usage": "chest",
+    "skinSlot": "chest",
+    "rarity": "epic",
+    "iconImg": "chest.webp",
+    "dynamicStats": {
+     "armor": [
+      21,
+      30
+     ]
+    }
+   },
+   "chest5": {
+    "type": "equipment",
+    "code": "chest5",
+    "usage": "chest",
+    "skinSlot": "chest",
+    "rarity": "legendary",
+    "iconImg": "chest.webp",
+    "dynamicStats": {
+     "armor": [
+      36,
+      50
+     ]
+    }
+   },
+   "chest6": {
+    "type": "equipment",
+    "code": "chest6",
+    "usage": "chest",
+    "skinSlot": "chest",
+    "rarity": "mythic",
+    "iconImg": "chest.webp",
+    "dynamicStats": {
+     "armor": [
+      56,
+      70
+     ]
+    }
+   },
+   "boots1": {
+    "type": "equipment",
+    "code": "boots1",
+    "usage": "boots",
+    "skinSlot": "boots",
+    "rarity": "common",
+    "iconImg": "boots.webp",
+    "dynamicStats": {
+     "dodge": [
+      1,
+      5
+     ]
+    }
+   },
+   "boots2": {
+    "type": "equipment",
+    "code": "boots2",
+    "usage": "boots",
+    "skinSlot": "boots",
+    "rarity": "uncommon",
+    "iconImg": "boots.webp",
+    "dynamicStats": {
+     "dodge": [
+      6,
+      10
+     ]
+    }
+   },
+   "boots3": {
+    "type": "equipment",
+    "code": "boots3",
+    "usage": "boots",
+    "skinSlot": "boots",
+    "rarity": "rare",
+    "iconImg": "boots.webp",
+    "dynamicStats": {
+     "dodge": [
+      11,
+      15
+     ]
+    }
+   },
+   "boots4": {
+    "type": "equipment",
+    "code": "boots4",
+    "usage": "boots",
+    "skinSlot": "boots",
+    "rarity": "epic",
+    "iconImg": "boots.webp",
+    "dynamicStats": {
+     "dodge": [
+      21,
+      25
+     ]
+    }
+   },
+   "boots5": {
+    "type": "equipment",
+    "code": "boots5",
+    "usage": "boots",
+    "skinSlot": "boots",
+    "rarity": "legendary",
+    "iconImg": "boots.webp",
+    "dynamicStats": {
+     "dodge": [
+      31,
+      40
+     ]
+    }
+   },
+   "boots6": {
+    "type": "equipment",
+    "code": "boots6",
+    "usage": "boots",
+    "skinSlot": "boots",
+    "rarity": "mythic",
+    "iconImg": "boots.webp",
+    "dynamicStats": {
+     "dodge": [
+      51,
+      60
+     ]
+    }
+   },
+   "gloves1": {
+    "type": "equipment",
+    "code": "gloves1",
+    "usage": "gloves",
+    "skinSlot": "gloves",
+    "rarity": "common",
+    "iconImg": "gloves.webp",
+    "dynamicStats": {
+     "precision": [
+      1,
+      5
+     ]
+    }
+   },
+   "gloves2": {
+    "type": "equipment",
+    "code": "gloves2",
+    "usage": "gloves",
+    "skinSlot": "gloves",
+    "rarity": "uncommon",
+    "iconImg": "gloves.webp",
+    "dynamicStats": {
+     "precision": [
+      6,
+      10
+     ]
+    }
+   },
+   "gloves3": {
+    "type": "equipment",
+    "code": "gloves3",
+    "usage": "gloves",
+    "skinSlot": "gloves",
+    "rarity": "rare",
+    "iconImg": "gloves.webp",
+    "dynamicStats": {
+     "precision": [
+      11,
+      15
+     ]
+    }
+   },
+   "gloves4": {
+    "type": "equipment",
+    "code": "gloves4",
+    "usage": "gloves",
+    "skinSlot": "gloves",
+    "rarity": "epic",
+    "iconImg": "gloves.webp",
+    "dynamicStats": {
+     "precision": [
+      21,
+      25
+     ]
+    }
+   },
+   "gloves5": {
+    "type": "equipment",
+    "code": "gloves5",
+    "usage": "gloves",
+    "skinSlot": "gloves",
+    "rarity": "legendary",
+    "iconImg": "gloves.webp",
+    "dynamicStats": {
+     "precision": [
+      31,
+      40
+     ]
+    }
+   },
+   "gloves6": {
+    "type": "equipment",
+    "code": "gloves6",
+    "usage": "gloves",
+    "skinSlot": "gloves",
+    "rarity": "mythic",
+    "iconImg": "gloves.webp",
+    "dynamicStats": {
+     "precision": [
+      51,
+      60
+     ]
+    }
+   },
+   "pants1": {
+    "usage": "pants",
+    "type": "equipment",
+    "code": "pants1",
+    "skinSlot": "pants",
+    "rarity": "common",
+    "iconImg": "pants.webp",
+    "dynamicStats": {
+     "armor": [
+      1,
+      5
+     ]
+    }
+   },
+   "pants2": {
+    "usage": "pants",
+    "type": "equipment",
+    "code": "pants2",
+    "skinSlot": "pants",
+    "rarity": "uncommon",
+    "iconImg": "pants.webp",
+    "dynamicStats": {
+     "armor": [
+      6,
+      10
+     ]
+    }
+   },
+   "pants3": {
+    "usage": "pants",
+    "type": "equipment",
+    "code": "pants3",
+    "skinSlot": "pants",
+    "rarity": "rare",
+    "iconImg": "pants.webp",
+    "dynamicStats": {
+     "armor": [
+      11,
+      15
+     ]
+    }
+   },
+   "pants4": {
+    "usage": "pants",
+    "type": "equipment",
+    "code": "pants4",
+    "skinSlot": "pants",
+    "rarity": "epic",
+    "iconImg": "pants.webp",
+    "dynamicStats": {
+     "armor": [
+      21,
+      30
+     ]
+    }
+   },
+   "pants5": {
+    "usage": "pants",
+    "type": "equipment",
+    "code": "pants5",
+    "skinSlot": "pants",
+    "rarity": "legendary",
+    "iconImg": "pants.webp",
+    "dynamicStats": {
+     "armor": [
+      36,
+      50
+     ]
+    }
+   },
+   "pants6": {
+    "usage": "pants",
+    "type": "equipment",
+    "code": "pants6",
+    "skinSlot": "pants",
+    "rarity": "mythic",
+    "iconImg": "pants.webp",
+    "dynamicStats": {
+     "armor": [
+      56,
+      70
+     ]
+    }
+   },
+   "sickle1": {
+    "type": "tool",
+    "code": "sickle1",
+    "rarity": "common",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust1.webp",
+    "dynamicStats": {
+     "production": [
+      3,
+      6
+     ]
+    },
+    "isTradable": false
+   },
+   "sickle2": {
+    "type": "tool",
+    "code": "sickle2",
+    "rarity": "uncommon",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust2.webp",
+    "dynamicStats": {
+     "production": [
+      7,
+      12
+     ]
+    },
+    "isTradable": false
+   },
+   "sickle3": {
+    "type": "tool",
+    "code": "sickle3",
+    "rarity": "rare",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust3.webp",
+    "dynamicStats": {
+     "production": [
+      13,
+      20
+     ]
+    },
+    "isTradable": false
+   },
+   "sickle4": {
+    "type": "tool",
+    "code": "sickle4",
+    "rarity": "epic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust4.webp",
+    "dynamicStats": {
+     "production": [
+      21,
+      30
+     ]
+    },
+    "isTradable": false
+   },
+   "sickle5": {
+    "type": "tool",
+    "code": "sickle5",
+    "rarity": "legendary",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust5.webp",
+    "dynamicStats": {
+     "production": [
+      31,
+      45
+     ]
+    },
+    "isTradable": false
+   },
+   "sickle6": {
+    "type": "tool",
+    "code": "sickle6",
+    "rarity": "mythic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust6.webp",
+    "dynamicStats": {
+     "production": [
+      46,
+      65
+     ]
+    },
+    "isTradable": false
+   },
+   "pickaxe1": {
+    "type": "tool",
+    "code": "pickaxe1",
+    "rarity": "common",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust1.webp",
+    "dynamicStats": {
+     "production": [
+      3,
+      6
+     ]
+    },
+    "isTradable": false
+   },
+   "pickaxe2": {
+    "type": "tool",
+    "code": "pickaxe2",
+    "rarity": "uncommon",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust2.webp",
+    "dynamicStats": {
+     "production": [
+      7,
+      12
+     ]
+    },
+    "isTradable": false
+   },
+   "pickaxe3": {
+    "type": "tool",
+    "code": "pickaxe3",
+    "rarity": "rare",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust3.webp",
+    "dynamicStats": {
+     "production": [
+      13,
+      20
+     ]
+    },
+    "isTradable": false
+   },
+   "pickaxe4": {
+    "type": "tool",
+    "code": "pickaxe4",
+    "rarity": "epic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust4.webp",
+    "dynamicStats": {
+     "production": [
+      21,
+      30
+     ]
+    },
+    "isTradable": false
+   },
+   "pickaxe5": {
+    "type": "tool",
+    "code": "pickaxe5",
+    "rarity": "legendary",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust5.webp",
+    "dynamicStats": {
+     "production": [
+      31,
+      45
+     ]
+    },
+    "isTradable": false
+   },
+   "pickaxe6": {
+    "type": "tool",
+    "code": "pickaxe6",
+    "rarity": "mythic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust6.webp",
+    "dynamicStats": {
+     "production": [
+      46,
+      65
+     ]
+    },
+    "isTradable": false
+   },
+   "skillet1": {
+    "type": "tool",
+    "code": "skillet1",
+    "rarity": "common",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust1.webp",
+    "dynamicStats": {
+     "production": [
+      3,
+      6
+     ]
+    },
+    "isTradable": false
+   },
+   "skillet2": {
+    "type": "tool",
+    "code": "skillet2",
+    "rarity": "uncommon",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust2.webp",
+    "dynamicStats": {
+     "production": [
+      7,
+      12
+     ]
+    },
+    "isTradable": false
+   },
+   "skillet3": {
+    "type": "tool",
+    "code": "skillet3",
+    "rarity": "rare",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust3.webp",
+    "dynamicStats": {
+     "production": [
+      13,
+      20
+     ]
+    },
+    "isTradable": false
+   },
+   "skillet4": {
+    "type": "tool",
+    "code": "skillet4",
+    "rarity": "epic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust4.webp",
+    "dynamicStats": {
+     "production": [
+      21,
+      30
+     ]
+    },
+    "isTradable": false
+   },
+   "skillet5": {
+    "type": "tool",
+    "code": "skillet5",
+    "rarity": "legendary",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust5.webp",
+    "dynamicStats": {
+     "production": [
+      31,
+      45
+     ]
+    },
+    "isTradable": false
+   },
+   "skillet6": {
+    "type": "tool",
+    "code": "skillet6",
+    "rarity": "mythic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust6.webp",
+    "dynamicStats": {
+     "production": [
+      46,
+      65
+     ]
+    },
+    "isTradable": false
+   },
+   "hammer1": {
+    "type": "tool",
+    "code": "hammer1",
+    "rarity": "common",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust1.webp",
+    "dynamicStats": {
+     "production": [
+      3,
+      6
+     ]
+    },
+    "isTradable": false
+   },
+   "hammer2": {
+    "type": "tool",
+    "code": "hammer2",
+    "rarity": "uncommon",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust2.webp",
+    "dynamicStats": {
+     "production": [
+      7,
+      12
+     ]
+    },
+    "isTradable": false
+   },
+   "hammer3": {
+    "type": "tool",
+    "code": "hammer3",
+    "rarity": "rare",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust3.webp",
+    "dynamicStats": {
+     "production": [
+      13,
+      20
+     ]
+    },
+    "isTradable": false
+   },
+   "hammer4": {
+    "type": "tool",
+    "code": "hammer4",
+    "rarity": "epic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust4.webp",
+    "dynamicStats": {
+     "production": [
+      21,
+      30
+     ]
+    },
+    "isTradable": false
+   },
+   "hammer5": {
+    "type": "tool",
+    "code": "hammer5",
+    "rarity": "legendary",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust5.webp",
+    "dynamicStats": {
+     "production": [
+      31,
+      45
+     ]
+    },
+    "isTradable": false
+   },
+   "hammer6": {
+    "type": "tool",
+    "code": "hammer6",
+    "rarity": "mythic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust6.webp",
+    "dynamicStats": {
+     "production": [
+      46,
+      65
+     ]
+    },
+    "isTradable": false
+   },
+   "flask1": {
+    "type": "tool",
+    "code": "flask1",
+    "rarity": "common",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust1.webp",
+    "dynamicStats": {
+     "production": [
+      3,
+      6
+     ]
+    },
+    "isTradable": false
+   },
+   "flask2": {
+    "type": "tool",
+    "code": "flask2",
+    "rarity": "uncommon",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust2.webp",
+    "dynamicStats": {
+     "production": [
+      7,
+      12
+     ]
+    },
+    "isTradable": false
+   },
+   "flask3": {
+    "type": "tool",
+    "code": "flask3",
+    "rarity": "rare",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust3.webp",
+    "dynamicStats": {
+     "production": [
+      13,
+      20
+     ]
+    },
+    "isTradable": false
+   },
+   "flask4": {
+    "type": "tool",
+    "code": "flask4",
+    "rarity": "epic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust4.webp",
+    "dynamicStats": {
+     "production": [
+      21,
+      30
+     ]
+    },
+    "isTradable": false
+   },
+   "flask5": {
+    "type": "tool",
+    "code": "flask5",
+    "rarity": "legendary",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust5.webp",
+    "dynamicStats": {
+     "production": [
+      31,
+      45
+     ]
+    },
+    "isTradable": false
+   },
+   "flask6": {
+    "type": "tool",
+    "code": "flask6",
+    "rarity": "mythic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust6.webp",
+    "dynamicStats": {
+     "production": [
+      46,
+      65
+     ]
+    },
+    "isTradable": false
+   },
+   "caliper1": {
+    "type": "tool",
+    "code": "caliper1",
+    "rarity": "common",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust1.webp",
+    "dynamicStats": {
+     "production": [
+      3,
+      6
+     ]
+    },
+    "isTradable": false
+   },
+   "caliper2": {
+    "type": "tool",
+    "code": "caliper2",
+    "rarity": "uncommon",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust2.webp",
+    "dynamicStats": {
+     "production": [
+      7,
+      12
+     ]
+    },
+    "isTradable": false
+   },
+   "caliper3": {
+    "type": "tool",
+    "code": "caliper3",
+    "rarity": "rare",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust3.webp",
+    "dynamicStats": {
+     "production": [
+      13,
+      20
+     ]
+    },
+    "isTradable": false
+   },
+   "caliper4": {
+    "type": "tool",
+    "code": "caliper4",
+    "rarity": "epic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust4.webp",
+    "dynamicStats": {
+     "production": [
+      21,
+      30
+     ]
+    },
+    "isTradable": false
+   },
+   "caliper5": {
+    "type": "tool",
+    "code": "caliper5",
+    "rarity": "legendary",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust5.webp",
+    "dynamicStats": {
+     "production": [
+      31,
+      45
+     ]
+    },
+    "isTradable": false
+   },
+   "caliper6": {
+    "type": "tool",
+    "code": "caliper6",
+    "rarity": "mythic",
+    "IconComponent": {
+     "compare": null
+    },
+    "iconImg": "toolRust6.webp",
+    "dynamicStats": {
+     "production": [
+      46,
+      65
+     ]
+    },
+    "isTradable": false
+   }
+  },
+  "referral": {
+   "levelNeededForBadge": 15,
+   "moneyForBeingReferred": 10,
+   "lifeTimeBadgeMoneySharePercent": 10,
+   "canSetReferrerBeforeOrAtLevel": 10
+  },
+  "region": {
+   "depositsEnabled": false,
+   "developmentIncomeMultiplier": 1,
+   "strategicResourceIncomeMultiplier": 2,
+   "developmentMultiplier": 2,
+   "maxResistance": 40,
+   "homeMoveConcreteCost": 100,
+   "minDailyResistance": 1,
+   "maxDailyResistance": 4,
+   "transferDaysCooldown": 5,
+   "liberationDaysCooldown": 5,
+   "nonAggressionHoursAfterLiberation": 24,
+   "nonAggressionHoursAfterPeace": 72,
+   "depleteHourlyPercent": 0.5,
+   "resistanceBarMultiplier": 100,
+   "resistanceDecayPercent": 0.2,
+   "resistanceGrowthPercentMin": 0.1,
+   "resistanceGrowthPercentMax": 0.35,
+   "resistancePassiveGrowthPercent": 0.08,
+   "resistanceContributionCost": 10,
+   "resistanceContributionValue": 1,
+   "resistanceContributionMinLevel": 15,
+   "resistanceCitizenBonus": 2,
+   "resistanceBattleStartCostMultiplier": 10,
+   "resistanceForeignGovCostMultiplier": 2,
+   "battleCooldownHours": 1,
+   "resistanceBattleCooldownHours": 24,
+   "resistanceContributionCooldownAfterRevoltHours": 24,
+   "lostResistanceOtherRegionsBarMultiplier": 0.5,
+   "wonResistanceBarMultiplier": 0.5,
+   "resistanceCitizenBonusPercent": 30,
+   "resistanceAllyBonusPercent": 15
+  },
+  "unrest": {
+   "barMultiplier": 50,
+   "contributionCost": 10,
+   "contributionValue": 1,
+   "contributionMinLevel": 15,
+   "battleStartCost": 100,
+   "battleCooldownHours": 48,
+   "bordersOpenDays": 7,
+   "nominationPeriodHours": 24,
+   "contributionCooldownAfterRevolutionHours": 72
+  },
+  "party": {
+   "createCost": 150
+  },
+  "alliance": {
+   "leaveCooldownDays": 7,
+   "leaveCooldownDisabledUntil": "2026-11-15T00:00:00.000Z"
+  },
+  "newspaper": {
+   "tipValue": 5,
+   "gemTipValue": 5,
+   "publishPaperCost": 15,
+   "publishCostMultiplier": 2,
+   "publishCostWindowHours": 24,
+   "createArticleMinLevel": 15,
+   "tipMinLevel": 5
+  },
+  "country": {
+   "maxTaxAmount": 45,
+   "conqueredRegionCoreTaxPercent": 10
+  },
+  "citizenshipApplication": {
+   "autoApprovalMaxPopulation": 5,
+   "autoApprovalEnabled": true,
+   "newCountryBordersOpenDays": 7
+  },
+  "government": {
+   "nominationCooldownDays": 5,
+   "presidentWagePercent": 5,
+   "vicePresidentWagePercent": 2.5
+  },
+  "announcement": {
+   "maxPerHour": 2,
+   "durationHours": 24,
+   "maxLength": 1000
+  },
+  "mercenaryContract": {
+   "enabled": true,
+   "bountyMinActiveCitizens": 0,
+   "nationalBountyMinActiveCitizens": 40,
+   "nationalBountyEnabled": false,
+   "bountyCooldownMinutes": 3,
+   "maxBountyPpMultiplier": 9,
+   "govMemberBidMaxPpPer1k": 1,
+   "auction": {
+    "minDuration": 5,
+    "maxDuration": 25,
+    "maxPerKMultiplier": 6,
+    "minPerK": 0.01,
+    "bidStep": 0.01,
+    "timerExtensionThreshold": 60,
+    "timerExtensionAmount": 60,
+    "maxDamagePerContract": 30000000
+   },
+   "acceptanceFeePercent": 10,
+   "cancellationPenaltyPercent": 10,
+   "reputation": {
+    "professionalsOnlyThreshold": 5,
+    "successPerDollar": 1000,
+    "failurePerDollar": 1000,
+    "failurePerDamage": 1000000,
+    "weeklyDecayPercent": 20,
+    "negativeBuyCost": 200,
+    "negativeBuyAmount": 1,
+    "negativeBuyCooldownHours": 24
+   }
+  },
+  "loot": {
+   "weaponChancePercent": 30,
+   "damagePerLootItem": 200000,
+   "battleLootDamagePerLootItem": 500000
+  },
+  "mission": {
+   "reward": {
+    "daily": {
+     "xp": 10,
+     "xpWhenFinished": 100,
+     "cases": 1,
+     "money": 25
+    },
+    "weekly": {
+     "xp": 50,
+     "xpWhenFinished": 500,
+     "cases": 3,
+     "money": 80
+    },
+    "monthly": {
+     "xp": 100,
+     "xpWhenFinished": 1000,
+     "cases": 5,
+     "money": 50
+    },
+    "starting": {
+     "xp": 50,
+     "xpWhenFinished": 500,
+     "cases": 5,
+     "money": 50
+    }
+   },
+   "rerollMissionCost": {
+    "0": 0,
+    "1": 2,
+    "2": 4,
+    "3": 6,
+    "4": 8,
+    "5": 10,
+    "6": 12,
+    "7": 14,
+    "8": 16,
+    "9": 18,
+    "10": 20,
+    "11": 22,
+    "12": 24,
+    "13": 26,
+    "14": 28,
+    "15": 30,
+    "16": 32,
+    "17": 34,
+    "18": 36,
+    "19": 38,
+    "20": 40
+   }
+  },
+  "subSkinReward": {
+   "skinKey": "1kSubRifle",
+   "deadline": "2026-05-01T00:00:00.000Z"
+  }
+ }
+}

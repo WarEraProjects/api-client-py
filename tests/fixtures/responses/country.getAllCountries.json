@@ -1,0 +1,331 @@
+{
+ "procedure": "country.getAllCountries",
+ "input": null,
+ "response": [
+  {
+   "_id": "6813b6d546e731854c7ac85c",
+   "name": "Bolivia",
+   "code": "bo",
+   "money": 105.05249999999995,
+   "orgs": [
+    "6813b6f23e57e0601e792d9c"
+   ],
+   "taxes": {
+    "income": 16.4,
+    "market": 0,
+    "manager": 0
+   },
+   "allies": [
+    "683ddd2c24b5a2e114af1603",
+    "6873d0ea1758b40e712b5f16",
+    "687eab339142f76907295e50"
+   ],
+   "warsWith": [
+    "6813b6d446e731854c7ac7e5",
+    "6873d0ea1758b40e712b5f2b",
+    "6813b6d546e731854c7ac8a6"
+   ],
+   "scheme": "violet",
+   "mapAccent": "dark",
+   "__v": 353,
+   "strategicResources": {
+    "resources": {}
+   },
+   "rankings": {
+    "weeklyCountryDamages": {
+     "value": 146626721,
+     "rank": 84,
+     "tier": "silver"
+    },
+    "weeklyCountryDamagesPerCitizen": {
+     "value": 12218893.416666666,
+     "rank": 15,
+     "tier": "platinum"
+    },
+    "countryDamages": {
+     "value": 4347166815,
+     "rank": 56,
+     "tier": "gold"
+    },
+    "countryRegionDiff": {
+     "value": -4,
+     "rank": 157,
+     "tier": "bronze"
+    },
+    "countryDevelopment": {
+     "value": 0,
+     "rank": 143,
+     "tier": "bronze"
+    },
+    "countryWealth": {
+     "value": 46420.53318402884,
+     "rank": 21,
+     "tier": "platinum"
+    },
+    "countryActivePopulation": {
+     "value": 12,
+     "rank": 144,
+     "tier": "bronze"
+    },
+    "countryBounty": {
+     "value": 237086.2240734912,
+     "rank": 25,
+     "tier": "platinum"
+    }
+   },
+   "updatedAt": "2026-12-05T05:00:37.283Z",
+   "unrest": {
+    "bar": 60,
+    "barMax": 940,
+    "lastContributionAt": "2026-12-01T05:03:29.083Z"
+   },
+   "enemy": "6813b6d546e731854c7ac865",
+   "nonAggressionUntil": {
+    "6813b6d546e731854c7ac8e0": "2026-05-22T16:26:20.230Z",
+    "6813b6d546e731854c7ac880": "2026-05-22T18:49:29.793Z",
+    "6813b6d546e731854c7ac865": "2026-06-10T22:12:12.557Z"
+   },
+   "coreDevelopment": 37.617748105315435,
+   "averageDevelopment": 18.81,
+   "currentDevelopment": 0,
+   "currentPopulation": 21,
+   "defensivePacts": [
+    "6873d0ea1758b40e712b5f16",
+    "6813b6d546e731854c7ac817",
+    "6873d0ea1758b40e712b5f40"
+   ],
+   "income": {
+    "development": 0,
+    "strategicResourcesBonus": 0,
+    "employeeIncomeTax": 11.2826,
+    "managerIncomeTax": 0.0768,
+    "govType": 0,
+    "total": 11.3594
+   },
+   "rulingParty": "698cfccb842d2f3f5866bcad",
+   "dates": {
+    "govTypeChangedAt": "2026-11-19T10:45:10.316Z",
+    "lastAllianceLeftAt": "2026-12-04T19:00:20.662Z"
+   },
+   "govType": "plutocracy"
+  },
+  {
+   "_id": "6813b6d546e731854c7ac871",
+   "name": "Singapore",
+   "code": "sg",
+   "money": 182.8417000000026,
+   "orgs": [
+    "6813b6f43e57e0601e792df7"
+   ],
+   "taxes": {
+    "income": 17.32,
+    "market": 1,
+    "manager": 1
+   },
+   "allies": [
+    "6813b6d546e731854c7ac893",
+    "683ddd2c24b5a2e114af15d9"
+   ],
+   "warsWith": [
+    "6813b6d546e731854c7ac8a6",
+    "6adf5d1d58ce8dc7669676bb"
+   ],
+   "scheme": "red",
+   "mapAccent": "light",
+   "__v": 50,
+   "strategicResources": {
+    "resources": {
+     "rareEarths": [
+      "6813b70a9403bc4170a5da3e"
+     ]
+    }
+   },
+   "rankings": {
+    "weeklyCountryDamages": {
+     "value": 8229791,
+     "rank": 162,
+     "tier": "bronze"
+    },
+    "weeklyCountryDamagesPerCitizen": {
+     "value": 822979.1,
+     "rank": 138,
+     "tier": "bronze"
+    },
+    "countryDamages": {
+     "value": 275437065,
+     "rank": 173,
+     "tier": "bronze"
+    },
+    "countryRegionDiff": {
+     "value": 0,
+     "rank": 43,
+     "tier": "gold"
+    },
+    "countryDevelopment": {
+     "value": 29.67,
+     "rank": 129,
+     "tier": "bronze"
+    },
+    "countryWealth": {
+     "value": 8484.867311377997,
+     "rank": 102,
+     "tier": "silver"
+    },
+    "countryActivePopulation": {
+     "value": 10,
+     "rank": 163,
+     "tier": "bronze"
+    },
+    "countryBounty": {
+     "value": 12937.39550466416,
+     "rank": 158,
+     "tier": "bronze"
+    }
+   },
+   "updatedAt": "2026-12-05T05:00:37.305Z",
+   "unrest": {
+    "barMax": 741,
+    "bar": 0,
+    "lastContributionAt": "2026-11-15T06:36:24.781Z"
+   },
+   "discordUrl": "https://discord.gg/br4uhvTtz9",
+   "pinnedArticle": "69cdffb26caaddc901f500e3",
+   "coreDevelopment": 29.67401422466638,
+   "averageDevelopment": 29.67,
+   "currentDevelopment": 29.67,
+   "currentPopulation": 11,
+   "defensivePacts": [
+    "683ddd2c24b5a2e114af15d5",
+    "683ddd2c24b5a2e114af15d9",
+    "6813b6d446e731854c7ac7fe"
+   ],
+   "nonAggressionUntil": {
+    "683ddd2c24b5a2e114af15d1": "2026-06-19T13:02:11.254Z",
+    "683ddd2c24b5a2e114af15d9": "2026-09-08T14:43:20.265Z",
+    "6873d0ea1758b40e712b5f4f": "2026-11-20T09:48:26.456Z"
+   },
+   "dates": {
+    "govTypeChangedAt": "2026-11-18T03:18:44.306Z"
+   },
+   "enemy": "6813b6d546e731854c7ac8da",
+   "allianceId": "6a935ce802f2f04bc1213e54",
+   "income": {
+    "development": 1.2363,
+    "strategicResourcesBonus": 0.989,
+    "employeeIncomeTax": 8.2747,
+    "managerIncomeTax": 0.0263,
+    "govType": 8.301,
+    "total": 18.8273
+   },
+   "govType": "plutocracy",
+   "rulingParty": "69b021cae5230b35c251f08c"
+  },
+  {
+   "_id": "6813b6d446e731854c7ac7a6",
+   "name": "Switzerland",
+   "code": "ch",
+   "money": 3.3300000000000294,
+   "orgs": [
+    "6813b6e83e57e0601e792b05"
+   ],
+   "taxes": {
+    "income": 1,
+    "market": 1,
+    "manager": 1
+   },
+   "allies": [],
+   "warsWith": [
+    "6813b6d546e731854c7ac8c1"
+   ],
+   "scheme": "red",
+   "mapAccent": "normal",
+   "__v": 60,
+   "strategicResources": {
+    "resources": {
+     "rareEarths": [
+      "6813b7039403bc4170a5d68a"
+     ]
+    }
+   },
+   "rankings": {
+    "weeklyCountryDamages": {
+     "value": 18159918,
+     "rank": 152,
+     "tier": "bronze"
+    },
+    "weeklyCountryDamagesPerCitizen": {
+     "value": 756663.25,
+     "rank": 141,
+     "tier": "bronze"
+    },
+    "countryDamages": {
+     "value": 668321850,
+     "rank": 151,
+     "tier": "bronze"
+    },
+    "countryRegionDiff": {
+     "value": 0,
+     "rank": 43,
+     "tier": "gold"
+    },
+    "countryDevelopment": {
+     "value": 73.38,
+     "rank": 93,
+     "tier": "silver"
+    },
+    "countryWealth": {
+     "value": 46982.09122353922,
+     "rank": 19,
+     "tier": "platinum"
+    },
+    "countryActivePopulation": {
+     "value": 24,
+     "rank": 101,
+     "tier": "silver"
+    },
+    "countryBounty": {
+     "value": 9297.901773544087,
+     "rank": 169,
+     "tier": "bronze"
+    }
+   },
+   "currentBattleOrder": "68483964923f714ccb673b0f",
+   "updatedAt": "2026-12-05T05:00:37.302Z",
+   "discordUrl": "https://discord.gg/hbu989ZY6M",
+   "unrest": {
+    "bar": 115,
+    "lastContributionAt": "2026-12-02T14:17:18.060Z",
+    "barMax": 1834
+   },
+   "nonAggressionUntil": {
+    "6813b6d446e731854c7ac79a": "2026-08-08T05:03:34.307Z",
+    "696a81da63e2489f47e5a28c": "2026-08-07T05:15:02.009Z",
+    "6813b6d446e731854c7ac7fe": "2026-06-02T16:42:53.999Z"
+   },
+   "coreDevelopment": 73.38020802897124,
+   "averageDevelopment": 73.38,
+   "currentDevelopment": 73.38,
+   "currentPopulation": 26,
+   "defensivePacts": [
+    "6813b6d446e731854c7ac7fe",
+    "6813b6d546e731854c7ac871",
+    "6813b6d446e731854c7ac808"
+   ],
+   "pinnedArticle": "69dd4e9aa03070cad5196c55",
+   "dates": {
+    "govTypeChangedAt": "2026-11-16T19:42:25.037Z"
+   },
+   "allianceId": "6a935ce802f2f04bc1213e54",
+   "income": {
+    "development": 3.0575,
+    "strategicResourcesBonus": 2.446,
+    "employeeIncomeTax": 1.6396,
+    "managerIncomeTax": 0.0463,
+    "govType": 0,
+    "total": 7.1894
+   },
+   "govType": "federation",
+   "rulingParty": "6a1a2ca8c80c51f511a77166"
+  }
+ ]
+}

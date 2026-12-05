@@ -1,0 +1,24 @@
+{
+ "procedure": "battleOrder.getByBattle",
+ "input": {
+  "battleId": "6b138936c239dd13d1888e41",
+  "side": "attacker"
+ },
+ "response": [
+  {
+   "_id": "6b1389c6d1648658a7ac9b65",
+   "country": "6813b6d546e731854c7ac8a0",
+   "user": "699889d944117712e06246fd",
+   "battle": "6b138936c239dd13d1888e41",
+   "side": "attacker",
+   "sideCountry": "6813b6d546e731854c7ac8a0",
+   "text": "",
+   "priority": "high",
+   "rank": 0,
+   "isActive": true,
+   "createdAt": "2026-12-05T03:49:26.700Z",
+   "updatedAt": "2026-12-05T03:49:26.700Z",
+   "__v": 0
+  }
+ ]
+}

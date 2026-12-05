@@ -7,10 +7,10 @@ from typing import Any
 from .._enums import ActionLogActionType
 from ..models.action_log import ActionLog
 from ..models.common import CursorPage
-from ._base import BaseResource
+from ._base import PaginatedResource
 
 
-class ActionLogResource(BaseResource):
+class ActionLogResource(PaginatedResource):
     """
     Endpoints:
       • actionLog.getPaginated  (cursor-paginated)
@@ -20,7 +20,7 @@ class ActionLogResource(BaseResource):
     async def get_many(
         self,
         *,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         user_id: str | None = None,
         mu_id: str | None = None,
@@ -35,7 +35,7 @@ class ActionLogResource(BaseResource):
     async def get_many(
         self,
         *,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         user_id: str | None = None,
         mu_id: str | None = None,
@@ -49,7 +49,7 @@ class ActionLogResource(BaseResource):
     async def get_many(
         self,
         *,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         user_id: str | None = None,
         mu_id: str | None = None,
@@ -71,13 +71,12 @@ class ActionLogResource(BaseResource):
             action_type: Filter by action type.
         """
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_many,
                 max_pages=max_pages,
                 cursor_end=cursor_end,
                 limit=limit,
+                cursor=cursor,
                 user_id=user_id,
                 mu_id=mu_id,
                 country_id=country_id,
@@ -101,30 +100,3 @@ class ActionLogResource(BaseResource):
         async for item in await self.get_many(auto_items=True, **kwargs):
             items.append(item)
         return items
-
-    async def collect_all(self, **kwargs: typing.Any) -> list[ActionLog]:
-        """Fetch all items across all pages concurrently using parallel time-slicing."""
-        import warnings
-
-        warnings.warn(
-            "`collect_all()` is deprecated. Use `get_paginated(auto_items=True)` directly.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        from .._pagination import parallel_collect_all
-
-        fetch_fn = (
-            getattr(self, "get_paginated", None)
-            or getattr(self, "get_many", None)
-            or getattr(self, "get_all", None)
-        )
-        if fetch_fn is None:
-            raise NotImplementedError("Pagination not supported on this resource")
-
-        return await parallel_collect_all(
-            fetch_fn,
-            oldest_date=kwargs.pop("oldest_date", None),
-            time_slice_days=kwargs.pop("time_slice_days", 0.2),
-            concurrency=kwargs.pop("concurrency", 500),
-            **kwargs,
-        )

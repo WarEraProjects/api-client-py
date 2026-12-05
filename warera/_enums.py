@@ -39,9 +39,7 @@ class ArticleType(StrEnum):  # type: ignore[misc]
     MY = "my"
     SUBSCRIPTIONS = "subscriptions"
     LAST = "last"
-    MU = "mu"
-    USER = "user"
-    COUNTRY = "country"
+    SAVED = "saved"
 
 
 # ---------------------------------------------------------------------------
@@ -75,6 +73,7 @@ class BattleRankingEntityType(StrEnum):  # type: ignore[misc]
     USER = "user"
     COUNTRY = "country"
     MU = "mu"
+    ALLIANCE = "alliance"
 
 
 class BattleRankingSide(StrEnum):  # type: ignore[misc]
@@ -131,7 +130,6 @@ class RankingType(StrEnum):  # type: ignore[misc]
     COUNTRY_ACTIVE_POPULATION = "countryActivePopulation"
     COUNTRY_DAMAGES = "countryDamages"
     COUNTRY_WEALTH = "countryWealth"
-    COUNTRY_PRODUCTION_BONUS = "countryProductionBonus"
     COUNTRY_BOUNTY = "countryBounty"
 
     # User rankings
@@ -140,6 +138,10 @@ class RankingType(StrEnum):  # type: ignore[misc]
     USER_WEALTH = "userWealth"
     USER_LEVEL = "userLevel"
     USER_REFERRALS = "userReferrals"
+    USER_MERCENARY_EARNINGS = "userMercenaryEarnings"
+    USER_MILESTONE_TIERS = "userMilestoneTiers"
+    USER_MISSIONS_CLAIMED = "userMissionsClaimed"
+    USER_WELCOME_GIFTS = "userWelcomeGifts"
     USER_SUBSCRIBERS = "userSubscribers"
     USER_TERRAIN = "userTerrain"
     USER_PREMIUM_MONTHS = "userPremiumMonths"
@@ -156,6 +158,7 @@ class RankingType(StrEnum):  # type: ignore[misc]
     MU_WEALTH = "muWealth"
     MU_BOUNTY = "muBounty"
     MU_REPUTATION = "muReputation"
+    MU_MERCENARY_EARNINGS = "muMercenaryEarnings"
 
     # Alliance rankings
     ALLIANCE_INITIAL_DEVELOPMENT = "allianceInitialDevelopment"
@@ -335,3 +338,17 @@ class SortBy(StrEnum):  # type: ignore[misc]
 class SortOrder(StrEnum):  # type: ignore[misc]
     ASC = "asc"
     DESC = "desc"
+
+
+class StateArmyExpenseKind(StrEnum):  # type: ignore[misc]
+    HQ_OIL = "hqOil"
+    CONTRACT = "contract"
+    SPONSOR_LAW = "sponsorLaw"
+    REVOKE_LAW = "revokeLaw"
+
+
+class RankingHistoryRange(StrEnum):  # type: ignore[misc]
+    DAYS_7 = "7d"
+    DAYS_30 = "30d"
+    DAYS_90 = "90d"
+    YEAR_1 = "1y"

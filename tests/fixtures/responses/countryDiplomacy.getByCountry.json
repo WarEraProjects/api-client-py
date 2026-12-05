@@ -1,0 +1,30 @@
+{
+ "procedure": "countryDiplomacy.getByCountry",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c"
+ },
+ "response": {
+  "swornEnemy": {
+   "enemy": "6813b6d546e731854c7ac865",
+   "bonusPercent": 10,
+   "damagesDealt": 6577676
+  },
+  "defensivePacts": [
+   {
+    "partner": "6873d0ea1758b40e712b5f16",
+    "bonusPercent": 10,
+    "damagesDealt": 2890832
+   },
+   {
+    "partner": "6813b6d546e731854c7ac817",
+    "bonusPercent": 10,
+    "damagesDealt": 22260
+   },
+   {
+    "partner": "6873d0ea1758b40e712b5f40",
+    "bonusPercent": 10,
+    "damagesDealt": 829
+   }
+  ]
+ }
+}

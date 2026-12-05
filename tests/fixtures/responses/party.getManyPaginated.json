@@ -1,0 +1,79 @@
+{
+ "procedure": "party.getManyPaginated",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c",
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "698f453d7495f11e1d4d4fc1",
+    "name": "B.A.T.",
+    "description": "Bolivian Assault Taskforce",
+    "country": "6813b6d546e731854c7ac85c",
+    "region": "6813b7099403bc4170a5d99f",
+    "leader": "68ebeeee8170e6e1978e2c9c",
+    "councilMembers": [
+     "68ebeeee8170e6e1978e2c9c"
+    ],
+    "members": [
+     "68ebeeee8170e6e1978e2c9c",
+     "6818ee3f286675c6788aff28",
+     "6842f7d39c1ed334f001d6be"
+    ],
+    "createdAt": "2026-02-13T15:37:33.237Z",
+    "updatedAt": "2026-12-04T19:02:13.298Z",
+    "__v": 0,
+    "avatarUrl": "https://media.warera.io/avatars/party/party-698f453d7495f11e1d4d4fc1-1770999100255-3eqafo2d.png",
+    "congressList": [
+     "68ebeeee8170e6e1978e2c9c",
+     "6818ee3f286675c6788aff28",
+     "68bf04ef22e66b5a24d4eac4"
+    ],
+    "congressListUpdatedAt": "2026-12-04T19:02:13.298Z",
+    "congressListUpdatedBy": "68ebeeee8170e6e1978e2c9c"
+   },
+   {
+    "_id": "698de6cd0d42c93bb16d2415",
+    "name": "NRB",
+    "description": "Nueva Republica Boliviana\n- anti argentinos\n- anti rumanos",
+    "country": "6813b6d546e731854c7ac85c",
+    "region": "6813b7099403bc4170a5d999",
+    "leader": "684f12f7b50103a7851fa810",
+    "councilMembers": [],
+    "members": [
+     "684f12f7b50103a7851fa810"
+    ],
+    "createdAt": "2026-02-12T14:42:21.761Z",
+    "updatedAt": "2026-11-27T00:01:34.637Z",
+    "__v": 0,
+    "avatarUrl": "https://media.warera.io/avatars/party/party-698de6cd0d42c93bb16d2415-1770908489553-ltq5bofu.png"
+   },
+   {
+    "_id": "698cfccb842d2f3f5866bcad",
+    "name": "CSF NCSF",
+    "description": "We make our own fun.",
+    "country": "6813b6d546e731854c7ac85c",
+    "region": "6813b7099403bc4170a5d99f",
+    "leader": "686c6d8fbe1cef5842840efe",
+    "councilMembers": [
+     "686c6d8fbe1cef5842840efe"
+    ],
+    "members": [
+     "686c6d8fbe1cef5842840efe",
+     "6820f4bfdd8715f299547102",
+     "68628424fb337713b2c8e96e"
+    ],
+    "createdAt": "2026-02-11T22:03:55.767Z",
+    "updatedAt": "2026-12-04T21:11:30.467Z",
+    "__v": 0,
+    "primaryWinner": "686c6d8fbe1cef5842840efe",
+    "congressList": [
+     "686c6d8fbe1cef5842840efe"
+    ],
+    "congressListUpdatedAt": "2026-12-04T20:09:13.405Z",
+    "congressListUpdatedBy": "686c6d8fbe1cef5842840efe"
+   }
+  ]
+ }
+}

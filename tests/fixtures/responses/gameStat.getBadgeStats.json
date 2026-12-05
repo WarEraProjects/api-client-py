@@ -1,0 +1,154 @@
+{
+ "procedure": "gameStat.getBadgeStats",
+ "input": null,
+ "response": {
+  "battleTop1": {
+   "count": 5428,
+   "percent": 18.29
+  },
+  "resetSurvivor": {
+   "count": 37,
+   "percent": 0.12
+  },
+  "sugarDaddy": {
+   "count": 24,
+   "percent": 0.08
+  },
+  "muTournamentWinner": {
+   "count": 153,
+   "percent": 0.52
+  },
+  "coffee": {
+   "count": 59,
+   "percent": 0.2
+  },
+  "roundTerrainTop1": {
+   "count": 7591,
+   "percent": 25.57
+  },
+  "vicePresident": {
+   "count": 1713,
+   "percent": 5.77
+  },
+  "countryTournamentWinner": {
+   "count": 4349,
+   "percent": 14.65
+  },
+  "hardWorker": {
+   "count": 16303,
+   "percent": 54.92
+  },
+  "voted": {
+   "count": 11260,
+   "percent": 37.93
+  },
+  "welcomer": {
+   "count": 1090,
+   "percent": 3.67
+  },
+  "translator": {
+   "count": 50,
+   "percent": 0.17
+  },
+  "muLeagueWinner": {
+   "count": 735,
+   "percent": 2.48
+  },
+  "alphaTester": {
+   "count": 17,
+   "percent": 0.06
+  },
+  "countryPresident": {
+   "count": 1011,
+   "percent": 3.41
+  },
+  "prestige": {
+   "count": 3537,
+   "percent": 11.92
+  },
+  "giveawayWinner": {
+   "count": 357,
+   "percent": 1.2
+  },
+  "premium": {
+   "count": 4691,
+   "percent": 15.8
+  },
+  "muLeagueWinnerSilver": {
+   "count": 509,
+   "percent": 1.71
+  },
+  "referral": {
+   "count": 2538,
+   "percent": 8.55
+  },
+  "muLeagueWinnerDiamond": {
+   "count": 237,
+   "percent": 0.8
+  },
+  "govMember": {
+   "count": 2784,
+   "percent": 9.38
+  },
+  "muLeagueWinnerPlatinum": {
+   "count": 616,
+   "percent": 2.08
+  },
+  "battleTerrainTop1": {
+   "count": 6302,
+   "percent": 21.23
+  },
+  "exploitFinder": {
+   "count": 5,
+   "percent": 0.02
+  },
+  "muLeagueWinnerBronze": {
+   "count": 435,
+   "percent": 1.47
+  },
+  "giftPremium": {
+   "count": 740,
+   "percent": 2.49
+  },
+  "leagueWinner": {
+   "count": 6272,
+   "percent": 21.13
+  },
+  "babyBoomer": {
+   "count": 190,
+   "percent": 0.64
+  },
+  "bugFinder": {
+   "count": 74,
+   "percent": 0.25
+  },
+  "foundingFather": {
+   "count": 38,
+   "percent": 0.13
+  },
+  "muLeagueWinnerMaster": {
+   "count": 74,
+   "percent": 0.25
+  },
+  "congressMember": {
+   "count": 3574,
+   "percent": 12.04
+  },
+  "roundTop1": {
+   "count": 7037,
+   "percent": 23.71
+  },
+  "popularArticle": {
+   "count": 51,
+   "percent": 0.17
+  },
+  "christmas2026": {
+   "count": 1,
+   "percent": 0
+  },
+  "staff": {
+   "count": 48,
+   "percent": 0.16
+  }
+ }
+}

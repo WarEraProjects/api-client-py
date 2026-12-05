@@ -5,15 +5,17 @@ from collections.abc import AsyncIterator
 
 from ..models.alliance import Alliance
 from ..models.common import CursorPage
-from ._base import BaseResource
+from ..models.country import StrategicResourceBonuses
+from ._base import PaginatedResource
 
 
-class AllianceResource(BaseResource):
+class AllianceResource(PaginatedResource):
     """
     Endpoints:
       • alliance.getById
       • alliance.getByIds
       • alliance.getManyPaginated  (cursor-paginated)
+      • alliance.getStrategicResourceBonuses
     """
 
     async def get(self, alliance_id: str) -> Alliance:
@@ -32,7 +34,7 @@ class AllianceResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         auto_items: typing.Literal[True],
         max_pages: int | float = float("inf"),
@@ -43,7 +45,7 @@ class AllianceResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         auto_items: typing.Literal[False] = False,
         max_pages: int | float = float("inf"),
@@ -53,7 +55,7 @@ class AllianceResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 20,
+        limit: int | None = None,
         cursor: str | None = None,
         auto_items: bool = False,
         max_pages: int | float = float("inf"),
@@ -63,25 +65,12 @@ class AllianceResource(BaseResource):
         Get alliances (cursor-paginated).
         """
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_paginated,
                 max_pages=max_pages,
                 cursor_end=cursor_end,
-                **{
-                    k: v
-                    for k, v in locals().items()
-                    if k
-                    not in (
-                        "self",
-                        "auto_paginate",
-                        "auto_items",
-                        "max_pages",
-                        "cursor_end",
-                        "kwargs",
-                    )
-                },
+                limit=limit,
+                cursor=cursor,
             )
 
         raw = await self._get(
@@ -91,29 +80,14 @@ class AllianceResource(BaseResource):
         )
         return CursorPage.from_raw(raw, Alliance)
 
-    async def collect_all(self, **kwargs: typing.Any) -> list[Alliance]:
-        """Fetch all items across all pages concurrently using parallel time-slicing."""
-        import warnings
+    async def get_strategic_resource_bonuses(
+        self, alliance_id: str
+    ) -> StrategicResourceBonuses | None:
+        """Get the strategic resources an alliance holds and the bonuses they give.
 
-        warnings.warn(
-            "`collect_all()` is deprecated. Use `get_paginated(auto_items=True)` directly.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        from .._pagination import parallel_collect_all
-
-        fetch_fn = (
-            getattr(self, "get_paginated", None)
-            or getattr(self, "get_many", None)
-            or getattr(self, "get_all", None)
-        )
-        if fetch_fn is None:
-            raise NotImplementedError("Pagination not supported on this resource")
-
-        return await parallel_collect_all(
-            fetch_fn,
-            oldest_date=kwargs.pop("oldest_date", None),
-            time_slice_days=kwargs.pop("time_slice_days", 0.2),
-            concurrency=kwargs.pop("concurrency", 500),
-            **kwargs,
-        )
+        Returns ``None`` for an unknown alliance id.
+        """
+        raw = await self._get("alliance.getStrategicResourceBonuses", allianceId=alliance_id)
+        if raw is None:
+            return None
+        return StrategicResourceBonuses.model_validate(raw)

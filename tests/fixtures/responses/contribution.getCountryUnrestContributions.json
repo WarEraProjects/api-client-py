@@ -1,0 +1,48 @@
+{
+ "procedure": "contribution.getCountryUnrestContributions",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c"
+ },
+ "response": {
+  "results": [
+   {
+    "_id": "6b0e55219b8098fda50f1e5d",
+    "type": "unrest",
+    "user": "6b0231bd043e21f5de7dbc11",
+    "country": "6813b6d546e731854c7ac85c",
+    "amount": 1,
+    "resource": "health",
+    "createdAt": "2026-12-01T05:03:29.085Z",
+    "updatedAt": "2026-12-01T05:03:29.085Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b0e55209b8098fda50f1d4b",
+    "type": "unrest",
+    "user": "6b0231bd043e21f5de7dbc11",
+    "country": "6813b6d546e731854c7ac85c",
+    "amount": 1,
+    "resource": "health",
+    "createdAt": "2026-12-01T05:03:28.681Z",
+    "updatedAt": "2026-12-01T05:03:28.681Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b0e5520c5966320f29efac3",
+    "type": "unrest",
+    "user": "6b0231bd043e21f5de7dbc11",
+    "country": "6813b6d546e731854c7ac85c",
+    "amount": 1,
+    "resource": "health",
+    "createdAt": "2026-12-01T05:03:28.327Z",
+    "updatedAt": "2026-12-01T05:03:28.327Z",
+    "__v": 0
+   }
+  ],
+  "count": 84,
+  "limit": 10,
+  "page": 1,
+  "pages": 9,
+  "nextPage": 2
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "procedure": "election.getElections",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c",
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b135404ffa81d12de8a3903",
+    "country": "6813b6d546e731854c7ac85c",
+    "electedCandidates": [],
+    "isActive": true,
+    "type": "congressList",
+    "candidates": [],
+    "votesStartAt": "2026-12-06T00:00:04.928Z",
+    "votesEndAt": "2026-12-07T00:00:04.929Z",
+    "votesCount": 0,
+    "electedCount": 5,
+    "createdAt": "2026-12-05T00:00:04.929Z",
+    "status": "candidate",
+    "lists": [
+     {
+      "party": "698cfccb842d2f3f5866bcad",
+      "registeredAt": "2026-12-05T00:32:06.311Z",
+      "registeredBy": "686c6d8fbe1cef5842840efe",
+      "members": []
+     }
+    ],
+    "__v": 0,
+    "votes": {}
+   },
+   {
+    "_id": "6b0e0e063760c5f655f85081",
+    "country": "6813b6d546e731854c7ac85c",
+    "electedCandidates": [],
+    "isActive": false,
+    "type": "president",
+    "candidates": [
+     {
+      "user": "686c6d8fbe1cef5842840efe",
+      "voteCount": 0,
+      "isElected": true,
+      "party": "698cfccb842d2f3f5866bcad"
+     }
+    ],
+    "votesStartAt": "2026-12-02T00:00:06.820Z",
+    "votesEndAt": "2026-12-03T00:00:06.820Z",
+    "votesCount": 6,
+    "electedCount": 1,
+    "createdAt": "2026-12-01T00:00:06.214Z",
+    "status": "finished",
+    "lists": [],
+    "__v": 0,
+    "votes": {
+     "686c6d8fbe1cef5842840efe": 6
+    }
+   },
+   {
+    "_id": "6aebc7054984fd2ae8a96bfb",
+    "country": "6813b6d546e731854c7ac85c",
+    "electedCandidates": [],
+    "isActive": false,
+    "type": "congress",
+    "candidates": [
+     {
+      "user": "686c6d8fbe1cef5842840efe",
+      "voteCount": 0,
+      "isElected": true,
+      "party": "698cfccb842d2f3f5866bcad"
+     },
+     {
+      "user": "68bf04ef22e66b5a24d4eac4",
+      "voteCount": 0,
+      "isElected": true,
+      "party": "698f453d7495f11e1d4d4fc1"
+     },
+     {
+      "user": "68ebeeee8170e6e1978e2c9c",
+      "voteCount": 0,
+      "isElected": true,
+      "party": "698f453d7495f11e1d4d4fc1"
+     }
+    ],
+    "votesStartAt": "2026-11-06T00:00:06.452Z",
+    "votesEndAt": "2026-11-07T00:00:06.452Z",
+    "votesCount": 2,
+    "electedCount": 5,
+    "createdAt": "2026-11-05T00:00:05.694Z",
+    "status": "finished",
+    "__v": 0,
+    "votes": {
+     "686c6d8fbe1cef5842840efe": 1,
+     "68bf04ef22e66b5a24d4eac4": 1
+    }
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMS0wNVQwMDowMDowNS42OTRaIn0seyJ0Ijoic3RyIiwidiI6IjZhZWJjNzA1NDk4NGZkMmFlOGE5NmJmYiJ9XQ"
+ }
+}

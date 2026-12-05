@@ -216,7 +216,7 @@ async def test_war_get_parses_model():
         "id": "w1",
         "isActive": True,
         "attacker": {"country": "7", "wonBattlesCount": 0, "wonRoundsCount": 0, "damages": 0},
-        "defender": {"country": "8", "wonBattlesCount": 0, "wonRoundsCount": 0, "damages": 0}
+        "defender": {"country": "8", "wonBattlesCount": 0, "wonRoundsCount": 0, "damages": 0},
     }
     resource = WarResource(_mock_http(raw))
     war = await resource.get("w1")

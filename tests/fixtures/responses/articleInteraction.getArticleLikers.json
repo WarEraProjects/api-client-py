@@ -1,0 +1,16 @@
+{
+ "procedure": "articleInteraction.getArticleLikers",
+ "input": {
+  "articleId": "6b1396aa4b8642f1cad9f6cf"
+ },
+ "response": [
+  {
+   "userId": "6b055418179854eeca1a3889",
+   "createdAt": "2026-12-05T04:45:24.633Z"
+  },
+  {
+   "userId": "6b138aadc041855422fd1276",
+   "createdAt": "2026-12-05T04:45:17.280Z"
+  }
+ ]
+}

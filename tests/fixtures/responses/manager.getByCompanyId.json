@@ -1,0 +1,30 @@
+{
+ "procedure": "manager.getByCompanyId",
+ "input": {
+  "companyId": "696fd77058b9cb99aa106eaa"
+ },
+ "response": {
+  "_id": "6af06a2417df436ddf2020cb",
+  "user": "6aea2a3e6b61785d660fe18e",
+  "company": "696fd77058b9cb99aa106eaa",
+  "employer": "69635b3837d9d2bf6f331b22",
+  "rateManagement": 0.0179,
+  "maxHourlyWage": 0.1969,
+  "accrued": 0.48329999999999984,
+  "unpaidHours": 0,
+  "totalEarned": 36.68229999999992,
+  "hiredAt": "2026-11-08T12:25:08.711Z",
+  "lockedUntil": "2026-11-09T12:25:08.711Z",
+  "createdAt": "2026-11-08T12:25:08.714Z",
+  "updatedAt": "2026-12-05T05:03:12.913Z",
+  "__v": 0,
+  "lastAccruedAt": "2026-12-05T05:03:12.913Z",
+  "movedAt": "2026-11-27T13:09:51.788Z",
+  "managementLevel": 2,
+  "isInactive": false,
+  "hourlyWage": 0.0537,
+  "productionBonusPercent": 6,
+  "canEndAt": "2026-11-27T13:09:51.788Z",
+  "hasPendingRateReduction": false
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "procedure": "war.getById",
+ "input": {
+  "warId": "6b09208912ccdfb9e8009eb7"
+ },
+ "response": {
+  "_id": "6b09208912ccdfb9e8009eb7",
+  "attacker": {
+   "country": "6813b6d546e731854c7ac8a0",
+   "wonBattlesCount": 1,
+   "wonRoundsCount": 2,
+   "damages": 7093979
+  },
+  "defender": {
+   "country": "6813b6d546e731854c7ac82f",
+   "wonBattlesCount": 0,
+   "wonRoundsCount": 0,
+   "damages": 1173604
+  },
+  "isActive": true,
+  "battles": [],
+  "priority": "6813b6d546e731854c7ac8a0",
+  "priorityEndAt": "2026-11-28T18:55:01.950Z",
+  "createdAt": "2026-11-27T06:17:45.298Z",
+  "updatedAt": "2026-12-05T03:47:02.405Z",
+  "__v": 0,
+  "lastBattleOpenedAt": "2026-12-05T03:47:02.405Z"
+ }
+}

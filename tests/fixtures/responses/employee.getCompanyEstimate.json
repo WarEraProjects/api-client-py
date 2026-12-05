@@ -1,0 +1,15 @@
+{
+ "procedure": "employee.getCompanyEstimate",
+ "input": {
+  "companyId": "696fd77058b9cb99aa106eaa"
+ },
+ "response": {
+  "itemCode": "cookedFish",
+  "production": 10.33,
+  "toolboxes": 0.014,
+  "wageCost": 0.454177,
+  "managerCost": 0.0537,
+  "cap": 3,
+  "engineMultiplier": 1
+ }
+}

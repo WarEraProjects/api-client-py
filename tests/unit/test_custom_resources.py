@@ -15,8 +15,6 @@ from warera.resources.item_trading import ItemTradingResource
 from warera.resources.mu_member import MuMemberResource
 from warera.resources.party import PartyResource
 from warera.resources.work import WorkResource
-from warera.resources.work_offer import WorkOfferResource
-from warera.resources.worker import WorkerResource
 
 
 def _mock_http(return_value) -> MagicMock:
@@ -290,24 +288,6 @@ async def test_work_get_stats_by_company():
 
 
 @pytest.mark.asyncio
-async def test_work_get_stats_by_worker_and_company():
-    raw = [
-        {
-            "dailyDate": "2024-01-01",
-            "total": 200.0,
-            "wage": 10.0,
-            "employeeProd": 200.0,
-            "selfWork": 0.0,
-            "automatedEngine": 0.0,
-        }
-    ]
-    resource = WorkResource(_mock_http(raw))
-    stats = await resource.get_stats_by_worker_and_company("u1", "c1", days=7)
-    assert len(stats) == 1
-    assert stats[0].automated_engine == 0.0
-
-
-@pytest.mark.asyncio
 async def test_work_stats_empty():
     resource = WorkResource(_mock_http([]))
     stats = await resource.get_stats_by_user("u_none")
@@ -444,91 +424,6 @@ async def test_company_get_by_user_hydrates_companies():
     assert companies[1].id == "c2"
     assert companies[1].name == "Beta"
     http.post_batch.assert_awaited_once()
-
-
-# ---------------------------------------------------------------------------
-# Worker
-# ---------------------------------------------------------------------------
-
-
-@pytest.mark.asyncio
-async def test_worker_get_workers_from_workers_key():
-    raw = {
-        "type": "company",
-        "workers": [
-            {
-                "_id": "w1",
-                "user": "u1",
-                "company": "c1",
-                "employer": "e1",
-                "wage": 0.133,
-                "joinedAt": "2026-08-08T06:02:16.847Z",
-                "fidelity": 3,
-            }
-        ],
-    }
-    resource = WorkerResource(_mock_http(raw))
-    workers = await resource.get_workers(company_id="c1")
-
-    assert len(workers) == 1
-    assert workers[0].id == "w1"
-    assert workers[0].user_id == "u1"
-    assert workers[0].company_id == "c1"
-    assert workers[0].employer_id == "e1"
-    assert workers[0].salary == 0.133
-    assert workers[0].started_at == "2026-08-08T06:02:16.847Z"
-    assert workers[0].fidelity == 3
-
-
-@pytest.mark.asyncio
-async def test_worker_get_workers_from_list():
-    raw = [{"_id": "w1", "user": "u1", "company": "c1", "wage": 1.5}]
-    resource = WorkerResource(_mock_http(raw))
-    workers = await resource.get_workers(user_id="u1")
-    assert len(workers) == 1
-    assert workers[0].salary == 1.5
-
-
-@pytest.mark.asyncio
-async def test_worker_get_workers_empty_payload():
-    resource = WorkerResource(_mock_http({"type": "company", "workers": []}))
-    workers = await resource.get_workers(company_id="c1")
-    assert workers == []
-
-
-# ---------------------------------------------------------------------------
-# WorkOffer — wage stats
-# ---------------------------------------------------------------------------
-
-
-@pytest.mark.asyncio
-async def test_work_offer_get_wage_stats():
-    raw = {
-        "allowedRange": {"min": 10.0, "max": 100.0, "average": 55.0},
-        "topOffer": 120.0,
-        "topEligibleOffer": 90.0,
-        "topEligibleOffers": [
-            {"_id": "wo1", "wage": 90.0, "wageAfterTax": 81.0},
-            {"_id": "wo2", "wage": 85.0, "wageAfterTax": 76.5},
-        ],
-    }
-    resource = WorkOfferResource(_mock_http(raw))
-    stats = await resource.get_wage_stats(energy=100.0, production=0.8, citizenship="7")
-
-    assert stats.top_offer == 120.0
-    assert stats.top_eligible_offer == 90.0
-    assert stats.allowed_range.min == 10.0
-    assert stats.allowed_range.max == 100.0
-    assert stats.allowed_range.average == 55.0
-    assert len(stats.top_eligible_offers) == 2
-
-
-@pytest.mark.asyncio
-async def test_work_offer_get_wage_stats_empty():
-    resource = WorkOfferResource(_mock_http({}))
-    stats = await resource.get_wage_stats(energy=100.0, production=0.5, citizenship="7")
-    assert stats.top_offer == 0.0
-    assert stats.top_eligible_offer == 0.0
 
 
 # ---------------------------------------------------------------------------

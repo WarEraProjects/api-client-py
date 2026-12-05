@@ -37,6 +37,7 @@ from typing import Any, cast
 from ._batch import BatchSession
 from ._cancellation import CancellationScope
 from .client import WareraClient as _AsyncClient
+from .client import resource_classes
 
 # ---------------------------------------------------------------------------
 # Background Event Loop Engine
@@ -72,6 +73,8 @@ def shutdown() -> None:
             _bg_loop.call_soon_threadsafe(_bg_loop.stop)
             if _bg_thread is not None:
                 _bg_thread.join(timeout=2.0)
+            if _bg_thread is None or not _bg_thread.is_alive():
+                _bg_loop.close()
         _bg_loop = None
         _bg_thread = None
 
@@ -259,42 +262,15 @@ class WareraClient:
     def __init__(self, api_key: str | None = None, **kwargs: Any) -> None:
         self._async_client = _AsyncClient(api_key=api_key, **kwargs)
         _run(self._async_client._http.__aenter__())
+        self._closed = False
 
-        # Wrap every resource namespace
-        self.alliance = _wrap_resource(self._async_client.alliance)
-        self.user = _wrap_resource(self._async_client.user)
-        self.company = _wrap_resource(self._async_client.company)
-        self.country = _wrap_resource(self._async_client.country)
-        self.government = _wrap_resource(self._async_client.government)
-        self.region = _wrap_resource(self._async_client.region)
-        self.battle = _wrap_resource(self._async_client.battle)
-        self.battle_loot_summary = _wrap_resource(self._async_client.battle_loot_summary)
-        self.battle_ranking = _wrap_resource(self._async_client.battle_ranking)
-        self.battle_order = _wrap_resource(self._async_client.battle_order)
-        self.round = _wrap_resource(self._async_client.round)
-        self.event = _wrap_resource(self._async_client.event)
-        self.item_trading = _wrap_resource(self._async_client.item_trading)
-        self.work_offer = _wrap_resource(self._async_client.work_offer)
-        self.worker = _wrap_resource(self._async_client.worker)
-        self.work = _wrap_resource(self._async_client.work)
-        self.mercenary_contract_auction = _wrap_resource(
-            self._async_client.mercenary_contract_auction
-        )
-        self.mu = _wrap_resource(self._async_client.mu)
-        self.mu_member = _wrap_resource(self._async_client.mu_member)
-        self.party = _wrap_resource(self._async_client.party)
-        self.donation = _wrap_resource(self._async_client.donation)
-        self.election = _wrap_resource(self._async_client.election)
-        self.game_stat = _wrap_resource(self._async_client.game_stat)
-        self.ranking = _wrap_resource(self._async_client.ranking)
-        self.transaction = _wrap_resource(self._async_client.transaction)
-        self.upgrade = _wrap_resource(self._async_client.upgrade)
-        self.article = _wrap_resource(self._async_client.article)
-        self.search = _wrap_resource(self._async_client.search)
-        self.game_config = _wrap_resource(self._async_client.game_config)
-        self.inventory = _wrap_resource(self._async_client.inventory)
-        self.action_log = _wrap_resource(self._async_client.action_log)
-        self.tournament = _wrap_resource(self._async_client.tournament)
+        # Wrap every resource namespace declared on the async client.
+        for name in resource_classes():
+            setattr(self, name, _wrap_resource(getattr(self._async_client, name)))
+
+    def __getattr__(self, name: str) -> _SyncResourceProxy:
+        # Only reached for unknown attributes; typed so ``client.user.x()`` checks under mypy.
+        raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}")
 
     def batch(
         self, max_batch_size: int | None = None, concurrency: int | None = None
@@ -314,7 +290,10 @@ class WareraClient:
         return cast(bool, _run(self._async_client.validate_api_key()))
 
     def close(self) -> None:
-        """Close the underlying client and release thread resources."""
+        """Close the underlying client and release thread resources. Idempotent."""
+        if self.__dict__.get("_closed", True):
+            return
+        self._closed = True
         _run(self._async_client.aclose())
 
     def __del__(self) -> None:
@@ -369,44 +348,8 @@ def get_client() -> WareraClient:
     return _default_client
 
 
-_RESOURCE_NAMES = {
-    "action_log",
-    "alliance",
-    "article",
-    "battle",
-    "battle_loot_summary",
-    "battle_order",
-    "battle_ranking",
-    "company",
-    "country",
-    "donation",
-    "election",
-    "event",
-    "game_config",
-    "game_stat",
-    "government",
-    "inventory",
-    "item_trading",
-    "mercenary_contract_auction",
-    "mu",
-    "mu_member",
-    "party",
-    "ranking",
-    "region",
-    "round",
-    "search",
-    "tournament",
-    "transaction",
-    "upgrade",
-    "user",
-    "work",
-    "work_offer",
-    "worker",
-}
-
-
 def __getattr__(name: str) -> Any:
-    if name in _RESOURCE_NAMES:
+    if name in resource_classes():
         return getattr(get_client(), name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 

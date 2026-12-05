@@ -1,0 +1,21 @@
+{
+ "procedure": "article.getArticleLiteById",
+ "input": {
+  "articleId": "6b1396aa4b8642f1cad9f6cf"
+ },
+ "response": {
+  "_id": "6b1396aa4b8642f1cad9f6cf",
+  "title": "Khasni da3m ",
+  "stats": {
+   "likes": 2,
+   "dislikes": 0,
+   "score": 2,
+   "views": 22,
+   "comments": 0,
+   "subs": 0,
+   "tips": 3,
+   "gemTips": 0,
+   "bookmarks": 0
+  }
+ }
+}

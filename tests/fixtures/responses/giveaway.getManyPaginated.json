@@ -1,0 +1,80 @@
+{
+ "procedure": "giveaway.getManyPaginated",
+ "input": {
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b0cbc86c170e6108a20861f",
+    "winnersQuantity": 5,
+    "prize": {
+     "case1": 30
+    },
+    "participants": [
+     "6a10123ea001e358792f1076",
+     "69ecb949ffbeb1bf7f447e8a",
+     "698db56128209da5345c24e8"
+    ],
+    "winners": [
+     "6b00dbe16dc7516be05be755",
+     "6a0388ef492c6e54ef155eb7",
+     "69ab03e04442e986dfc0df4b"
+    ],
+    "endAt": "2026-12-01T00:00:06.740Z",
+    "startAt": "2026-11-30T00:00:06.740Z",
+    "isActive": false,
+    "createdAt": "2026-11-30T00:00:06.757Z",
+    "updatedAt": "2026-12-01T00:00:07.786Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b0382088067b1bb110fe5c3",
+    "winnersQuantity": 20,
+    "prize": {
+     "case1": 50
+    },
+    "participants": [
+     "6a904de81933665cdfb9ca74",
+     "6813bd3a16675576473021f6",
+     "6afb9c972061c1c5ac4041e4"
+    ],
+    "winners": [
+     "6af904eacc4a98bc57d60a3b",
+     "6af8de2ff969df40062ae706",
+     "6af7851206ae551859bd405a"
+    ],
+    "endAt": "2026-11-24T00:00:08.334Z",
+    "startAt": "2026-11-23T00:00:08.334Z",
+    "isActive": false,
+    "createdAt": "2026-11-23T00:00:08.345Z",
+    "updatedAt": "2026-11-24T00:00:09.214Z",
+    "__v": 0
+   },
+   {
+    "_id": "6afa4786f33d8459ad057b2f",
+    "winnersQuantity": 5,
+    "prize": {
+     "case1": 30
+    },
+    "participants": [
+     "6a68dcd98d6a92b6d8c8aca7",
+     "69d0745fecdc50cc8b1f769d",
+     "69ecb949ffbeb1bf7f447e8a"
+    ],
+    "winners": [
+     "6ad23bb1080c3649aaf28f71",
+     "69f743070ab1c4bf422ee570",
+     "697250c4b74dc09afb8cfc81"
+    ],
+    "endAt": "2026-11-17T00:00:06.751Z",
+    "startAt": "2026-11-16T00:00:06.751Z",
+    "isActive": false,
+    "createdAt": "2026-11-16T00:00:06.768Z",
+    "updatedAt": "2026-11-17T00:00:07.338Z",
+    "__v": 0
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6InN0ciIsInYiOiIyMDI2LTExLTE3VDAwOjAwOjA2Ljc1MVoifSx7InQiOiJzdHIiLCJ2IjoiNmFmYTQ3ODZmMzNkODQ1OWFkMDU3YjJmIn1d"
+ }
+}

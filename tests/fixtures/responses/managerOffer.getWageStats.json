@@ -1,0 +1,19 @@
+{
+ "procedure": "managerOffer.getWageStats",
+ "input": {
+  "profile": {
+   "management": 10,
+   "citizenship": "6813b6d546e731854c7ac85c"
+  }
+ },
+ "response": {
+  "allowedRange": {
+   "min": 0.137614,
+   "max": 0.20642,
+   "average": 0.172017,
+   "source": "market"
+  },
+  "topOffer": 0.20642,
+  "topEligibleOffer": 0.20642
+ }
+}

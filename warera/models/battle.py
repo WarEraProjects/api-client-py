@@ -65,14 +65,59 @@ class Battle(WareraModel):
     updated_at: str | None = None
 
 
-class BattleLive(WareraModel):
-    """Response from battle.getLiveBattleData."""
-
-    battle_id: str | None = None
-    round_number: int | None = None
-    attacker_score: float | None = None
-    defender_score: float | None = None
-    attacker_damage: float | None = None
-    defender_damage: float | None = None
-    time_remaining: int | None = None
+class BattleLiveBattle(WareraModel):
     is_active: bool | None = None
+    attacker_country_orders: list[Any] | None = None
+    defender_country_orders: list[Any] | None = None
+    round_ids: list[str] | None = None
+    round_history: list[Any] | None = None
+
+
+class BattleLiveRound(WareraModel):
+    round_id: str | None = None
+    is_active: bool | None = None
+    attacker_damages: float | None = None
+    defender_damages: float | None = None
+    attacker_points: float | None = None
+    defender_points: float | None = None
+    actual_tick_points: float | None = None
+    next_tick_at: str | None = None
+
+
+class BattleLive(WareraModel):
+    """
+    Response from battle.getLiveBattleData: ``{battle: {...}, round: {...}}``.
+
+    The flat fields (``attacker_score``, ``attacker_damage``, ...) are kept for
+    backward compatibility and read from the nested objects.
+    """
+
+    battle: BattleLiveBattle | None = None
+    round: BattleLiveRound | None = None
+    round_id: str | None = Field(
+        default=None, validation_alias=AliasChoices(AliasPath("round", "roundId"), "round_id")
+    )
+    attacker_score: float | None = Field(
+        default=None,
+        validation_alias=AliasChoices(AliasPath("round", "attackerPoints"), "attacker_score"),
+    )
+    defender_score: float | None = Field(
+        default=None,
+        validation_alias=AliasChoices(AliasPath("round", "defenderPoints"), "defender_score"),
+    )
+    attacker_damage: float | None = Field(
+        default=None,
+        validation_alias=AliasChoices(AliasPath("round", "attackerDamages"), "attacker_damage"),
+    )
+    defender_damage: float | None = Field(
+        default=None,
+        validation_alias=AliasChoices(AliasPath("round", "defenderDamages"), "defender_damage"),
+    )
+    next_tick_at: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices(AliasPath("round", "nextTickAt"), "next_tick_at"),
+    )
+    is_active: bool | None = Field(
+        default=None,
+        validation_alias=AliasChoices(AliasPath("battle", "isActive"), "is_active"),
+    )
