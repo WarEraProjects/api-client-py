@@ -25,7 +25,15 @@ from pathlib import Path
 # ── make the warera package importable without installing ──────────────────
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-# ── stub out the three missing packages so imports succeed ─────────────────
+# ── stub out the three packages only if they are missing ───────────────────
+# Replacing them when they ARE installed leaks into every module pytest collects
+# afterwards (e.g. the stub to_camel returned its input unchanged).
+import importlib.util
+
+
+def _missing(name: str) -> bool:
+    return importlib.util.find_spec(name) is None
+
 
 # pydantic stub
 pydantic_stub = mock.MagicMock()
@@ -56,8 +64,9 @@ _generic_stub = mock.MagicMock()
 pydantic_stub.alias_generators = _generic_stub
 pydantic_stub.alias_generators.to_camel = lambda s: s
 
-sys.modules["pydantic"] = pydantic_stub
-sys.modules["pydantic.alias_generators"] = _generic_stub
+if _missing("pydantic"):
+    sys.modules["pydantic"] = pydantic_stub
+    sys.modules["pydantic.alias_generators"] = _generic_stub
 
 # httpx stub
 httpx_stub = mock.MagicMock()
@@ -83,7 +92,8 @@ class _FakeResponse:
 httpx_stub.AsyncClient = mock.MagicMock
 httpx_stub.Response = _FakeResponse
 httpx_stub.TransportError = Exception
-sys.modules["httpx"] = httpx_stub
+if _missing("httpx"):
+    sys.modules["httpx"] = httpx_stub
 
 # tenacity stub — make @retry a no-op decorator
 tenacity_stub = mock.MagicMock()
@@ -101,7 +111,8 @@ tenacity_stub.retry_if_exception = lambda f: None
 tenacity_stub.stop_after_attempt = lambda n: None
 tenacity_stub.wait_exponential = lambda **kw: None
 tenacity_stub.wait_fixed = lambda s: None
-sys.modules["tenacity"] = tenacity_stub
+if _missing("tenacity"):
+    sys.modules["tenacity"] = tenacity_stub
 
 # ── now import our modules ─────────────────────────────────────────────────
 # ruff: noqa
