@@ -1,0 +1,20 @@
+{
+ "procedure": "articleInteraction.getArticleTippers",
+ "input": {
+  "articleId": "6b1396aa4b8642f1cad9f6cf"
+ },
+ "response": [
+  {
+   "userId": "6a693178eb87621547916053",
+   "createdAt": "2026-12-05T04:49:24.659Z"
+  },
+  {
+   "userId": "6b055418179854eeca1a3889",
+   "createdAt": "2026-12-05T04:45:15.946Z"
+  },
+  {
+   "userId": "6b138aadc041855422fd1276",
+   "createdAt": "2026-12-05T04:44:54.437Z"
+  }
+ ]
+}

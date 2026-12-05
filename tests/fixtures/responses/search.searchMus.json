@@ -1,0 +1,11 @@
+{
+ "procedure": "search.searchMus",
+ "input": {
+  "searchText": "war"
+ },
+ "response": [
+  "6a65407be7c4b6238f92566f",
+  "6a10c761ac477bc85ab9947b",
+  "6955c186b1fc6d0b7b00fadc"
+ ]
+}

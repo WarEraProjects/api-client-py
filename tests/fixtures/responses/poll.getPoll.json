@@ -1,0 +1,41 @@
+{
+ "procedure": "poll.getPoll",
+ "input": {
+  "pollId": "6b1379fae4b878cb54b24400"
+ },
+ "response": {
+  "_id": "6b1379fae4b878cb54b24400",
+  "author": "6ac6891d1279dd499529d027",
+  "question": "¿QUÉ ACONTECIMIENTO MERECE MAYOR ATENCIÓN?",
+  "options": [
+   {
+    "id": 0,
+    "text": "La salida de España y Níger de su alianza",
+    "votes": 5
+   },
+   {
+    "id": 1,
+    "text": "Las victorias militares de Libia",
+    "votes": 0
+   },
+   {
+    "id": 2,
+    "text": "Las rupturas diplomáticas de Belice",
+    "votes": 1
+   }
+  ],
+  "allowMultiple": false,
+  "durationHours": 24,
+  "totalVoters": 7,
+  "createdAt": "2026-12-05T02:42:02.760Z",
+  "updatedAt": "2026-12-05T04:05:55.311Z",
+  "__v": 0,
+  "article": "6b137a340ded92ece31a103b",
+  "startedAt": "2026-12-05T02:43:09.570Z",
+  "endsAt": "2026-12-06T02:43:09.570Z",
+  "isEnded": false,
+  "myVote": null,
+  "canVote": true,
+  "cannotVoteReason": null
+ }
+}

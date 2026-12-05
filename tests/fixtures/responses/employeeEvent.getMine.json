@@ -1,0 +1,251 @@
+{
+ "procedure": "employeeEvent.getMine",
+ "input": null,
+ "response": [
+  {
+   "_id": "46cf8568a5d3d161fcab8b22",
+   "owner": "64ca01a4ff5415a4cd2b0786",
+   "code": "coffeeMachine",
+   "status": "pending",
+   "participants": [
+    "61d2d744fa468d8c8e32e409"
+   ],
+   "cast": [
+    {
+     "employee": "61d2d744fa468d8c8e32e409",
+     "name": "Example Name",
+     "gender": "male",
+     "nationality": "a345c5ad55b6f7a38f57c38c",
+     "company": "36dcc79c44ddbc516767cbd0"
+    }
+   ],
+   "params": {
+    "itemCode": "steak",
+    "wage": 0.199015,
+    "toolFamily": "skillet"
+   },
+   "options": [
+    {
+     "chance": 67,
+     "lines": [
+      {
+       "source": "base",
+       "value": 50
+      },
+      {
+       "source": "management",
+       "value": 0,
+       "input": 0
+      },
+      {
+       "source": "happiness",
+       "value": 5,
+       "input": 75
+      }
+     ],
+     "critBelow": 6.7,
+     "critFailFrom": 96.7,
+     "costs": []
+    },
+    {
+     "costs": [
+      {
+       "type": "money",
+       "amount": 1.67
+      }
+     ]
+    },
+    {
+     "costs": []
+    }
+   ],
+   "defaultOption": 2,
+   "expiresAt": "2026-12-06T15:30:02.094Z",
+   "createdAt": "2026-12-05T03:30:11.269Z",
+   "updatedAt": "2026-12-05T03:30:11.269Z"
+  },
+  {
+   "_id": "fe7dbcbbad8f86dff6ef8134",
+   "owner": "64ca01a4ff5415a4cd2b0786",
+   "code": "retirement",
+   "status": "pending",
+   "participants": [
+    "1b466df496195f5cd510a33f"
+   ],
+   "cast": [
+    {
+     "employee": "1b466df496195f5cd510a33f",
+     "name": "Example Name",
+     "gender": "female",
+     "nationality": "a345c5ad55b6f7a38f57c38c",
+     "company": "1f9b0f0e657b3d95c565a7ce"
+    }
+   ],
+   "params": {
+    "itemCode": "cookedFish",
+    "wage": 0.069938,
+    "toolFamily": "skillet"
+   },
+   "options": [
+    {
+     "chance": 90,
+     "lines": [
+      {
+       "source": "base",
+       "value": 70
+      },
+      {
+       "source": "stat",
+       "value": 28,
+       "input": 7,
+       "stat": "luck"
+      }
+     ],
+     "critBelow": 9,
+     "critFailFrom": 99,
+     "costs": []
+    },
+    {
+     "chance": 83,
+     "lines": [
+      {
+       "source": "base",
+       "value": 65
+      },
+      {
+       "source": "management",
+       "value": 0,
+       "input": 0
+      },
+      {
+       "source": "happiness",
+       "value": 4,
+       "input": 70
+      }
+     ],
+     "critBelow": 8.3,
+     "critFailFrom": 98.3,
+     "costs": [
+      {
+       "type": "money",
+       "amount": 1.26
+      }
+     ]
+    },
+    {
+     "chance": 90,
+     "lines": [
+      {
+       "source": "base",
+       "value": 70
+      },
+      {
+       "source": "stat",
+       "value": 28,
+       "input": 7,
+       "stat": "luck"
+      },
+      {
+       "source": "age",
+       "value": 0,
+       "input": 65
+      }
+     ],
+     "critBelow": 9,
+     "critFailFrom": 99,
+     "costs": []
+    }
+   ],
+   "defaultOption": 2,
+   "expiresAt": "2026-12-06T12:30:02.189Z",
+   "createdAt": "2026-12-05T00:30:31.675Z",
+   "updatedAt": "2026-12-05T00:30:31.675Z"
+  },
+  {
+   "_id": "a1eb910bed20147b1baf8433",
+   "owner": "64ca01a4ff5415a4cd2b0786",
+   "code": "nightClasses",
+   "status": "pending",
+   "participants": [
+    "557545c2aa1b63edf66d0df2"
+   ],
+   "cast": [
+    {
+     "employee": "557545c2aa1b63edf66d0df2",
+     "name": "Example Name",
+     "gender": "male",
+     "nationality": "a345c5ad55b6f7a38f57c38c",
+     "company": "1f9b0f0e657b3d95c565a7ce"
+    }
+   ],
+   "params": {
+    "itemCode": "cookedFish",
+    "wage": 0.171071,
+    "toolFamily": "skillet"
+   },
+   "options": [
+    {
+     "chance": 65,
+     "lines": [
+      {
+       "source": "base",
+       "value": 55
+      },
+      {
+       "source": "management",
+       "value": 0,
+       "input": 0
+      },
+      {
+       "source": "happiness",
+       "value": 4,
+       "input": 70
+      }
+     ],
+     "critBelow": 6.5,
+     "critFailFrom": 96.5,
+     "costs": [
+      {
+       "type": "money",
+       "amount": 1.85
+      }
+     ]
+    },
+    {
+     "chance": 70,
+     "lines": [
+      {
+       "source": "base",
+       "value": 60
+      },
+      {
+       "source": "management",
+       "value": 0,
+       "input": 0
+      },
+      {
+       "source": "happiness",
+       "value": 4,
+       "input": 70
+      }
+     ],
+     "critBelow": 7,
+     "critFailFrom": 97,
+     "costs": [
+      {
+       "type": "energy",
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "costs": []
+    }
+   ],
+   "defaultOption": 2,
+   "expiresAt": "2026-12-06T09:30:02.137Z",
+   "createdAt": "2026-12-04T21:30:22.716Z",
+   "updatedAt": "2026-12-04T21:30:22.716Z"
+  }
+ ]
+}

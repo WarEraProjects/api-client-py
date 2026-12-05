@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from .._enums import BattleRankingDataType, BattleRankingEntityType, BattleRankingSide
-from ..models.battle_ranking import BattleRankingEntry
+from ..models.battle_ranking import BattleRankingEntry, PrivateMercenaryDamage
 from ._base import BaseResource
 
 
@@ -9,6 +9,7 @@ class BattleRankingResource(BaseResource):
     """
     Endpoints:
       • battleRanking.getRanking
+      • battleRanking.getPrivateMercenaryDamage
     """
 
     async def get(
@@ -20,6 +21,8 @@ class BattleRankingResource(BaseResource):
         battle_id: str | None = None,
         round_id: str | None = None,
         war_id: str | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
     ) -> list[BattleRankingEntry]:
         """
         Get battle rankings.
@@ -31,6 +34,8 @@ class BattleRankingResource(BaseResource):
             battle_id:  Optional filter by battle.
             round_id:   Optional filter by round.
             war_id:     Optional filter by war.
+            limit:      Max rows to return (server default when omitted).
+            cursor:     ``next_cursor`` of a previous page.
         """
         raw = await self._get(
             "battleRanking.getRanking",
@@ -40,6 +45,8 @@ class BattleRankingResource(BaseResource):
             battleId=battle_id,
             roundId=round_id,
             warId=war_id,
+            limit=limit,
+            cursor=cursor,
         )
         if isinstance(raw, list):
             return [BattleRankingEntry.model_validate(r) for r in raw]
@@ -49,3 +56,23 @@ class BattleRankingResource(BaseResource):
         else:
             items = []
         return [BattleRankingEntry.model_validate(r) for r in items]
+
+    async def get_private_mercenary_damage(
+        self,
+        battle_id: str,
+        *,
+        round_id: str | None = None,
+    ) -> PrivateMercenaryDamage:
+        """
+        Get the private mercenary damage per side of a battle.
+
+        Args:
+            battle_id: The battle.
+            round_id:  Sum one round only.
+        """
+        raw = await self._get(
+            "battleRanking.getPrivateMercenaryDamage",
+            battleId=battle_id,
+            roundId=round_id,
+        )
+        return PrivateMercenaryDamage.model_validate(raw)

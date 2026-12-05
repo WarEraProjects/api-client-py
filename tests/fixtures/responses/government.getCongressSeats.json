@@ -1,0 +1,23 @@
+{
+ "procedure": "government.getCongressSeats",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c"
+ },
+ "response": [
+  {
+   "user": "686c6d8fbe1cef5842840efe",
+   "party": "698cfccb842d2f3f5866bcad",
+   "hasLeftParty": false
+  },
+  {
+   "user": "68bf04ef22e66b5a24d4eac4",
+   "party": "698f453d7495f11e1d4d4fc1",
+   "hasLeftParty": false
+  },
+  {
+   "user": "68ebeeee8170e6e1978e2c9c",
+   "party": "698f453d7495f11e1d4d4fc1",
+   "hasLeftParty": false
+  }
+ ]
+}

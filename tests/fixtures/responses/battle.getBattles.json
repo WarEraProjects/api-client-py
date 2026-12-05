@@ -1,0 +1,671 @@
+{
+ "procedure": "battle.getBattles",
+ "input": {
+  "isActive": true,
+  "limit": 2
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b139a442b509f4736ed1e41",
+    "war": "6afc401d744472434400e5ae",
+    "type": "resistance",
+    "defender": {
+     "region": "6813b70d9403bc4170a5db5b",
+     "country": "6813b6d446e731854c7ac7a0",
+     "wonRoundsCount": 0,
+     "countryOrders": [],
+     "muOrders": [],
+     "damages": 0,
+     "hitCount": 4
+    },
+    "attacker": {
+     "country": "6813b6d546e731854c7ac8ce",
+     "wonRoundsCount": 0,
+     "countryOrders": [
+      "6813b6d546e731854c7ac8ce"
+     ],
+     "muOrders": [
+      "69481d58ecf9f19d2f31326f"
+     ],
+     "damages": 0,
+     "hitCount": 4
+    },
+    "rounds": [
+     "6b139a442b509f4736ed1e43"
+    ],
+    "roundsHistory": [],
+    "isActive": true,
+    "roundsToWin": 2,
+    "stats": {
+     "hitCount": 0
+    },
+    "createdAt": "2026-12-05T04:59:48.819Z",
+    "updatedAt": "2026-12-05T05:02:52.725Z",
+    "__v": 0,
+    "currentRound": {
+     "_id": "6b139a442b509f4736ed1e43",
+     "battle": "6b139a442b509f4736ed1e41",
+     "number": 1,
+     "isActive": true,
+     "attacker": {
+      "country": "6813b6d546e731854c7ac8ce",
+      "damages": 4786,
+      "points": 1,
+      "lastHits": [
+       {
+        "_id": "6b139afc25992df12fcaae17",
+        "user": "6a0a66e86c1d46f69128f856",
+        "damages": 2647,
+        "mu": "69977ebd82b1982b60e9139a",
+        "isCriticalHit": true,
+        "isMissed": false,
+        "hitAt": "2026-12-05T05:02:52.725Z",
+        "weapon": {
+         "_id": "6b0d4b3e558ac16246be1f04",
+         "code": "rifle",
+         "state": 92,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-11-30T07:03:19.683Z"
+        },
+        "equipments": [
+         {
+          "_id": "6b0bd5e35d6c535ac292bdaf",
+          "type": "equipment",
+          "code": "helmet3",
+          "state": 61,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-11-29T07:36:03.116Z"
+         },
+         {
+          "_id": "6b0fccb7186dd53be432fc82",
+          "type": "equipment",
+          "code": "chest4",
+          "state": 33,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-02T07:45:59.902Z"
+         },
+         {
+          "_id": "6b0fccb6505feb49e5a7eca1",
+          "type": "equipment",
+          "code": "pants4",
+          "state": 38,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-02T07:45:58.819Z"
+         }
+        ],
+        "ammo": "lightAmmo",
+        "muType": "stateArmy"
+       },
+       {
+        "_id": "6b139abb757b611de65d492d",
+        "user": "6923488ec6bbe2053f6009c1",
+        "damages": 399,
+        "mu": "69481d58ecf9f19d2f31326f",
+        "isCriticalHit": false,
+        "isMissed": false,
+        "hitAt": "2026-12-05T05:01:47.164Z",
+        "weapon": {
+         "_id": "6b0bf7785467cc352e528b44",
+         "code": "knife",
+         "state": 70,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-11-29T09:59:20.571Z"
+        },
+        "equipments": [
+         {
+          "_id": "6b0ef2a21a5fe885e0ccd7d0",
+          "type": "equipment",
+          "code": "helmet2",
+          "state": 52,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-01T16:15:30.974Z"
+         },
+         {
+          "_id": "6b0e5b01e21389ad95fd2357",
+          "type": "equipment",
+          "code": "chest2",
+          "state": 52,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-01T05:28:33.040Z"
+         },
+         {
+          "_id": "6b01c45a1532944f73955182",
+          "type": "equipment",
+          "code": "pants2",
+          "state": 52,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-11-21T16:18:34.933Z"
+         }
+        ],
+        "ammo": null
+       },
+       {
+        "_id": "6b139aba13a7d6d11c53877c",
+        "user": "6923488ec6bbe2053f6009c1",
+        "damages": 431,
+        "mu": "69481d58ecf9f19d2f31326f",
+        "isCriticalHit": false,
+        "isMissed": false,
+        "hitAt": "2026-12-05T05:01:46.939Z",
+        "weapon": {
+         "_id": "6b0bf7785467cc352e528b44",
+         "code": "knife",
+         "state": 71,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-11-29T09:59:20.571Z"
+        },
+        "equipments": [
+         {
+          "_id": "6b0ef2a21a5fe885e0ccd7d0",
+          "type": "equipment",
+          "code": "helmet2",
+          "state": 53,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-01T16:15:30.974Z"
+         },
+         {
+          "_id": "6b0e5b01e21389ad95fd2357",
+          "type": "equipment",
+          "code": "chest2",
+          "state": 53,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-01T05:28:33.040Z"
+         },
+         {
+          "_id": "6b01c45a1532944f73955182",
+          "type": "equipment",
+          "code": "pants2",
+          "state": 53,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-11-21T16:18:34.933Z"
+         }
+        ],
+        "ammo": null
+       }
+      ],
+      "hitCount": 4
+     },
+     "defender": {
+      "country": "6813b6d446e731854c7ac7a0",
+      "damages": 1490,
+      "points": 0,
+      "lastHits": [
+       {
+        "_id": "6b139ac3ac8f45bbd706e23e",
+        "user": "6afdf59c78a3597d4151533c",
+        "damages": 121,
+        "mu": "698b7404f5484d3f8e872eea",
+        "isCriticalHit": false,
+        "isMissed": true,
+        "hitAt": "2026-12-05T05:01:55.300Z",
+        "weapon": {
+         "_id": "6b1129bced3de7334efcc842",
+         "code": "knife",
+         "state": 14,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-12-03T08:35:08.586Z"
+        },
+        "equipments": [
+         {
+          "_id": "6b11d0f9757b611de68ac8c3",
+          "type": "equipment",
+          "code": "helmet2",
+          "state": 22,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-03T20:28:41.571Z"
+         },
+         {
+          "_id": "6b10fe0f72f3f5ecbabf1070",
+          "type": "equipment",
+          "code": "chest2",
+          "state": 71,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-03T05:28:47.832Z"
+         },
+         {
+          "_id": "6b11b7c1f889d20ebf1fe814",
+          "type": "equipment",
+          "code": "pants2",
+          "state": 71,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-03T18:41:03.074Z"
+         }
+        ],
+        "ammo": null
+       },
+       {
+        "_id": "6b139abf57bc80c8feeb4df2",
+        "user": "6afdf59c78a3597d4151533c",
+        "damages": 255,
+        "mu": "698b7404f5484d3f8e872eea",
+        "isCriticalHit": false,
+        "isMissed": false,
+        "hitAt": "2026-12-05T05:01:51.822Z",
+        "weapon": {
+         "_id": "6b1129bced3de7334efcc842",
+         "code": "knife",
+         "state": 15,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-12-03T08:35:08.586Z"
+        },
+        "equipments": [
+         {
+          "_id": "6b11d0f9757b611de68ac8c3",
+          "type": "equipment",
+          "code": "helmet2",
+          "state": 22,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-03T20:28:41.571Z"
+         },
+         {
+          "_id": "6b10fe0f72f3f5ecbabf1070",
+          "type": "equipment",
+          "code": "chest2",
+          "state": 71,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-03T05:28:47.832Z"
+         },
+         {
+          "_id": "6b11b7c1f889d20ebf1fe814",
+          "type": "equipment",
+          "code": "pants2",
+          "state": 71,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-03T18:41:03.074Z"
+         }
+        ],
+        "ammo": null
+       },
+       {
+        "_id": "6b139abc5a41345b3c9d0288",
+        "user": "6afdf59c78a3597d4151533c",
+        "damages": 106,
+        "mu": "698b7404f5484d3f8e872eea",
+        "isCriticalHit": false,
+        "isMissed": true,
+        "hitAt": "2026-12-05T05:01:48.755Z",
+        "weapon": {
+         "_id": "6b1129bced3de7334efcc842",
+         "code": "knife",
+         "state": 16,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-12-03T08:35:08.586Z"
+        },
+        "equipments": [
+         {
+          "_id": "6b11d0f9757b611de68ac8c3",
+          "type": "equipment",
+          "code": "helmet2",
+          "state": 23,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-03T20:28:41.571Z"
+         },
+         {
+          "_id": "6b10fe0f72f3f5ecbabf1070",
+          "type": "equipment",
+          "code": "chest2",
+          "state": 72,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-03T05:28:47.832Z"
+         },
+         {
+          "_id": "6b11b7c1f889d20ebf1fe814",
+          "type": "equipment",
+          "code": "pants2",
+          "state": 72,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-03T18:41:03.074Z"
+         }
+        ],
+        "ammo": null
+       }
+      ],
+      "hitCount": 4
+     },
+     "live": {
+      "ticksCount": 1,
+      "actualTickPoints": 1,
+      "nextTickAt": "2026-12-05T05:04:00.133Z"
+     },
+     "createdAt": "2026-12-05T04:59:48.823Z",
+     "updatedAt": "2026-12-05T05:02:52.725Z",
+     "__v": 0
+    }
+   },
+   {
+    "_id": "6b138936c239dd13d1888e41",
+    "war": "6b09208912ccdfb9e8009eb7",
+    "type": "war",
+    "defender": {
+     "region": "6813b7089403bc4170a5d8f1",
+     "country": "6813b6d546e731854c7ac82f",
+     "wonRoundsCount": 0,
+     "countryOrders": [
+      "6813b6d546e731854c7ac82f"
+     ],
+     "muOrders": [],
+     "damages": 0,
+     "hitCount": 110
+    },
+    "attacker": {
+     "region": "6813b7089403bc4170a5d8f7",
+     "country": "6813b6d546e731854c7ac8a0",
+     "wonRoundsCount": 0,
+     "countryOrders": [
+      "6813b6d546e731854c7ac8a0"
+     ],
+     "muOrders": [],
+     "damages": 0,
+     "hitCount": 98
+    },
+    "rounds": [
+     "6b138936c239dd13d1888e43"
+    ],
+    "roundsHistory": [],
+    "isActive": true,
+    "roundsToWin": 2,
+    "stats": {
+     "hitCount": 0
+    },
+    "createdAt": "2026-12-05T03:47:02.410Z",
+    "updatedAt": "2026-12-05T05:03:02.177Z",
+    "__v": 0,
+    "currentRound": {
+     "_id": "6b138936c239dd13d1888e43",
+     "battle": "6b138936c239dd13d1888e41",
+     "number": 1,
+     "isActive": true,
+     "attacker": {
+      "country": "6813b6d546e731854c7ac8a0",
+      "damages": 126310,
+      "points": 37,
+      "lastHits": [
+       {
+        "_id": "6b139ab199f9c5983f68f0ce",
+        "user": "6a67dbf0cf7761f554a36a1b",
+        "damages": 366,
+        "mu": "6b11b10552cf46783876394d",
+        "isCriticalHit": false,
+        "isMissed": false,
+        "hitAt": "2026-12-05T05:01:37.466Z",
+        "weapon": {
+         "_id": "6b0ff699f5a862659e8b21e1",
+         "code": "knife",
+         "state": 35,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-10-08T13:37:32.649Z"
+        },
+        "equipments": [
+         {
+          "_id": "6b1120d8750d493b41c1dbde",
+          "type": "equipment",
+          "code": "chest3",
+          "state": 14,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-03T07:57:12.110Z"
+         },
+         {
+          "_id": "6b10e06fc0418554220f1fd2",
+          "type": "equipment",
+          "code": "gloves3",
+          "state": 35,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-02T21:49:01.427Z"
+         }
+        ],
+        "ammo": null
+       },
+       {
+        "_id": "6b139a8da8c6cf8e2e2d6d9d",
+        "user": "698b53c7e22e2bf705856614",
+        "damages": 371,
+        "mu": "69945252005159af0c9c520a",
+        "isCriticalHit": false,
+        "isMissed": false,
+        "hitAt": "2026-12-05T05:01:01.443Z",
+        "weapon": {
+         "_id": "6b074c95690c6485143f6061",
+         "code": "rifle",
+         "state": 12,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-11-25T13:41:09.933Z"
+        },
+        "equipments": [
+         {
+          "_id": "6b0f6bb495f293d7510e31ec",
+          "type": "equipment",
+          "code": "helmet2",
+          "state": 53,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-02T00:52:03.322Z"
+         },
+         {
+          "_id": "6b0f39a1f2592f0b1c9da76e",
+          "type": "equipment",
+          "code": "chest2",
+          "state": 53,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-01T21:18:25.437Z"
+         },
+         {
+          "_id": "6b106dbf32a9d0356595a66d",
+          "type": "equipment",
+          "code": "pants2",
+          "state": 53,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-02T19:13:02.879Z"
+         }
+        ],
+        "ammo": "lightAmmo"
+       },
+       {
+        "_id": "6b139a3ee57518645e811514",
+        "user": "69dc127534ebbbe8f9d6f3c9",
+        "damages": 963,
+        "mu": "69baa442643e58798d240be6",
+        "isCriticalHit": true,
+        "isMissed": false,
+        "hitAt": "2026-12-05T04:59:42.671Z",
+        "weapon": {
+         "_id": "6b1289ce9f162654b017218b",
+         "code": "knife",
+         "state": 61,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-11-26T06:01:31.391Z"
+        },
+        "equipments": [
+         {
+          "_id": "6afcd6aba7f085d5e421003e",
+          "type": "equipment",
+          "code": "chest1",
+          "state": 44,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-11-14T18:27:00.114Z"
+         },
+         {
+          "_id": "6afcd6b91468f699d31b4e53",
+          "type": "equipment",
+          "code": "pants1",
+          "state": 44,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-11-17T11:22:13.350Z"
+         },
+         {
+          "_id": "6afcd6c21468f699d31b6035",
+          "type": "equipment",
+          "code": "boots1",
+          "state": 44,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-11-16T19:15:01.103Z"
+         }
+        ],
+        "ammo": null
+       }
+      ],
+      "hitCount": 98
+     },
+     "defender": {
+      "country": "6813b6d546e731854c7ac82f",
+      "damages": 31132,
+      "points": 0,
+      "lastHits": [
+       {
+        "_id": "6b139b067f4e4ac76b3ecd7b",
+        "user": "6a0a66e86c1d46f69128f856",
+        "damages": 2581,
+        "mu": "69977ebd82b1982b60e9139a",
+        "isCriticalHit": true,
+        "isMissed": false,
+        "hitAt": "2026-12-05T05:03:02.176Z",
+        "weapon": {
+         "_id": "6b0d4b3e558ac16246be1f04",
+         "code": "rifle",
+         "state": 91,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-11-30T07:03:19.683Z"
+        },
+        "equipments": [
+         {
+          "_id": "6b0bd5e35d6c535ac292bdaf",
+          "type": "equipment",
+          "code": "helmet3",
+          "state": 61,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-11-29T07:36:03.116Z"
+         },
+         {
+          "_id": "6b0fccb7186dd53be432fc82",
+          "type": "equipment",
+          "code": "chest4",
+          "state": 33,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-02T07:45:59.902Z"
+         },
+         {
+          "_id": "6b0fccb6505feb49e5a7eca1",
+          "type": "equipment",
+          "code": "pants4",
+          "state": 38,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-02T07:45:58.819Z"
+         }
+        ],
+        "ammo": "lightAmmo",
+        "muType": "stateArmy"
+       },
+       {
+        "_id": "6b139aca57bc80c8feeb584d",
+        "user": "69b385ff4922375a1b98dbd0",
+        "damages": 170,
+        "mu": "69ced3d6c23c7a8448383f28",
+        "isCriticalHit": false,
+        "isMissed": false,
+        "hitAt": "2026-12-05T05:02:02.500Z",
+        "weapon": null,
+        "equipments": [],
+        "ammo": null
+       },
+       {
+        "_id": "6b139953e1ac8b98033fb609",
+        "user": "6b0ef2d036aac0595b40015e",
+        "damages": 165,
+        "mu": "6aa88ecc310b0dd9b55185ea",
+        "isCriticalHit": false,
+        "isMissed": false,
+        "hitAt": "2026-12-05T04:55:47.203Z",
+        "weapon": {
+         "_id": "6b12ae21b138c00a62dff57c",
+         "code": "knife",
+         "state": 85,
+         "maxState": 100,
+         "quantity": 1,
+         "lastAcquisitionAt": "2026-12-04T12:12:17.794Z"
+        },
+        "equipments": [
+         {
+          "_id": "6b12ae2474d707941cfe296a",
+          "type": "equipment",
+          "code": "helmet2",
+          "state": 90,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-04T12:12:20.453Z"
+         },
+         {
+          "_id": "6b0efe5c04dc2034c01cf4fb",
+          "type": "equipment",
+          "code": "chest2",
+          "state": 60,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-01T17:05:32.231Z"
+         },
+         {
+          "_id": "6b12ae2b4fd544f6a539ded2",
+          "type": "equipment",
+          "code": "pants1",
+          "state": 92,
+          "maxState": 100,
+          "quantity": 1,
+          "lastAcquisitionAt": "2026-12-04T12:12:27.636Z"
+         }
+        ],
+        "ammo": null
+       }
+      ],
+      "hitCount": 110
+     },
+     "live": {
+      "ticksCount": 37,
+      "actualTickPoints": 1,
+      "nextTickAt": "2026-12-05T05:04:00.133Z"
+     },
+     "createdAt": "2026-12-05T03:47:02.412Z",
+     "updatedAt": "2026-12-05T05:03:02.177Z",
+     "__v": 0
+    }
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wNVQwMzo0NzowMi40MTBaIn0seyJ0Ijoic3RyIiwidiI6IjZiMTM4OTM2YzIzOWRkMTNkMTg4OGU0MSJ9XQ"
+ }
+}

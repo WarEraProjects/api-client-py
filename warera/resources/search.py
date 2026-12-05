@@ -8,6 +8,8 @@ class SearchResource(BaseResource):
     """
     Endpoints:
       • search.searchAnything
+      • search.searchMus
+      • search.searchUsers
     """
 
     async def query(self, search_text: str) -> SearchResults:
@@ -48,11 +50,20 @@ class SearchResource(BaseResource):
         return SearchResults(results=results, total=len(results))
 
     async def search_mus(self, query: str) -> list[SearchResult]:
-        """Search military units."""
-        res = await self._http.get("search.searchMus", {"query": query})
-        return [SearchResult.parse_obj(r) for r in res]
+        """Search military units by name. Returns matches as ``SearchResult(type="mu")``."""
+        return await self._search_ids("search.searchMus", query, "mu")
 
     async def search_users(self, query: str) -> list[SearchResult]:
-        """Search users."""
-        res = await self._http.get("search.searchUsers", {"query": query})
-        return [SearchResult.parse_obj(r) for r in res]
+        """Search users by name. Returns matches as ``SearchResult(type="user")``."""
+        return await self._search_ids("search.searchUsers", query, "user")
+
+    async def _search_ids(self, procedure: str, query: str, entity_type: str) -> list[SearchResult]:
+        if not query.strip():
+            raise ValueError("query must not be empty")
+        raw = await self._get(procedure, searchText=query)
+        ids = raw if isinstance(raw, list) else []
+        return [
+            SearchResult.model_validate({"_id": eid, "type": entity_type})
+            for eid in ids
+            if isinstance(eid, str)
+        ]

@@ -1,0 +1,26 @@
+{
+ "procedure": "gameStat.getPpMoneyValueByItem",
+ "input": null,
+ "response": {
+  "cookedFish": 0.0997,
+  "heavyAmmo": 0.0954,
+  "steel": 0.0916,
+  "bread": 0.0754,
+  "grain": 0.0707,
+  "limestone": 0.1009,
+  "coca": 0.1004,
+  "concrete": 0.0935,
+  "oil": 0.0835,
+  "lightAmmo": 0.103,
+  "steak": 0.0807,
+  "livestock": 0.0772,
+  "cocain": 0.0866,
+  "lead": 0.1038,
+  "fish": 0.0996,
+  "petroleum": 0.0919,
+  "ammo": 0.1025,
+  "iron": 0.0894,
+  "wood": 0.0948,
+  "paper": 0.0983
+ }
+}

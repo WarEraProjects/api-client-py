@@ -1,0 +1,51 @@
+{
+ "procedure": "ranking.getRanking",
+ "input": {
+  "rankingType": "userDamages"
+ },
+ "response": {
+  "type": "userDamages",
+  "tierValues": {
+   "bronze": 23,
+   "silver": 50607,
+   "gold": 947074,
+   "platinum": 47078033,
+   "diamond": 169994475,
+   "master": 304806556
+  },
+  "count": 26147,
+  "updatedAt": "2026-12-05T05:01:04.717Z",
+  "items": [
+   {
+    "_id": "6afb0a009a44817005e3e5df",
+    "type": "userDamages",
+    "user": "6879d778820ed429e1825ffb",
+    "value": 865563235,
+    "rank": 1,
+    "tier": "master",
+    "country": "6873d0ea1758b40e712b5f31",
+    "mu": "690b7aa4a0d3052d4e8bb4ac"
+   },
+   {
+    "_id": "6afb0a009a44817005e3e5e0",
+    "type": "userDamages",
+    "user": "684110e55a2ea3f4a48cbf1c",
+    "value": 858026259,
+    "rank": 2,
+    "tier": "master",
+    "country": "6873d0ea1758b40e712b5f7c",
+    "mu": "6873f123ad05f3637920645e"
+   },
+   {
+    "_id": "6afb0a009a44817005e3e5e1",
+    "type": "userDamages",
+    "user": "690529e201185a7932ddf7fe",
+    "value": 717770218,
+    "rank": 3,
+    "tier": "master",
+    "country": "6873d0ea1758b40e712b5ee9",
+    "mu": "69b937289b25c65012bb501e"
+   }
+  ]
+ }
+}

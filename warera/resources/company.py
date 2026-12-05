@@ -37,8 +37,10 @@ class CompanyProductionBonus(ReprMixin):
 
     @classmethod
     def from_raw(cls, raw: dict[str, Any]) -> CompanyProductionBonus:
+        # The API renamed ``strategicBonus`` to ``strategicResourcesBonus`` (v0.17).
+        strategic = raw.get("strategicResourcesBonus", raw.get("strategicBonus", 0))
         return cls(
-            strategic_bonus=float(raw.get("strategicBonus", 0)),
+            strategic_bonus=float(strategic),
             deposit_bonus=float(raw.get("depositBonus", 0)),
             ethic_specialization_bonus=float(raw.get("ethicSpecializationBonus", 0)),
             ethic_deposit_bonus=float(raw.get("ethicDepositBonus", 0)),
@@ -126,7 +128,7 @@ class CompanyResource(BaseResource):
         self,
         *,
         user_id: str | None = None,
-        per_page: int = 10,
+        per_page: int | None = None,
         cursor: str | None = None,
         auto_items: typing.Literal[True],
         max_pages: int | float = float("inf"),
@@ -138,7 +140,7 @@ class CompanyResource(BaseResource):
         self,
         *,
         user_id: str | None = None,
-        per_page: int = 10,
+        per_page: int | None = None,
         cursor: str | None = None,
         auto_items: typing.Literal[False] = False,
         max_pages: int | float = float("inf"),
@@ -149,7 +151,7 @@ class CompanyResource(BaseResource):
         self,
         *,
         user_id: str | None = None,
-        per_page: int = 10,
+        per_page: int | None = None,
         cursor: str | None = None,
         auto_items: bool = False,
         max_pages: int | float = float("inf"),
@@ -162,15 +164,14 @@ class CompanyResource(BaseResource):
         :meth:`get_many` when you need full :class:`Company` objects.
         """
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_companies,
                 max_pages=max_pages,
-                cursor=cursor,
                 cursor_end=cursor_end,
+                page_size_param="per_page",
                 user_id=user_id,
                 per_page=per_page,
+                cursor=cursor,
             )
 
         raw = await self._get(
@@ -344,10 +345,8 @@ class CompanyResource(BaseResource):
         return [c for c in companies if c is not None]
 
     async def get_recommended_region_ids_by_item_code(self, item_code: str) -> list[str]:
-        """Get recommended region IDs by item code."""
-        import typing
-
-        res = await self._http.get(
-            "company.getRecommendedRegionIdsByItemCode", {"itemCode": item_code}
-        )
-        return typing.cast(list[str], res)
+        """Get the IDs of the best regions to produce ``item_code`` in, best first."""
+        raw = await self._get("company.getRecommendedRegionIdsByItemCode", itemCode=item_code)
+        rows = raw if isinstance(raw, list) else []
+        # The API returns region objects ({regionId, bonus, ...}); older versions returned ids.
+        return [r if isinstance(r, str) else RecommendedRegion(r).region_id for r in rows]

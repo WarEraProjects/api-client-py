@@ -1,0 +1,14 @@
+{
+ "procedure": "tradingOrder.getPublicOrdersByOwner",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c"
+ },
+ "response": {
+  "buyOrders": [],
+  "sellOrders": [],
+  "allOrders": [],
+  "totalBuyMoneyInvested": 0,
+  "totalSellMoneyExpected": 0,
+  "totalSellQuantities": {}
+ }
+}

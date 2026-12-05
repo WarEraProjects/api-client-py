@@ -16,6 +16,9 @@ class PartyEthics(WareraModel):
 
 
 class Party(WareraModel):
+    congress_list: list[str] | None = None
+    congress_list_updated_at: str | None = None
+    congress_list_updated_by: str | None = None
     """A political party in WarEra."""
 
     name: str | None = None

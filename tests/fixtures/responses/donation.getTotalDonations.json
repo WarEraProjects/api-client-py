@@ -1,0 +1,10 @@
+{
+ "procedure": "donation.getTotalDonations",
+ "input": {
+  "muId": "6b1390a9439b258d0eabeb39"
+ },
+ "response": {
+  "totalAmount": 0,
+  "donorCount": 0
+ }
+}

@@ -52,10 +52,26 @@ class RegionUpgradesV2(WareraModel):
     active_construction_count: int | None = None
 
 
+class RegionIncome(WareraModel):
+    """Per-hour income breakdown of a region (or country, summed over its regions)."""
+
+    development: float | None = None
+    strategic_resources_bonus: float | None = None
+    employee_income_tax: float | None = None
+    manager_income_tax: float | None = None
+    gov_type: float | None = None
+    total: float | None = None
+
+
 class Region(WareraModel):
     name: str | None = None
     code: str | None = None
     main_city: str | None = None
+    population: int | None = None
+    residents: int | None = None
+    company_count: int | None = None
+    employee_count: int | None = None
+    income: RegionIncome | None = None
     country: str | None = None
     country_code: str | None = None
     initial_country: str | None = None

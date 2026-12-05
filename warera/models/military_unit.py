@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pydantic import AliasChoices, Field
+
 from .common import WareraModel
 from .user import RankingDetail
 
@@ -32,8 +34,12 @@ class MilitaryUnit(WareraModel):
     # NOTE: `id` is inherited from WareraModel with the `_id` alias —
     # do not redeclare it here without the alias or `_id` stops mapping.
     name: str | None = None
-    country_id: str | None = None
-    owner_id: str | None = None
+    country_id: str | None = Field(
+        default=None, validation_alias=AliasChoices("country", "countryId", "country_id")
+    )
+    owner_id: str | None = Field(
+        default=None, validation_alias=AliasChoices("user", "owner", "ownerId", "owner_id")
+    )
     members: list[str] | None = None  # API returns a list of member user ID strings
     damage: float | None = None
     terrain: float | None = None
@@ -51,5 +57,15 @@ class MilitaryUnit(WareraModel):
     invested_money_by_users: dict[str, float] | None = None
     mercenary_reputation: float | None = None
     last_reputation_buy_at: str | None = None
+    last_announcement_at: str | None = None
     created_at: str | None = None
     updated_at: str | None = None
+
+
+class MuReputationBuyStatus(WareraModel):
+    """Whether an MU can buy mercenary reputation now, at what cost and for how much."""
+
+    can_buy: bool | None = None
+    cost: float | None = None
+    amount: int | None = None
+    current_reputation: float | None = None

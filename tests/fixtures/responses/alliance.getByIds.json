@@ -1,0 +1,76 @@
+{
+ "procedure": "alliance.getByIds",
+ "input": {
+  "ids": [
+   "6af8c5903fd2dbec091ae186"
+  ]
+ },
+ "response": [
+  {
+   "_id": "6af8c5903fd2dbec091ae186",
+   "name": "FAFO",
+   "scheme": "green",
+   "mapAccent": "dark",
+   "leader": "697f856b15e8474880f62480",
+   "memberCountries": [
+    {
+     "country": "683ddd2c24b5a2e114af1612",
+     "coreDevelopment": 512.06,
+     "averageDevelopment": 512.05,
+     "suspended": false
+    },
+    {
+     "country": "6813b6d546e731854c7ac848",
+     "coreDevelopment": 1647.38,
+     "averageDevelopment": 960.97,
+     "suspended": false
+    },
+    {
+     "country": "6873d0ea1758b40e712b5f6d",
+     "coreDevelopment": 21.53,
+     "averageDevelopment": 21.54,
+     "suspended": false
+    }
+   ],
+   "currentDevelopment": 908.54,
+   "coreDevelopment": 2449.05,
+   "averageDevelopment": 1678.8,
+   "createdAt": "2026-11-14T20:33:20.810Z",
+   "updatedAt": "2026-12-05T05:02:00.780Z",
+   "__v": 0,
+   "rankings": {
+    "allianceInitialDevelopment": {
+     "value": 2449.05,
+     "rank": 7,
+     "tier": "bronze"
+    },
+    "allianceDevelopment": {
+     "value": 908.54,
+     "rank": 9,
+     "tier": "bronze"
+    },
+    "allianceWeeklyDamages": {
+     "value": 889442339,
+     "rank": 10,
+     "tier": "bronze"
+    },
+    "allianceDamages": {
+     "value": 19151092916,
+     "rank": 10,
+     "tier": "bronze"
+    },
+    "alliancePopulation": {
+     "value": 1444,
+     "rank": 3,
+     "tier": "platinum"
+    },
+    "allianceWeeklyDamagesPerCitizen": {
+     "value": 615957.2984764543,
+     "rank": 11,
+     "tier": "bronze"
+    }
+   },
+   "avatarUrl": "https://media.warera.io/avatars/alliance/alliance-6af8c5903fd2dbec091ae186-1795035726638-5ii0mnyt.png"
+  }
+ ]
+}

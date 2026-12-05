@@ -3,8 +3,22 @@ from __future__ import annotations
 from typing import Any
 
 from ..models.common import ReprMixin
-from ..models.item_trading import ItemOffer, ItemPrice, TradingOrder
+from ..models.item_trading import ItemOffer, ItemPrice, ItemTradingHistory, TradingOrder
 from ._base import BaseResource
+
+
+def _orders(raw: Any) -> list[TradingOrder]:
+    """Flatten ``{buyOrders, sellOrders}`` (or a plain list) into one list of orders."""
+    if isinstance(raw, list):
+        return [TradingOrder.model_validate(o) for o in raw if isinstance(o, dict)]
+    if not isinstance(raw, dict):
+        return []
+    out: list[TradingOrder] = []
+    for key, side in (("buyOrders", "buy"), ("sellOrders", "sell")):
+        for o in raw.get(key) or []:
+            if isinstance(o, dict):
+                out.append(TradingOrder.model_validate({"type": side, **o}))
+    return out
 
 
 class PublicOrdersSummary(ReprMixin):
@@ -37,6 +51,7 @@ class ItemTradingResource(BaseResource):
     """
     Endpoints:
       • itemTrading.getPrices
+      • itemTrading.getItemTrading
       • tradingOrder.getTopOrders
       • tradingOrder.getPublicOrdersByOwner
       • itemOffer.getById
@@ -77,14 +92,18 @@ class ItemTradingResource(BaseResource):
             itemCode=item_code,
             limit=limit,
         )
-        if isinstance(raw, list):
-            return [TradingOrder.model_validate(o) for o in raw]
-        if isinstance(raw, dict):
-            raw_items = raw.get("items", raw.get("data", []))
-            items = raw_items if isinstance(raw_items, list) else []
-        else:
-            items = []
-        return [TradingOrder.model_validate(o) for o in items]
+        return _orders(raw)
+
+    async def get_top_orders_per_item_code(
+        self, item_codes: list[str], *, limit: int | None = None
+    ) -> dict[str, list[TradingOrder]]:
+        """Get the best buy and sell orders for several items in one call."""
+        raw = await self._get(
+            "tradingOrder.getTopOrdersPerItemCode", itemCodes=item_codes, limit=limit
+        )
+        if not isinstance(raw, dict):
+            return {}
+        return {code: _orders(book) for code, book in raw.items()}
 
     async def get_public_orders_by_owner(self, country_id: str) -> PublicOrdersSummary:
         """
@@ -107,3 +126,8 @@ class ItemTradingResource(BaseResource):
         """Get a specific item market offer by ID."""
         raw = await self._get("itemOffer.getById", itemOfferId=item_offer_id)
         return ItemOffer.model_validate(raw)
+
+    async def get_item_history(self, item_code: str) -> ItemTradingHistory:
+        """Get an item's daily trade history for the last 30 days, plus min/max/current price."""
+        raw = await self._get("itemTrading.getItemTrading", itemCode=item_code)
+        return ItemTradingHistory.model_validate(raw)

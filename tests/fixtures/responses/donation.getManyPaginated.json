@@ -1,0 +1,45 @@
+{
+ "procedure": "donation.getManyPaginated",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c",
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6a0ec376beba448fa7d9ed15",
+    "userId": "68451a899c1ed334f044346b",
+    "partyId": null,
+    "countryId": "6813b6d546e731854c7ac85c",
+    "muId": null,
+    "__v": 0,
+    "amount": 2110,
+    "createdAt": "2026-05-21T08:33:58.080Z",
+    "updatedAt": "2026-07-24T03:48:19.089Z"
+   },
+   {
+    "_id": "698cf62627e92dac0afc131a",
+    "userId": "68628424fb337713b2c8e96e",
+    "muId": null,
+    "countryId": "6813b6d546e731854c7ac85c",
+    "partyId": null,
+    "__v": 0,
+    "amount": 2027,
+    "createdAt": "2026-02-11T21:35:34.274Z",
+    "updatedAt": "2026-07-25T05:32:02.823Z"
+   },
+   {
+    "_id": "698cf66627e92dac0afc28aa",
+    "userId": "684166728101642c33feadec",
+    "muId": null,
+    "countryId": "6813b6d546e731854c7ac85c",
+    "partyId": null,
+    "__v": 0,
+    "amount": 1850,
+    "createdAt": "2026-02-11T21:36:38.380Z",
+    "updatedAt": "2026-08-07T14:54:17.545Z"
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6Im51bSIsInYiOjE4NTB9LHsidCI6InN0ciIsInYiOiI2OThjZjY2NjI3ZTkyZGFjMGFmYzI4YWEifV0"
+ }
+}

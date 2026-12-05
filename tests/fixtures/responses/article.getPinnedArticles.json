@@ -1,0 +1,5 @@
+{
+ "procedure": "article.getPinnedArticles",
+ "input": null,
+ "response": []
+}

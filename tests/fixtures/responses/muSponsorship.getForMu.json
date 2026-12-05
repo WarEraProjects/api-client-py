@@ -1,0 +1,7 @@
+{
+ "procedure": "muSponsorship.getForMu",
+ "input": {
+  "muId": "6b1390a9439b258d0eabeb39"
+ },
+ "response": null
+}

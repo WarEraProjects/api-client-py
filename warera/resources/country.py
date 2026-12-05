@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from ..models.country import Country
+from ..models.country import Country, CountryUnrest, StrategicResourceBonuses
 from ._base import BaseResource
 
 
@@ -9,6 +9,8 @@ class CountryResource(BaseResource):
     Endpoints:
       • country.getCountryById
       • country.getAllCountries
+      • country.getStrategicResourceBonuses
+      • country.getUnrestData
     """
 
     async def get(self, country_id: str) -> Country:
@@ -41,3 +43,23 @@ class CountryResource(BaseResource):
             if country.name and country.name.lower() == name_lower:
                 return country
         return None
+
+    async def get_strategic_resource_bonuses(
+        self, country_id: str
+    ) -> StrategicResourceBonuses | None:
+        """
+        Get the strategic resource bonuses that apply to a country.
+
+        An alliance member gets its alliance's bonuses; a country outside every alliance gets
+        its own (without ``alliance_id``). Returns ``None`` when the country holds no strategic
+        resource or the ID is unknown.
+        """
+        raw = await self._get("country.getStrategicResourceBonuses", countryId=country_id)
+        if raw is None:
+            return None
+        return StrategicResourceBonuses.model_validate(raw)
+
+    async def get_unrest_data(self, country_id: str) -> CountryUnrest:
+        """Get a country's unrest bar, cap and revolution state."""
+        raw = await self._get("country.getUnrestData", countryId=country_id)
+        return CountryUnrest.model_validate(raw)

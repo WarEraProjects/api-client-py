@@ -9,6 +9,8 @@ from .inventory import Equipment
 class Hit(WareraModel):
     """A single hit entry (round.getLastHits / round side lastHits)."""
 
+    side: str | None = None  # "attacker" | "defender"
+    mu_type: str | None = None
     user: str | None = None
     mu: str | None = None
     damages: float | None = None

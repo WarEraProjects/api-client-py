@@ -1,0 +1,7 @@
+{
+ "procedure": "managerOffer.getByCompanyId",
+ "input": {
+  "companyId": "696fd77058b9cb99aa106eaa"
+ },
+ "response": null
+}

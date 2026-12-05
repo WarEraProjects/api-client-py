@@ -1,0 +1,39 @@
+{
+ "procedure": "alliance.getStrategicResourceBonuses",
+ "input": {
+  "allianceId": "6af8c5903fd2dbec091ae186"
+ },
+ "response": {
+  "allianceId": "6af8c5903fd2dbec091ae186",
+  "countryIds": [
+   "683ddd2c24b5a2e114af1612",
+   "6813b6d546e731854c7ac848",
+   "6873d0ea1758b40e712b5f6d"
+  ],
+  "regionIds": {
+   "lithium": [
+    "683ddd3f36dbc90b780475b6",
+    "6873d11594e6b3b7989a4c47"
+   ],
+   "coal": [
+    "6873d11594e6b3b7989a4c53"
+   ],
+   "gold": [
+    "6873d11894e6b3b7989a4d38"
+   ],
+   "uranium": [
+    "6873d11694e6b3b7989a4c80"
+   ]
+  },
+  "bonuses": {
+   "skills": {
+    "energy": 10,
+    "precision": 5,
+    "management": 1,
+    "lootChance": 2
+   },
+   "productionPercent": 0,
+   "developmentPercent": 25
+  }
+ }
+}

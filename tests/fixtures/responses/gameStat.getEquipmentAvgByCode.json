@@ -1,0 +1,7 @@
+{
+ "procedure": "gameStat.getEquipmentAvgByCode",
+ "input": {
+  "itemCode": "helmet1"
+ },
+ "response": 1.51
+}

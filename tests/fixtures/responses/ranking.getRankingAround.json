@@ -1,0 +1,36 @@
+{
+ "procedure": "ranking.getRankingAround",
+ "input": {
+  "rankingType": "userLevel",
+  "entityId": "6b1378446fb909c72ed79ab8"
+ },
+ "response": [
+  {
+   "_id": "6b137e6fe4419ef51d2238d5",
+   "type": "userLevel",
+   "user": "6b1378066fb909c72ed742cf",
+   "value": 10,
+   "rank": 26292,
+   "tier": "bronze",
+   "country": "683ddd2c24b5a2e114af15c3"
+  },
+  {
+   "_id": "6b137e6fe4419ef51d2238d6",
+   "type": "userLevel",
+   "user": "6b1378446fb909c72ed79ab8",
+   "value": 10,
+   "rank": 26292,
+   "tier": "bronze",
+   "country": "6813b6d546e731854c7ac85c"
+  },
+  {
+   "_id": "6b137e6fe4419ef51d2238d7",
+   "type": "userLevel",
+   "user": "6b13793e6ff712481fd409f9",
+   "value": 10,
+   "rank": 26292,
+   "tier": "bronze",
+   "country": "683ddd2c24b5a2e114af15c3"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "procedure": "upgrade.getMapUpgrades",
+ "input": null,
+ "response": [
+  {
+   "_id": "6873d1ed8793fd45e00129de",
+   "region": "6813b7039403bc4170a5d6b7",
+   "upgradeType": "base",
+   "level": 1,
+   "status": "disabled"
+  },
+  {
+   "_id": "6873d1ed8793fd45e00129e0",
+   "region": "6813b7039403bc4170a5d6a2",
+   "upgradeType": "bunker",
+   "level": 1,
+   "status": "disabled"
+  },
+  {
+   "_id": "6873d1ed8793fd45e00129e2",
+   "region": "6813b7039403bc4170a5d68a",
+   "upgradeType": "base",
+   "level": 1,
+   "status": "disabled"
+  }
+ ]
+}

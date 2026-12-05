@@ -1,0 +1,18 @@
+{
+ "procedure": "shop.getSubscribedUsers",
+ "input": null,
+ "response": [
+  {
+   "_id": "6a9c64247d02813357041a21",
+   "subscriptionDate": "2026-12-05T02:54:37.865Z"
+  },
+  {
+   "_id": "6a056d80fbec411c9c43c214",
+   "subscriptionDate": "2026-12-05T02:39:40.113Z"
+  },
+  {
+   "_id": "6a089c3000808544f785d597",
+   "subscriptionDate": "2026-12-04T21:36:54.011Z"
+  }
+ ]
+}

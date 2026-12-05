@@ -1,0 +1,96 @@
+{
+ "procedure": "article.getArticlesPaginated",
+ "input": {
+  "type": "last",
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b139980e1900a30ca049987",
+    "title": "التنمية والعدالة يدا بيد نحن رفعة الوطن ",
+    "content": "<h2 style=\"text-align: left;\">  </h2><p class=\"tiptap-block\" style=\"text-align: left;\">إلى جميع مواطني الدولة السورية</p><p class=\"tiptap-block\" style=\"text-align: left;\"></p><p class=\"tiptap-block\" style=\"text-align: left;\">يسرّنا أن نعلن رسمياً عن خوض حزبنا انتخابات الكونغرس القادمة، انطلاقاً من إ",
+    "language": "en",
+    "category": "news",
+    "author": "6a5f3b1c9406f9421c5197cc",
+    "stats": {
+     "likes": 0,
+     "dislikes": 0,
+     "score": 0,
+     "views": 13,
+     "comments": 0,
+     "subs": 0,
+     "tips": 0,
+     "gemTips": 0,
+     "bookmarks": 0
+    },
+    "isPublished": true,
+    "isDeleted": false,
+    "isPublic": true,
+    "createdAt": "2026-12-05T04:56:32.209Z",
+    "updatedAt": "2026-12-05T05:02:48.534Z",
+    "__v": 0,
+    "publishPaperCost": 15,
+    "publishedAt": "2026-12-05T04:56:42.755Z",
+    "slug": "-049987"
+   },
+   {
+    "_id": "6b1396aa4b8642f1cad9f6cf",
+    "title": "Khasni da3m ",
+    "content": "<p class=\"tiptap-block\" style=\"text-align: left;\">Chwiya da3m khawti </p>",
+    "language": "ar",
+    "category": "begging",
+    "author": "6b04b114bc1d763601c599aa",
+    "stats": {
+     "likes": 2,
+     "dislikes": 0,
+     "score": 2,
+     "views": 22,
+     "comments": 0,
+     "subs": 0,
+     "tips": 3,
+     "gemTips": 0,
+     "bookmarks": 0
+    },
+    "isPublished": true,
+    "isDeleted": false,
+    "isPublic": true,
+    "createdAt": "2026-12-05T04:44:26.586Z",
+    "updatedAt": "2026-12-05T04:58:59.556Z",
+    "__v": 0,
+    "publishPaperCost": 15,
+    "publishedAt": "2026-12-05T04:44:28.216Z",
+    "slug": "khasni-da3m-d9f6cf"
+   },
+   {
+    "_id": "6b13953a72f3f5ecba12765f",
+    "title": "كيف نغير وضع العراق ",
+    "content": "<p class=\"tiptap-block\" style=\"text-align: left;\">نريد نشتغل كفريق واحد ونوصل صوتنا للكونغرس. حزبنا يحتاج دعمكم وأصواتكم حتى نكدر نمثل توجهنا ونحقق أهدافنا . كل صوت يفرق ، ووجودكم ويانه يصنع الفارق . خلّونا نثبت إن العمل الجماعي هو أساس القوة ! 🇮🇶</p><hr><p class=\"tiptap-block\" style=\"text-align: ce",
+    "language": "ar",
+    "category": "news",
+    "author": "6a693178eb87621547916053",
+    "stats": {
+     "likes": 1,
+     "dislikes": 0,
+     "score": 1,
+     "views": 18,
+     "comments": 1,
+     "subs": 0,
+     "tips": 0,
+     "gemTips": 0,
+     "bookmarks": 0
+    },
+    "isPublished": true,
+    "isDeleted": false,
+    "isPublic": true,
+    "createdAt": "2026-12-05T04:38:18.497Z",
+    "updatedAt": "2026-12-05T05:02:18.864Z",
+    "__v": 0,
+    "publishPaperCost": 30,
+    "publishedAt": "2026-12-05T04:38:34.828Z",
+    "slug": "-12765f"
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wNVQwNDozODozNC44MjhaIn0seyJ0Ijoic3RyIiwidiI6IjZiMTM5NTNhNzJmM2Y1ZWNiYTEyNzY1ZiJ9XQ"
+ }
+}

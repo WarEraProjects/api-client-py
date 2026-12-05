@@ -1,0 +1,73 @@
+{
+ "procedure": "region.getById",
+ "input": {
+  "regionId": "6813b7039403bc4170a5d68a"
+ },
+ "response": {
+  "_id": "6813b7039403bc4170a5d68a",
+  "code": "ch-zurich",
+  "country": "6813b6d446e731854c7ac7a6",
+  "initialCountry": "6813b6d446e731854c7ac7a6",
+  "neighbors": [
+   "6813b7049403bc4170a5d6ba",
+   "6813b7039403bc4170a5d6b7",
+   "6813b7049403bc4170a5d6de"
+  ],
+  "isCapital": false,
+  "isLinkedToCapital": true,
+  "upgradesV2": {
+   "upgrades": {
+    "base": {
+     "level": 2,
+     "constructionPoints": 0,
+     "investedMoney": 300,
+     "constructionStartedAt": "2025-06-19T18:05:02.150Z",
+     "isUnderConstruction": null,
+     "lastConstructions": [],
+     "status": "disabled",
+     "constructionEndedAt": "2025-06-19T18:39:04.454Z",
+     "statusChangedAt": "2025-06-24T00:48:48.431Z"
+    }
+   },
+   "activeConstructionCount": 0
+  },
+  "name": "Zurich",
+  "mainCity": "Zurich",
+  "development": 24.46,
+  "baseDevelopment": 24.46,
+  "countryCode": "ch",
+  "position": [
+   8.5417,
+   47.3769
+  ],
+  "biome": "forest",
+  "climate": "moderate",
+  "__v": 32,
+  "resistance": 1038,
+  "stats": {
+   "investedMoney": 0
+  },
+  "activeUpgradeLevels": {},
+  "resistanceMax": 1223,
+  "dates": {
+   "lastOwnershipChangeAt": "2026-12-02T07:48:14.703Z"
+  },
+  "lastResistanceContributionAt": "2026-11-28T08:46:41.160Z",
+  "lastRevoltEndedAt": "2026-05-03T06:53:04.600Z",
+  "lastBattleEndedAt": "2026-10-26T02:57:05.913Z",
+  "currentPopulation": 13,
+  "population": 20,
+  "residents": 11,
+  "companyCount": 64,
+  "income": {
+   "development": 1.0192,
+   "strategicResourcesBonus": 0.8153,
+   "employeeIncomeTax": 0.1548,
+   "managerIncomeTax": 0.0066,
+   "govType": 0,
+   "total": 1.996
+  },
+  "employeeCount": 141,
+  "strategicResource": "rareEarths"
+ }
+}

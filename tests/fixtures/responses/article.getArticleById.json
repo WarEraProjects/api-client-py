@@ -1,0 +1,34 @@
+{
+ "procedure": "article.getArticleById",
+ "input": {
+  "articleId": "6b1396aa4b8642f1cad9f6cf"
+ },
+ "response": {
+  "_id": "6b1396aa4b8642f1cad9f6cf",
+  "title": "Khasni da3m ",
+  "content": "<p class=\"tiptap-block\" style=\"text-align: left;\">Chwiya da3m khawti </p>",
+  "language": "ar",
+  "category": "begging",
+  "author": "6b04b114bc1d763601c599aa",
+  "stats": {
+   "likes": 2,
+   "dislikes": 0,
+   "score": 2,
+   "views": 22,
+   "comments": 0,
+   "subs": 0,
+   "tips": 3,
+   "gemTips": 0,
+   "bookmarks": 0
+  },
+  "isPublished": true,
+  "isDeleted": false,
+  "isPublic": true,
+  "createdAt": "2026-12-05T04:44:26.586Z",
+  "updatedAt": "2026-12-05T04:58:59.556Z",
+  "__v": 0,
+  "publishPaperCost": 15,
+  "publishedAt": "2026-12-05T04:44:28.216Z",
+  "slug": "khasni-da3m-d9f6cf"
+ }
+}

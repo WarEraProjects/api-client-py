@@ -7,15 +7,17 @@ from typing import Any
 from .._enums import BattleDirection, BattleFilter
 from ..models.battle import Battle, BattleLive
 from ..models.common import CursorPage
-from ._base import BaseResource
+from ._base import PaginatedResource
 
 
-class BattleResource(BaseResource):
+class BattleResource(PaginatedResource):
     """
     Endpoints:
       • battle.getById
       • battle.getLiveBattleData
       • battle.getBattles  (cursor-paginated)
+      • battle.getActiveBattlesByCountry
+      • battle.getViewersCount
     """
 
     async def get(self, battle_id: str) -> Battle:
@@ -42,7 +44,7 @@ class BattleResource(BaseResource):
         self,
         *,
         is_active: bool | None = None,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         direction: BattleDirection | str | None = None,
         filter: BattleFilter | str | None = None,
@@ -59,7 +61,7 @@ class BattleResource(BaseResource):
         self,
         *,
         is_active: bool | None = None,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         direction: BattleDirection | str | None = None,
         filter: BattleFilter | str | None = None,
@@ -75,7 +77,7 @@ class BattleResource(BaseResource):
         self,
         *,
         is_active: bool | None = None,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         direction: BattleDirection | str | None = None,
         filter: BattleFilter | str | None = None,
@@ -88,15 +90,13 @@ class BattleResource(BaseResource):
     ) -> CursorPage[Battle] | AsyncIterator[Battle]:
         """Get battles with optional filters (cursor-paginated)."""
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_many,
                 max_pages=max_pages,
-                cursor=cursor,
                 cursor_end=cursor_end,
                 is_active=is_active,
                 limit=limit,
+                cursor=cursor,
                 direction=direction,
                 filter=filter,
                 defender_region_id=defender_region_id,
@@ -124,36 +124,37 @@ class BattleResource(BaseResource):
             items.append(item)
         return items
 
-    async def collect_all(self, **kwargs: typing.Any) -> list[Battle]:
-        """Fetch all items across all pages concurrently using parallel time-slicing."""
+    async def get_ranking(
+        self,
+        battle_id: str,
+        *,
+        data_type: str = "damage",
+        type: str = "user",
+        side: str = "merged",
+    ) -> dict[str, typing.Any]:
+        """Deprecated: raw battle ranking. Use ``client.battle_ranking.get(...)``."""
         import warnings
 
         warnings.warn(
-            "`collect_all()` is deprecated. Use `get_paginated(auto_items=True)` directly.",
+            "`battle.get_ranking()` is deprecated; use `client.battle_ranking.get()`.",
             DeprecationWarning,
             stacklevel=2,
         )
-        from .._pagination import parallel_collect_all
-
-        fetch_fn = (
-            getattr(self, "get_paginated", None)
-            or getattr(self, "get_many", None)
-            or getattr(self, "get_all", None)
+        res = await self._get(
+            "battleRanking.getRanking", battleId=battle_id, dataType=data_type, type=type, side=side
         )
-        if fetch_fn is None:
-            raise NotImplementedError("Pagination not supported on this resource")
-
-        return await parallel_collect_all(
-            fetch_fn,
-            oldest_date=kwargs.pop("oldest_date", None),
-            time_slice_days=kwargs.pop("time_slice_days", 0.2),
-            concurrency=kwargs.pop("concurrency", 500),
-            **kwargs,
-        )
-
-    async def get_ranking(self, battle_id: str) -> dict[str, typing.Any]:
-        """Get battle ranking."""
-        import typing
-
-        res = await self._http.get("battleRanking.getRanking", {"battleId": battle_id})
         return typing.cast(dict[str, typing.Any], res)
+
+    async def get_active_by_country(self, country_id: str) -> list[str]:
+        """Get the IDs of the active battles a country fights as attacker or defender."""
+        raw = await self._get("battle.getActiveBattlesByCountry", countryId=country_id)
+        if isinstance(raw, list):
+            return [str(x) for x in raw]
+        return []
+
+    async def get_viewers_count(self, battle_id: str) -> int:
+        """Get a battle's current viewer count."""
+        raw = await self._get("battle.getViewersCount", battleId=battle_id)
+        if raw is None:
+            return 0
+        return int(raw)

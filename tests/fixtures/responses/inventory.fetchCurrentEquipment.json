@@ -1,0 +1,68 @@
+{
+ "procedure": "inventory.fetchCurrentEquipment",
+ "input": {
+  "userId": "6a762d9a9b7e078fa64c5782"
+ },
+ "response": {
+  "weapon": {
+   "_id": "6b12f83025578bcbbdcc91a0",
+   "code": "knife",
+   "skills": {
+    "attack": 36,
+    "criticalChance": 1
+   },
+   "state": 92,
+   "maxState": 100,
+   "quantity": 1,
+   "lastAcquisitionAt": "2026-12-04T17:28:16.050Z"
+  },
+  "chest": {
+   "_id": "6b10f3d0d1648658a766a422",
+   "type": "equipment",
+   "code": "chest3",
+   "skills": {
+    "armor": 13
+   },
+   "state": 95,
+   "maxState": 100,
+   "quantity": 1,
+   "lastAcquisitionAt": "2026-12-03T04:45:04.741Z"
+  },
+  "boots": {
+   "_id": "6b132a5b7663bb2e98c352e7",
+   "type": "equipment",
+   "code": "boots3",
+   "skills": {
+    "dodge": 11
+   },
+   "state": 71,
+   "maxState": 100,
+   "quantity": 1,
+   "lastAcquisitionAt": "2026-12-04T21:02:19.264Z"
+  },
+  "gloves": {
+   "_id": "6b12647eced506adb958e0da",
+   "type": "equipment",
+   "code": "gloves3",
+   "skills": {
+    "precision": 11
+   },
+   "state": 95,
+   "maxState": 100,
+   "quantity": 1,
+   "lastAcquisitionAt": "2026-12-04T06:58:04.657Z"
+  },
+  "pants": {
+   "_id": "6b1192119e535fca779b6181",
+   "type": "equipment",
+   "code": "pants2",
+   "skills": {
+    "armor": 8
+   },
+   "state": 4,
+   "maxState": 100,
+   "quantity": 1,
+   "lastAcquisitionAt": "2026-12-03T16:00:17.464Z"
+  }
+ }
+}

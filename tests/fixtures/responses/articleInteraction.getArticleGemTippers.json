@@ -1,0 +1,7 @@
+{
+ "procedure": "articleInteraction.getArticleGemTippers",
+ "input": {
+  "articleId": "6b1396aa4b8642f1cad9f6cf"
+ },
+ "response": []
+}

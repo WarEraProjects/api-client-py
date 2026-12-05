@@ -1,0 +1,9 @@
+{
+ "procedure": "mercenaryContractAuction.getActiveAuctions",
+ "input": {
+  "limit": 3
+ },
+ "response": {
+  "items": []
+ }
+}

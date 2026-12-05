@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import contextlib
+import json
 import os
 from collections.abc import AsyncGenerator, Callable, Coroutine
 from datetime import datetime, timedelta, timezone
@@ -23,27 +25,56 @@ T = TypeVar("T")
 PageFetcher = Callable[..., Coroutine[Any, Any, CursorPage[T]]]
 
 
-def _parse_cursor_date(cursor: str) -> datetime | None:
-    """Extracts and parses the datetime portion of a '{iso_date}|{id}' cursor."""
-    if not cursor or "|" not in cursor:
-        return None
-    date_str = cursor.split("|", 1)[0]
+def encode_cursor(created_at: str, item_id: str) -> str:
+    """Build a server-format ``v2.`` cursor pointing just past ``(created_at, item_id)``."""
+    parts = [{"t": "date", "v": created_at}, {"t": "str", "v": item_id}]
+    raw = json.dumps(parts, separators=(",", ":")).encode()
+    return "v2." + base64.urlsafe_b64encode(raw).decode().rstrip("=")
 
-    # Handle JS Date format: "Wed May 27 2026 05:41:00 GMT+0000 (Coordinated Universal Time)"
-    if "GMT" in date_str:
-        try:
-            clean_str = date_str.split(" GMT")[0]
-            dt = datetime.strptime(clean_str, "%a %b %d %Y %H:%M:%S")
-            return dt.replace(tzinfo=timezone.utc)
-        except ValueError:
-            pass
 
+def _parse_iso(value: str) -> datetime | None:
     try:
-        # e.g., "2026-05-27T03:04:15Z" -> Python datetime
-        date_str = date_str.replace("Z", "+00:00")
-        return datetime.fromisoformat(date_str)
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
         return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def _parse_cursor_date(cursor: str) -> datetime | None:
+    """
+    Return the sort date a cursor points at, or ``None`` if it is not date-sorted.
+
+    Formats:
+      • ``v2.<base64url JSON>``: current server format, a list of ``{"t": type, "v": value}``
+        sort keys, e.g. ``[{"t":"date","v":"2026-12-05T03:47:02.410Z"},{"t":"str","v":"<id>"}]``.
+        Lists sorted by a number (rankings, donation amounts) have no date.
+      • ``{iso_date}|{id}``: legacy format, still accepted by the server.
+    """
+    if not cursor:
+        return None
+    if cursor.startswith("v2."):
+        body = cursor[3:]
+        try:
+            parts = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
+        except (ValueError, UnicodeDecodeError):
+            return None
+        if not isinstance(parts, list) or not parts or not isinstance(parts[0], dict):
+            return None
+        kind, value = parts[0].get("t"), parts[0].get("v")
+        if kind in ("date", "str") and isinstance(value, str):
+            return _parse_iso(value)
+        return None
+    if "|" not in cursor:
+        return None
+    date_str = cursor.split("|", 1)[0]
+    # JS Date.toString(): "Wed May 27 2026 05:41:00 GMT+0000 (Coordinated Universal Time)"
+    if "GMT" in date_str:
+        try:
+            dt = datetime.strptime(date_str.split(" GMT")[0], "%a %b %d %Y %H:%M:%S")
+            return dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            return None
+    return _parse_iso(date_str)
 
 
 async def _auto_paginate_pages(
@@ -113,67 +144,75 @@ async def parallel_collect_all(
     oldest_date: datetime | str | None = None,
     time_slice_days: float = 0.2,
     concurrency: int | None = None,
+    newest_date: datetime | None = None,
     **kwargs: Any,
 ) -> list[T]:
     """
-    Generic parallel time-slicing engine to fetch paginated resources concurrently.
-    Automatically generates chunks of `time_slice_days` from `now` backward to `oldest_date`.
+    Fetch a date-sorted paginated list concurrently by splitting it into time slices.
+
+    Slices of ``time_slice_days`` run from ``newest_date`` (default: now) back to
+    ``oldest_date``; each slice pages from its own start cursor until it crosses into the
+    next slice. Items are de-duplicated by ``id`` and sorted newest first.
+
+    Invariants (property-tested in ``tests/property/test_pagination_props.py``):
+      • every item newer than ``oldest_date`` is returned exactly once;
+      • request count is about ``pages(data) + 2 × slices``, not ``slices × pages(data)``;
+      • a failing slice raises instead of silently returning partial data.
     """
     if oldest_date is None:
         oldest_date = WARERA_EPOCH
     elif isinstance(oldest_date, str):
         oldest_date = datetime.fromisoformat(oldest_date.replace("Z", "+00:00"))
 
-    now = datetime.now(timezone.utc)
+    now = newest_date or datetime.now(timezone.utc)
     chunks: list[tuple[str | None, datetime]] = []
     current_end = now
 
     while current_end > oldest_date:
         chunk_start = max(oldest_date, current_end - timedelta(days=time_slice_days))
-
         if current_end == now:
             cursor = None
         else:
-            iso_str = current_end.strftime("%Y-%m-%dT%H:%M:%S.000Z")
-            cursor = f"{iso_str}|000000000000000000000000"
-
+            iso_str = current_end.strftime("%Y-%m-%dT%H:%M:%S.") + (
+                f"{current_end.microsecond // 1000:03d}Z"
+            )
+            # "fff…" sorts after every real ObjectId, so items exactly at the slice
+            # boundary are included in this slice rather than skipped.
+            cursor = encode_cursor(iso_str, "f" * 24)
         chunks.append((cursor, chunk_start))
         current_end = chunk_start
 
     concurrency = concurrency or WARERA_MAX_CONCURRENCY
     sem = asyncio.Semaphore(concurrency)
-    abort_event = asyncio.Event()
+    # Index of the newest slice known to reach the end of the data; slices older than
+    # it have nothing to fetch. Newer slices must still run to completion.
+    end_reached_at = len(chunks)
 
-    chunk_tasks: list[asyncio.Task[list[T]]] = []
-
-    async def fetch_chunk(cur: str | None, cur_end: datetime) -> list[T]:
-        if abort_event.is_set():
-            return []
-
+    async def fetch_chunk(index: int, cur: str | None, cur_end: datetime) -> list[T]:
+        nonlocal end_reached_at
         chunk_items: list[T] = []
-        try:
-            async with sem:
-                if abort_event.is_set():
-                    return []
-
-                result = _auto_paginate_pages(
-                    fetch_fn, cursor=cur, cursor_end=cur_end.isoformat(), **kwargs
-                )
-                async for page in result:
-                    chunk_items.extend(page.items)
-                    if not getattr(page, "has_more", True):
-                        abort_event.set()
-                        for t in chunk_tasks:
-                            if not t.done() and t != asyncio.current_task():
-                                t.cancel()
-                        break
-        except asyncio.CancelledError:
-            pass
+        async with sem:
+            if index > end_reached_at:
+                return chunk_items
+            async for page in _auto_paginate_pages(
+                fetch_fn, cursor=cur, cursor_end=cur_end, **kwargs
+            ):
+                chunk_items.extend(page.items)
+                if not page.has_more:
+                    end_reached_at = min(end_reached_at, index)
+                    break
         return chunk_items
 
-    chunk_tasks = [asyncio.create_task(fetch_chunk(c, start)) for c, start in chunks]
-    raw_results = await asyncio.gather(*chunk_tasks, return_exceptions=True)
-    chunk_results = [r for r in raw_results if not isinstance(r, BaseException)]
+    # gather() without return_exceptions: the first failure propagates (and the
+    # remaining tasks are cancelled by the TaskGroup-like semantics below).
+    tasks = [asyncio.create_task(fetch_chunk(i, c, s)) for i, (c, s) in enumerate(chunks)]
+    try:
+        chunk_results = await asyncio.gather(*tasks)
+    except BaseException:
+        for t in tasks:
+            t.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        raise
 
     unique_items: list[T] = []
     seen = set()

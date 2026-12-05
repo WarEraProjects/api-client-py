@@ -1,0 +1,9 @@
+{
+ "procedure": "employee.getManagerPointValue",
+ "input": {
+  "companyId": "696fd77058b9cb99aa106eaa"
+ },
+ "response": {
+  "productionPerPoint": 0.12
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "procedure": "party.getById",
+ "input": {
+  "partyId": "698f453d7495f11e1d4d4fc1"
+ },
+ "response": {
+  "_id": "698f453d7495f11e1d4d4fc1",
+  "name": "B.A.T.",
+  "description": "Bolivian Assault Taskforce",
+  "country": "6813b6d546e731854c7ac85c",
+  "region": "6813b7099403bc4170a5d99f",
+  "leader": "68ebeeee8170e6e1978e2c9c",
+  "councilMembers": [
+   "68ebeeee8170e6e1978e2c9c"
+  ],
+  "members": [
+   "68ebeeee8170e6e1978e2c9c",
+   "6818ee3f286675c6788aff28",
+   "6842f7d39c1ed334f001d6be"
+  ],
+  "createdAt": "2026-02-13T15:37:33.237Z",
+  "updatedAt": "2026-12-04T19:02:13.298Z",
+  "__v": 0,
+  "avatarUrl": "https://media.warera.io/avatars/party/party-698f453d7495f11e1d4d4fc1-1770999100255-3eqafo2d.png",
+  "congressList": [
+   "68ebeeee8170e6e1978e2c9c",
+   "6818ee3f286675c6788aff28",
+   "68bf04ef22e66b5a24d4eac4"
+  ],
+  "congressListUpdatedAt": "2026-12-04T19:02:13.298Z",
+  "congressListUpdatedBy": "68ebeeee8170e6e1978e2c9c"
+ }
+}

@@ -4,6 +4,49 @@ Welcome to the WarEra Python Client migration guide! Find your target version be
 
 ---
 
+## Migrating to v0.3.0
+
+Version `0.3.0` follows API changes on the server. Most code needs no change; the items
+below only affect you if you used a removed endpoint or enum value.
+
+### 1. `worker` and `work_offer` are gone: use `employee`, `manager`, `manager_offer`
+The server removed `worker.*` and `workOffer.*`, so these resources only returned 404.
+Companies now have employees (paid per work action) and at most one manager, hired
+through manager offers.
+
+| Before (0.2.x) | After (0.3.0) |
+|---|---|
+| `client.worker.get_workers(company_id=...)` | `client.employee.get_company_employees(company_id)` |
+| `client.worker.get_total_count(user_id)` | No single call: sum `len(await client.employee.get_company_employees(c.id))` over `client.company.get_by_user(user_id)`; for your own account, `client.employee.get_my_workforce_summary()` |
+| `client.work_offer.get_by_company(company_id)` | `client.manager_offer.get_by_company(company_id)` (one offer or `None`) |
+| `client.work_offer.get_paginated(...)` | `client.manager_offer.get_paginated(country_id=..., limit=...)` |
+| `client.work_offer.get_wage_stats(...)` | `client.manager_offer.get_wage_stats(management=..., citizenship=...)` |
+| `client.work.get_stats_by_worker_and_company(...)` | `client.work.get_stats_by_employee(employee_id, days=...)` |
+
+`Worker` and `WorkOffer` models were removed with them; see `Employee`, `Manager` and
+`ManagerOffer`.
+
+### 2. Removed enum values
+`ArticleType.MU`, `ArticleType.USER`, `ArticleType.COUNTRY` and
+`RankingType.COUNTRY_PRODUCTION_BONUS` were removed because the server rejects them with
+HTTP 400. Code that referenced them now fails at import time instead of at request time.
+
+### 3. Rankings
+`ranking.get_ranking()` and `battle.get_ranking()` still work but warn. Use
+`client.ranking.get(ranking_type)` / `client.ranking.get_page(ranking_type, ...)` and
+`client.battle_ranking.get(...)`. `ranking.get_page()` returns a `RankingPage` with
+`items` and `next_cursor`.
+
+### 4. Behaviour changes you might notice
+- `auto_items=True` without `limit` now fetches 100 items per page (50 on endpoints the
+  server caps lower) instead of the server default of 10 to 20, so fewer requests are made.
+- `collect_all()` raises if a slice fails instead of silently returning partial results.
+- `MilitaryUnit.country_id`, `MilitaryUnit.owner_id` and `Company.owner_id` are now
+  populated. If you worked around the `None` by reading `model_extra["country"]`, you
+  can switch back to the field.
+
+---
+
 ## Migrating to v0.2.4
 
 Version `0.2.4` introduces our new MkDocs documentation site and renames a parameter for clarity.

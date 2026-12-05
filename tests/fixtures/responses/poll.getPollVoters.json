@@ -1,0 +1,49 @@
+{
+ "procedure": "poll.getPollVoters",
+ "input": {
+  "pollId": "6b1379fae4b878cb54b24400",
+  "optionId": 0,
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b138ceab5340a2d96779a11",
+    "poll": "6b1379fae4b878cb54b24400",
+    "user": "69a738d8df5814a03536ed6b",
+    "options": [
+     0
+    ],
+    "version": 0,
+    "createdAt": "2026-12-05T04:02:50.767Z",
+    "updatedAt": "2026-12-05T04:02:50.767Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b1389f85a41345b3c9a4c3d",
+    "poll": "6b1379fae4b878cb54b24400",
+    "user": "69f18059704eb0dee291afed",
+    "options": [
+     0
+    ],
+    "version": 0,
+    "createdAt": "2026-12-05T03:50:16.862Z",
+    "updatedAt": "2026-12-05T03:50:16.862Z",
+    "__v": 0
+   },
+   {
+    "_id": "6b137f25a8aecbc8f12a777e",
+    "poll": "6b1379fae4b878cb54b24400",
+    "user": "6a2e2e5fe98bc458ad550047",
+    "options": [
+     0
+    ],
+    "version": 0,
+    "createdAt": "2026-12-05T03:04:05.624Z",
+    "updatedAt": "2026-12-05T03:04:05.624Z",
+    "__v": 0
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wNVQwMzowNDowNS42MjRaIn0seyJ0Ijoic3RyIiwidiI6IjZiMTM3ZjI1YThhZWNiYzhmMTJhNzc3ZSJ9XQ"
+ }
+}

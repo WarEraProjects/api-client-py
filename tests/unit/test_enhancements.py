@@ -24,25 +24,6 @@ def test_warera_model_str_shows_all_fields():
     assert "SimpleModel" in repr(m)
 
 
-def test_repr_mixin_shows_all_attributes():
-    from warera.resources.company import CompanyProductionBonus
-    from warera.resources.work_offer import WageRange
-
-    bonus = CompanyProductionBonus.from_raw({"strategicBonus": 1, "total": 5})
-    rendered = repr(bonus)
-    for field in (
-        "strategic_bonus",
-        "deposit_bonus",
-        "ethic_specialization_bonus",
-        "ethic_deposit_bonus",
-        "total",
-    ):
-        assert field in rendered
-
-    wage = WageRange({"min": 1, "max": 2, "average": 1.5})
-    assert repr(wage) == "WageRange(min=1.0, max=2.0, average=1.5)"
-
-
 def test_cursor_page_iter_and_len():
     items = [User(_id=str(i), username=f"u{i}") for i in range(3)]
     page = CursorPage(items=items, has_more=False)

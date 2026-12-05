@@ -1,0 +1,31 @@
+{
+ "procedure": "battle.getLiveBattleData",
+ "input": {
+  "battleId": "6b138936c239dd13d1888e41"
+ },
+ "response": {
+  "battle": {
+   "isActive": true,
+   "attackerCountryOrders": [
+    "6813b6d546e731854c7ac8a0"
+   ],
+   "defenderCountryOrders": [
+    "6813b6d546e731854c7ac82f"
+   ],
+   "roundIds": [
+    "6b138936c239dd13d1888e43"
+   ],
+   "roundHistory": []
+  },
+  "round": {
+   "roundId": "6b138936c239dd13d1888e43",
+   "attackerDamages": 126310,
+   "defenderDamages": 31132,
+   "isActive": true,
+   "actualTickPoints": 1,
+   "attackerPoints": 37,
+   "nextTickAt": "2026-12-05T05:04:00.133Z",
+   "defenderPoints": 0
+  }
+ }
+}

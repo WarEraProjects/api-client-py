@@ -11,7 +11,9 @@ dist/
 
 # Agent and temporary files
 .agents/
-openapi.json
+/openapi.json
+.hypothesis/
+.DS_Store
 
 site/
-docs/reference/resource-*.md
+docs/reference/resource-*.md

@@ -1,0 +1,63 @@
+{
+ "procedure": "league.getUserLeague",
+ "input": {
+  "userId": "6a762d9a9b7e078fa64c5782"
+ },
+ "response": {
+  "yearWeek": "2026-49",
+  "weekEndsAt": "2026-12-07T00:00:00.000Z",
+  "league": {
+   "_id": "6b0cbd71418d5905e72270e9",
+   "kind": "regular",
+   "groupIndex": 1739,
+   "membersCount": 10,
+   "ratingAvg": 40.4,
+   "levelAvg": 41,
+   "multiplier": 1.4328358545116482
+  },
+  "me": {
+   "points": 673219,
+   "rank": 9
+  },
+  "rows": [
+   {
+    "user": "69a6c0424858c3b30133b0d1",
+    "rank": 1,
+    "points": 19017825,
+    "isEligible": true
+   },
+   {
+    "user": "6a719d265b3ced106ede81ec",
+    "rank": 2,
+    "points": 16706412,
+    "isEligible": true
+   },
+   {
+    "user": "69a1a9bace3fdbcd3b0f7da6",
+    "rank": 3,
+    "points": 16693360,
+    "isEligible": true
+   }
+  ],
+  "placeRewards": [
+   {
+    "money": 215,
+    "case1": 23,
+    "case2": 3,
+    "hasBadge": true
+   },
+   {
+    "money": 150,
+    "case1": 17,
+    "case2": 1,
+    "hasBadge": false
+   },
+   {
+    "money": 107,
+    "case1": 11,
+    "case2": 0,
+    "hasBadge": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "procedure": "upgradeConstruction.getRegionConstructions",
+ "input": {
+  "regionId": "6813b7039403bc4170a5d68a"
+ },
+ "response": []
+}

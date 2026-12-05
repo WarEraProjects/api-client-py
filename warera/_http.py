@@ -288,7 +288,7 @@ class HttpSession:
         self._telemetry = telemetry
         self._rate_limit = _RateLimitState(telemetry=telemetry)
         self._auto_batch_queue: list[
-            tuple[RequestPriority, str, dict[str, Any], asyncio.Future[Any]]
+            tuple[RequestPriority, str, dict[str, Any] | None, asyncio.Future[Any]]
         ] = []
         self._auto_batch_task: asyncio.Task[None] | None = None
         self._auto_batch_delay = auto_batch_delay
@@ -409,7 +409,7 @@ class HttpSession:
     async def get(
         self,
         procedure: str,
-        params: dict[str, Any],
+        params: dict[str, Any] | None,
         priority: RequestPriority | Any = RequestPriority.NORMAL,
     ) -> Any:
         from ._cancellation import get_current_scope
@@ -450,7 +450,7 @@ class HttpSession:
     async def get_swr(
         self,
         procedure: str,
-        params: dict[str, Any],
+        params: dict[str, Any] | None,
         ttl_seconds: float,
         priority: RequestPriority | Any = RequestPriority.NORMAL,
     ) -> Any:
@@ -557,15 +557,20 @@ class HttpSession:
                 exec_time_ms = (time.time() - start_time) * 1000
                 self._telemetry.on_batch_flush(len(procedures), exec_time_ms)
 
-    async def _real_get(self, procedure: str, params: dict[str, Any]) -> Any:
+    async def _real_get(self, procedure: str, params: dict[str, Any] | None) -> Any:
         await self._ensure_client()
 
-        clean = {k: v for k, v in params.items() if v is not None}
-        if _orjson is not None:
-            encoded = quote(_orjson.dumps(clean).decode("utf-8"), safe="")
+        # ``None`` = procedure takes no input. The server rejects ``input={}`` for those,
+        # while object-input procedures reject a missing input: the two must differ.
+        if params is None:
+            url = f"/{procedure}"
         else:
-            encoded = quote(json.dumps(clean, separators=(",", ":")), safe="")
-        url = f"/{procedure}?input={encoded}"
+            clean = {k: v for k, v in params.items() if v is not None}
+            if _orjson is not None:
+                encoded = quote(_orjson.dumps(clean).decode("utf-8"), safe="")
+            else:
+                encoded = quote(json.dumps(clean, separators=(",", ":")), safe="")
+            url = f"/{procedure}?input={encoded}"
 
         response = await self._get_with_retry(url)
         return self._unwrap_single(response, procedure)
@@ -593,7 +598,7 @@ class HttpSession:
     async def post_batch(
         self,
         procedures: list[str],
-        inputs: list[dict[str, Any]],
+        inputs: list[dict[str, Any] | None],
         *,
         max_batch_size: int = 50,
     ) -> list[Any]:
@@ -611,7 +616,11 @@ class HttpSession:
                 return []
 
             # Strip None values from all inputs (consistency with GET requests)
-            clean_inputs = [{k: v for k, v in inp.items() if v is not None} for inp in inputs]
+            # ``None`` inputs (no-input procedures) are left out of the body entirely.
+            clean_inputs: list[dict[str, Any] | None] = [
+                None if inp is None else {k: v for k, v in inp.items() if v is not None}
+                for inp in inputs
+            ]
 
             # Clamp to the server hard limit regardless of what was passed.
             _MAX_BATCH = 50
@@ -621,22 +630,22 @@ class HttpSession:
             if len(procedures) <= effective:
                 proc_path = ",".join(procedures)
                 url = f"/{proc_path}?batch=1"
-                body = {str(i): inp for i, inp in enumerate(clean_inputs)}
+                body = {str(i): inp for i, inp in enumerate(clean_inputs) if inp is not None}
                 raw_list = await self._post_batch_with_retry(url, body)
                 return self._unwrap_batch(raw_list, procedures)
 
             # Slow path: split into chunks and collect results in order.
             # Chunks are fired concurrently — the header-based rate-limit tracker
             # will sleep automatically if the window is exhausted mid-flight.
-            chunks: list[tuple[list[str], list[dict[str, Any]]]] = []
+            chunks: list[tuple[list[str], list[dict[str, Any] | None]]] = []
             for start in range(0, len(procedures), effective):
                 end = start + effective
                 chunks.append((procedures[start:end], clean_inputs[start:end]))
 
-            async def _run_chunk(procs: list[str], inps: list[dict[str, Any]]) -> list[Any]:
+            async def _run_chunk(procs: list[str], inps: list[dict[str, Any] | None]) -> list[Any]:
                 proc_path = ",".join(procs)
                 url = f"/{proc_path}?batch=1"
-                body = {str(i): inp for i, inp in enumerate(inps)}
+                body = {str(i): inp for i, inp in enumerate(inps) if inp is not None}
                 raw = await self._post_batch_with_retry(url, body)
                 return self._unwrap_batch(raw, procs)
 

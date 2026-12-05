@@ -10,6 +10,7 @@ class UpgradeResource(BaseResource):
     """
     Endpoints:
       • upgrade.getUpgradeByTypeAndEntity
+      • upgrade.getMapUpgrades
     """
 
     async def get(
@@ -47,3 +48,10 @@ class UpgradeResource(BaseResource):
             muId=mu_id,
         )
         return Upgrade.model_validate(raw)
+
+    async def get_map_upgrades(self) -> list[Upgrade]:
+        """Get every building on the world map (only id, region, type, level and status are set)."""
+        raw = await self._get("upgrade.getMapUpgrades")
+        if isinstance(raw, list):
+            return [Upgrade.model_validate(x) for x in raw if isinstance(x, dict)]
+        return []

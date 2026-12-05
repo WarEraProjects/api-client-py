@@ -1,0 +1,18 @@
+{
+ "procedure": "muSponsorship.getSponsorable",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c"
+ },
+ "response": [
+  {
+   "_id": "69a62a982b9ecc888d7c7c90",
+   "name": "Black Lotus l",
+   "membersCount": 2
+  },
+  {
+   "_id": "6a2376574ff65875bb862c57",
+   "name": "Commandos",
+   "membersCount": 2
+  }
+ ]
+}

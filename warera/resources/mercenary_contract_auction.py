@@ -5,14 +5,19 @@ from collections.abc import AsyncIterator
 
 from .._enums import MercenaryAuctionStatus
 from ..models.common import CursorPage
-from ..models.mercenary_contract_auction import MercenaryContractAuction
-from ._base import BaseResource
+from ..models.mercenary_contract_auction import (
+    MercenaryContractAuction,
+    MercenaryContractAuctionBidEligibility,
+)
+from ._base import PaginatedResource
 
 
-class MercenaryContractAuctionResource(BaseResource):
+class MercenaryContractAuctionResource(PaginatedResource):
     """
     Endpoints:
       • mercenaryContractAuction.getPaginatedAuctions
+      • mercenaryContractAuction.getActiveAuctions  (cursor-paginated)
+      • mercenaryContractAuction.getBidEligibility
     """
 
     @typing.overload
@@ -22,7 +27,7 @@ class MercenaryContractAuctionResource(BaseResource):
         country_id: str | None = None,
         battle_id: str | None = None,
         status: MercenaryAuctionStatus | str | None = None,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         auto_items: typing.Literal[True],
         max_pages: int | float = float("inf"),
@@ -36,7 +41,7 @@ class MercenaryContractAuctionResource(BaseResource):
         country_id: str | None = None,
         battle_id: str | None = None,
         status: MercenaryAuctionStatus | str | None = None,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         auto_items: typing.Literal[False] = False,
         max_pages: int | float = float("inf"),
@@ -49,7 +54,7 @@ class MercenaryContractAuctionResource(BaseResource):
         country_id: str | None = None,
         battle_id: str | None = None,
         status: MercenaryAuctionStatus | str | None = None,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         auto_items: bool = False,
         max_pages: int | float = float("inf"),
@@ -59,17 +64,16 @@ class MercenaryContractAuctionResource(BaseResource):
         Get mercenary contract auctions (cursor-paginated).
         """
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_paginated_auctions,
                 max_pages=max_pages,
-                cursor=cursor,
                 cursor_end=cursor_end,
+                max_page_size=50,
                 country_id=country_id,
                 battle_id=battle_id,
                 status=status,
                 limit=limit,
+                cursor=cursor,
             )
 
         raw = await self._get(
@@ -82,29 +86,87 @@ class MercenaryContractAuctionResource(BaseResource):
         )
         return CursorPage.from_raw(raw, MercenaryContractAuction)
 
-    async def collect_all(self, **kwargs: typing.Any) -> list[MercenaryContractAuction]:
-        """Fetch all items across all pages concurrently using parallel time-slicing."""
-        import warnings
+    @typing.overload
+    async def get_active_auctions(
+        self,
+        *,
+        limit: int | None = None,
+        cursor: str | None = None,
+        country_id: str | None = None,
+        battle_id: str | None = None,
+        auto_items: typing.Literal[True],
+        max_pages: int | float = float("inf"),
+        cursor_end: str | None = None,
+    ) -> AsyncIterator[MercenaryContractAuction]: ...
 
-        warnings.warn(
-            "`collect_all()` is deprecated. Use `get_paginated(auto_items=True)` directly.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        from .._pagination import parallel_collect_all
+    @typing.overload
+    async def get_active_auctions(
+        self,
+        *,
+        limit: int | None = None,
+        cursor: str | None = None,
+        country_id: str | None = None,
+        battle_id: str | None = None,
+        auto_items: typing.Literal[False] = False,
+        max_pages: int | float = float("inf"),
+        cursor_end: str | None = None,
+    ) -> CursorPage[MercenaryContractAuction]: ...
 
-        fetch_fn = (
-            getattr(self, "get_paginated", None)
-            or getattr(self, "get_many", None)
-            or getattr(self, "get_all", None)
-        )
-        if fetch_fn is None:
-            raise NotImplementedError("Pagination not supported on this resource")
+    async def get_active_auctions(
+        self,
+        *,
+        limit: int | None = None,
+        cursor: str | None = None,
+        country_id: str | None = None,
+        battle_id: str | None = None,
+        auto_items: bool = False,
+        max_pages: int | float = float("inf"),
+        cursor_end: str | None = None,
+    ) -> CursorPage[MercenaryContractAuction] | AsyncIterator[MercenaryContractAuction]:
+        """
+        Get open mercenary contract auctions, newest first (cursor-paginated).
 
-        return await parallel_collect_all(
-            fetch_fn,
-            oldest_date=kwargs.pop("oldest_date", None),
-            time_slice_days=kwargs.pop("time_slice_days", 0.2),
-            concurrency=kwargs.pop("concurrency", 500),
-            **kwargs,
+        Args:
+            limit:      Page size (the server uses 20 when omitted).
+            country_id: Filter by the auction's country.
+            battle_id:  Filter by battle.
+        """
+        if auto_items:
+            return self._auto_items(
+                self.get_active_auctions,
+                max_pages=max_pages,
+                cursor_end=cursor_end,
+                max_page_size=50,
+                limit=limit,
+                cursor=cursor,
+                country_id=country_id,
+                battle_id=battle_id,
+            )
+
+        raw = await self._get(
+            "mercenaryContractAuction.getActiveAuctions",
+            limit=limit,
+            cursor=cursor,
+            countryId=country_id,
+            battleId=battle_id,
         )
+        return CursorPage.from_raw(raw, MercenaryContractAuction)
+
+    async def get_bid_eligibility(
+        self, mu_id: str, auction_ids: list[str]
+    ) -> dict[str, MercenaryContractAuctionBidEligibility]:
+        """
+        Check whether an MU may bid on each auction (up to 50 auction IDs).
+
+        Returns a dict keyed by auction ID; unknown auction IDs are left out.
+        """
+        raw = await self._get(
+            "mercenaryContractAuction.getBidEligibility",
+            muId=mu_id,
+            auctionIds=auction_ids,
+        )
+        if isinstance(raw, dict):
+            return {
+                k: MercenaryContractAuctionBidEligibility.model_validate(v) for k, v in raw.items()
+            }
+        return {}

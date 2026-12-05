@@ -1,0 +1,24 @@
+{
+ "procedure": "user.getUsersByCountry",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c",
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b1378446fb909c72ed79ab8",
+    "createdAt": "2026-12-05T02:34:44.202Z"
+   },
+   {
+    "_id": "6b136aadc239dd13d18215b0",
+    "createdAt": "2026-12-05T01:36:45.348Z"
+   },
+   {
+    "_id": "6b12f8fdb138c00a622daf4d",
+    "createdAt": "2026-12-04T17:31:41.442Z"
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wNFQxNzozMTo0MS40NDJaIn0seyJ0Ijoic3RyIiwidiI6IjZiMTJmOGZkYjEzOGMwMGE2MjJkYWY0ZCJ9XQ"
+ }
+}

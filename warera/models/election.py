@@ -19,6 +19,15 @@ class ElectionCandidate(BaseModel):
     )
 
 
+class ElectionList(WareraModel):
+    """A party list registered in a list election (e.g. ``congressList``)."""
+
+    party: str | None = None
+    registered_at: str | None = None
+    registered_by: str | None = None
+    members: list[str] = Field(default_factory=list)
+
+
 class Election(WareraModel):
     """An election event in a country."""
 
@@ -47,3 +56,4 @@ class Election(WareraModel):
     created_at: str | None = None
     status: str | None = None
     votes: dict[str, int] | None = None
+    lists: list[ElectionList] | None = None

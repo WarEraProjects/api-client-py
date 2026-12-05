@@ -1,0 +1,27 @@
+{
+ "procedure": "subGiftDrop.getEntrants",
+ "input": {
+  "dropId": "6b1301330ded92ece3dd4841",
+  "limit": 3
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b1389e152cf46783850300c",
+    "user": "6aff9dd7dd70e20148252e3c",
+    "createdAt": "2026-12-05T03:49:53.140Z"
+   },
+   {
+    "_id": "6b1389bc439b258d0ea55220",
+    "user": "6aa68155bd9da3edd90089f8",
+    "createdAt": "2026-12-05T03:49:16.633Z"
+   },
+   {
+    "_id": "6b137c7fac8f45bbd7000575",
+    "user": "699cb99a3e3ee307af1ff1ba",
+    "createdAt": "2026-12-05T02:52:47.013Z"
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wNVQwMjo1Mjo0Ny4wMTNaIn0seyJ0Ijoic3RyIiwidiI6IjZiMTM3YzdmYWM4ZjQ1YmJkNzAwMDU3NSJ9XQ"
+ }
+}

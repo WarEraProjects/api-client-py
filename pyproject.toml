@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "warera-client"
-version = "0.2.4"
+version = "0.3.0"
 description = "A robust Python client for the WarEra tRPC API"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -44,9 +44,10 @@ dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "respx>=0.21",
-    "ruff>=0.4",
+    "ruff>=0.17,<0.18",
     "mypy>=1.10",
     "hatch",
+    "hypothesis>=6.100",
 ]
 
 docs = [
@@ -59,6 +60,10 @@ packages = ["warera"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
+[tool.ruff.format]
+# Markdown code blocks are hand-aligned examples; ruff >= 0.17 would reflow them.
+exclude = ["*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

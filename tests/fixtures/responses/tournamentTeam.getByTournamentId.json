@@ -1,0 +1,95 @@
+{
+ "procedure": "tournamentTeam.getByTournamentId",
+ "input": {
+  "tournamentId": "6b0cbc85f81afd59ff9cfba0"
+ },
+ "response": [
+  {
+   "_id": "6b1300ce7da99c08dc45fbe1",
+   "tournament": "6b0cbc85f81afd59ff9cfba0",
+   "number": 1,
+   "countries": [
+    "6873d0ea1758b40e712b5f3a",
+    "6813b6d446e731854c7ac7b2",
+    "6813b6d446e731854c7ac7fb"
+   ],
+   "mus": [],
+   "users": [],
+   "participants": [
+    "6821815078d7280250d1d9e1",
+    "6842843ed0e381ccda5746ec",
+    "685d86e6a4eebc64d9f8f725"
+   ],
+   "colorScheme": "lime",
+   "estimatedUsers": 64853,
+   "status": "active",
+   "totalDamage": 29311342,
+   "damageByEntity": {
+    "6813b6d446e731854c7ac7a4": 2876739,
+    "691cd68b92948e91cb5d9768": 91009,
+    "69bfeca032fb887b699d98be": 258570
+   },
+   "createdAt": "2026-12-04T18:05:02.115Z",
+   "updatedAt": "2026-12-05T05:03:17.400Z",
+   "__v": 0
+  },
+  {
+   "_id": "6b1300ce7da99c08dc45fbe4",
+   "tournament": "6b0cbc85f81afd59ff9cfba0",
+   "number": 2,
+   "countries": [
+    "6813b6d546e731854c7ac855",
+    "6813b6d446e731854c7ac7eb",
+    "6813b6d546e731854c7ac823"
+   ],
+   "mus": [],
+   "users": [],
+   "participants": [
+    "6814c6eb1ad37467bc37c014",
+    "68167804a3ca9591ada77110",
+    "681d106b470bf2a1427af942"
+   ],
+   "colorScheme": "lightOrange",
+   "estimatedUsers": 64754,
+   "status": "active",
+   "totalDamage": 48689256,
+   "damageByEntity": {
+    "6813b6d446e731854c7ac7eb": 3490786,
+    "6904ab5cadaa1813cc2bfff8": 2621,
+    "6813b6d546e731854c7ac852": 478413
+   },
+   "createdAt": "2026-12-04T18:05:02.156Z",
+   "updatedAt": "2026-12-05T05:03:00.510Z",
+   "__v": 0
+  },
+  {
+   "_id": "6b1300ce7da99c08dc45fbe7",
+   "tournament": "6b0cbc85f81afd59ff9cfba0",
+   "number": 3,
+   "countries": [
+    "6813b6d546e731854c7ac82c",
+    "6813b6d446e731854c7ac7fe",
+    "6813b6d546e731854c7ac8b2"
+   ],
+   "mus": [],
+   "users": [],
+   "participants": [
+    "6828b1e516e733d29ae80847",
+    "68796073314bd5bcd33ddc6b",
+    "68796717a9b12a349f9e0d4c"
+   ],
+   "colorScheme": "teal",
+   "estimatedUsers": 64833,
+   "status": "active",
+   "totalDamage": 65956639,
+   "damageByEntity": {
+    "6813b6d446e731854c7ac7b6": 31692372,
+    "6873f123ad05f3637920645e": 3297749,
+    "68bd9fdcff1aafdf90e77875": 4869
+   },
+   "createdAt": "2026-12-04T18:05:02.184Z",
+   "updatedAt": "2026-12-05T05:02:27.907Z",
+   "__v": 0
+  }
+ ]
+}

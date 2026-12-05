@@ -6,15 +6,17 @@ from collections.abc import AsyncIterator
 from .._enums import ArticleType
 from ..models.article import Article, ArticleLite
 from ..models.common import CursorPage
-from ._base import BaseResource
+from ._base import PaginatedResource
 
 
-class ArticleResource(BaseResource):
+class ArticleResource(PaginatedResource):
     """
     Endpoints:
       • article.getArticleById
       • article.getArticleLiteById
       • article.getArticlesPaginated  (cursor-paginated)
+      • article.getPinnedArticles
+      • article.getWelcomeArticleByCountryId
     """
 
     async def get(self, article_id: str) -> Article:
@@ -32,7 +34,7 @@ class ArticleResource(BaseResource):
         self,
         type: ArticleType | str,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         user_id: str | None = None,
         categories: list[str] | None = None,
@@ -48,7 +50,7 @@ class ArticleResource(BaseResource):
         self,
         type: ArticleType | str,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         user_id: str | None = None,
         categories: list[str] | None = None,
@@ -63,7 +65,7 @@ class ArticleResource(BaseResource):
         self,
         type: ArticleType | str,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         user_id: str | None = None,
         categories: list[str] | None = None,
@@ -87,25 +89,17 @@ class ArticleResource(BaseResource):
             cursor_end:         Date string. Auto-pagination stops when cursor date is older than this.
         """
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_paginated,
                 max_pages=max_pages,
                 cursor_end=cursor_end,
-                **{
-                    k: v
-                    for k, v in locals().items()
-                    if k
-                    not in (
-                        "self",
-                        "auto_paginate",
-                        "auto_items",
-                        "max_pages",
-                        "cursor_end",
-                        "kwargs",
-                    )
-                },
+                type=type,
+                limit=limit,
+                cursor=cursor,
+                user_id=user_id,
+                categories=categories,
+                languages=languages,
+                positive_score_only=positive_score_only,
             )
 
         raw = await self._get(
@@ -120,29 +114,16 @@ class ArticleResource(BaseResource):
         )
         return CursorPage.from_raw(raw, ArticleLite)
 
-    async def collect_all(self, **kwargs: typing.Any) -> list[ArticleLite]:
-        """Fetch all items across all pages concurrently using parallel time-slicing."""
-        import warnings
+    async def get_pinned(self) -> list[ArticleLite]:
+        """Get the articles pinned right now (each carries ``pinned_until``)."""
+        raw = await self._get("article.getPinnedArticles")
+        if isinstance(raw, list):
+            return [ArticleLite.model_validate(x) for x in raw]
+        return []
 
-        warnings.warn(
-            "`collect_all()` is deprecated. Use `get_paginated(auto_items=True)` directly.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        from .._pagination import parallel_collect_all
-
-        fetch_fn = (
-            getattr(self, "get_paginated", None)
-            or getattr(self, "get_many", None)
-            or getattr(self, "get_all", None)
-        )
-        if fetch_fn is None:
-            raise NotImplementedError("Pagination not supported on this resource")
-
-        return await parallel_collect_all(
-            fetch_fn,
-            oldest_date=kwargs.pop("oldest_date", None),
-            time_slice_days=kwargs.pop("time_slice_days", 0.2),
-            concurrency=kwargs.pop("concurrency", 500),
-            **kwargs,
-        )
+    async def get_welcome_by_country(self, country_id: str) -> Article | None:
+        """Get a country's welcome article, or ``None`` if it has none."""
+        raw = await self._get("article.getWelcomeArticleByCountryId", countryId=country_id)
+        if raw is None:
+            return None
+        return Article.model_validate(raw)

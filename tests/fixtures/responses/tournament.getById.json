@@ -1,0 +1,143 @@
+{
+ "procedure": "tournament.getById",
+ "input": {
+  "tournamentId": "6b0cbc85f81afd59ff9cfba0"
+ },
+ "response": {
+  "_id": "6b0cbc85f81afd59ff9cfba0",
+  "name": "Country Tournament",
+  "description": "Nations compete for glory",
+  "isActive": true,
+  "status": "active",
+  "startAt": "2026-12-04T18:00:00.000Z",
+  "teamSize": 64848.125,
+  "teamCount": 8,
+  "roundsCount": 3,
+  "type": "country",
+  "maxRarity": "epic",
+  "skillKey": "criticalDamages",
+  "autoQualify1stRound": [],
+  "registered": {
+   "countries": [
+    "683ddd2c24b5a2e114af1609",
+    "6813b6d446e731854c7ac80e",
+    "6813b6d546e731854c7ac82f"
+   ],
+   "mus": [],
+   "users": []
+  },
+  "createdAt": "2026-11-30T00:00:05.850Z",
+  "updatedAt": "2026-12-04T18:05:04.032Z",
+  "__v": 0,
+  "activeRound": 1,
+  "rounds": {
+   "1": {
+    "roundNumber": 1,
+    "cases": 3,
+    "skillValue": null,
+    "matches": [
+     {
+      "matchIndex": 0,
+      "attacker": "6b1300ce7da99c08dc45fc07",
+      "defender": "6b1300ce7da99c08dc45fbe1",
+      "isQualificationRound": false,
+      "possibleAttackerTeamIds": [
+       "6b1300ce7da99c08dc45fc07"
+      ],
+      "possibleDefenderTeamIds": [
+       "6b1300ce7da99c08dc45fbe1"
+      ],
+      "battle": "6b1300cf7da99c08dc45fc16"
+     },
+     {
+      "matchIndex": 1,
+      "attacker": "6b1300ce7da99c08dc45fbe4",
+      "defender": "6b1300ce7da99c08dc45fc04",
+      "isQualificationRound": false,
+      "possibleAttackerTeamIds": [
+       "6b1300ce7da99c08dc45fbe4"
+      ],
+      "possibleDefenderTeamIds": [
+       "6b1300ce7da99c08dc45fc04"
+      ],
+      "battle": "6b1300cf7da99c08dc45fc22"
+     },
+     {
+      "matchIndex": 2,
+      "attacker": "6b1300ce7da99c08dc45fc0a",
+      "defender": "6b1300ce7da99c08dc45fbe7",
+      "isQualificationRound": false,
+      "possibleAttackerTeamIds": [
+       "6b1300ce7da99c08dc45fc0a"
+      ],
+      "possibleDefenderTeamIds": [
+       "6b1300ce7da99c08dc45fbe7"
+      ],
+      "battle": "6b1300cf7da99c08dc45fc2e"
+     }
+    ]
+   },
+   "2": {
+    "roundNumber": 2,
+    "cases": 5,
+    "skillValue": 20,
+    "matches": [
+     {
+      "matchIndex": 0,
+      "predecessors": {
+       "attacker": 0,
+       "defender": 1
+      },
+      "possibleAttackerTeamIds": [
+       "6b1300ce7da99c08dc45fc07",
+       "6b1300ce7da99c08dc45fbe1"
+      ],
+      "possibleDefenderTeamIds": [
+       "6b1300ce7da99c08dc45fbe4",
+       "6b1300ce7da99c08dc45fc04"
+      ]
+     },
+     {
+      "matchIndex": 1,
+      "predecessors": {
+       "attacker": 2,
+       "defender": 3
+      },
+      "possibleAttackerTeamIds": [
+       "6b1300ce7da99c08dc45fc0a",
+       "6b1300ce7da99c08dc45fbe7"
+      ],
+      "possibleDefenderTeamIds": [
+       "6b1300ce7da99c08dc45fbf5",
+       "6b1300ce7da99c08dc45fbf8"
+      ]
+     }
+    ]
+   },
+   "3": {
+    "roundNumber": 3,
+    "cases": 10,
+    "skillValue": 40,
+    "matches": [
+     {
+      "matchIndex": 0,
+      "predecessors": {
+       "attacker": 0,
+       "defender": 1
+      },
+      "possibleAttackerTeamIds": [
+       "6b1300ce7da99c08dc45fc07",
+       "6b1300ce7da99c08dc45fbe1",
+       "6b1300ce7da99c08dc45fbe4"
+      ],
+      "possibleDefenderTeamIds": [
+       "6b1300ce7da99c08dc45fc0a",
+       "6b1300ce7da99c08dc45fbe7",
+       "6b1300ce7da99c08dc45fbf5"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

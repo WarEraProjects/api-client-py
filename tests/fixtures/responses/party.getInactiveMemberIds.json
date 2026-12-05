@@ -1,0 +1,7 @@
+{
+ "procedure": "party.getInactiveMemberIds",
+ "input": {
+  "partyId": "698f453d7495f11e1d4d4fc1"
+ },
+ "response": []
+}

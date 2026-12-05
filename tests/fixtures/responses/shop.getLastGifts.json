@@ -1,0 +1,24 @@
+{
+ "procedure": "shop.getLastGifts",
+ "input": null,
+ "response": [
+  {
+   "_id": "6b138053dcfa3e6b750f06b7",
+   "giftedBy": "69f9439befb1bfca84e17ab7",
+   "recipient": "69e7080611f00bcfa98845f5",
+   "createdAt": "2026-12-05T03:09:07.531Z"
+  },
+  {
+   "_id": "6b13757efc3b965cea6dd4ff",
+   "giftedBy": "69f9439befb1bfca84e17ab7",
+   "recipient": "6ae3e46cb70866daf3d8b56e",
+   "createdAt": "2026-12-05T02:22:54.500Z"
+  },
+  {
+   "_id": "6b1364e84fd544f6a513fbdc",
+   "giftedBy": "6a727d6ef514c3d7c20cc2fb",
+   "recipient": "6aecb93ac135bfaffb26d319",
+   "createdAt": "2026-12-05T01:12:08.345Z"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "procedure": "battle.getViewersCount",
+ "input": {
+  "battleId": "6b138936c239dd13d1888e41"
+ },
+ "response": 0
+}

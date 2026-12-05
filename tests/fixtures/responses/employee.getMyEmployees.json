@@ -1,0 +1,576 @@
+{
+ "procedure": "employee.getMyEmployees",
+ "input": null,
+ "response": [
+  {
+   "_id": "83c551f3075686ac5b4aa217",
+   "owner": "64ca01a4ff5415a4cd2b0786",
+   "company": "a90871d54560bba33dc0d3b7",
+   "name": "Example Name",
+   "gender": "female",
+   "age": 57,
+   "base": {
+    "production": 7,
+    "luck": 4,
+    "responsibility": 6
+   },
+   "trained": {
+    "production": 5,
+    "luck": 2,
+    "responsibility": 3
+   },
+   "traits": [
+    {
+     "code": "foreman"
+    },
+    {
+     "code": "craftsman"
+    },
+    {
+     "code": "oldFriends",
+     "arg": "1779c1d561851e7f62667f52"
+    }
+   ],
+   "potential": 8,
+   "potentialMax": 8,
+   "wage": 0.119446,
+   "wageExpectation": 0.73,
+   "nationality": "a345c5ad55b6f7a38f57c38c",
+   "createdAt": "2026-10-28T03:13:04.590Z",
+   "updatedAt": "2026-12-05T00:03:57.810Z",
+   "__v": 0,
+   "lastSpecializedDay": "2026-12-05",
+   "specializations": {
+    "steak": 39
+   },
+   "lastTrainedAt": "2026-10-31T12:09:03.686Z",
+   "trainingsToday": 2,
+   "trainingHistory": [
+    {
+     "card": "drill",
+     "rarity": "common",
+     "stat": "production",
+     "delta": 1,
+     "outcome": {
+      "stat": "production",
+      "statGain": 1
+     },
+     "pickedAt": "2026-10-28T10:28:43.605Z"
+    },
+    {
+     "card": "drill",
+     "rarity": "common",
+     "stat": "luck",
+     "delta": 1,
+     "outcome": {
+      "stat": "luck",
+      "statGain": 1
+     },
+     "pickedAt": "2026-10-28T16:46:18.730Z"
+    },
+    {
+     "card": "drill",
+     "rarity": "common",
+     "stat": "production",
+     "delta": 1,
+     "outcome": {
+      "stat": "production",
+      "statGain": 1
+     },
+     "pickedAt": "2026-10-29T10:41:25.557Z"
+    }
+   ],
+   "lastEventAt": "2026-12-02T10:47:44.218Z",
+   "eventModifiers": [
+    {
+     "code": "karaoke",
+     "kind": "happiness",
+     "delta": -5,
+     "until": "2026-12-04T04:00:04.839Z"
+    },
+    {
+     "code": "midlifeCrisis",
+     "kind": "happiness",
+     "delta": -10,
+     "until": "2026-12-07T10:47:44.218Z"
+    }
+   ],
+   "careBoosts": [
+    "2026-12-03T05:26:43.610Z"
+   ],
+   "tool": "e67e3c7befba1863144bb8a2",
+   "retireInDays": 8,
+   "lastAgedDay": "2026-12-05",
+   "estimate": {
+    "production": 4.47,
+    "wage": 0.119446,
+    "itemCode": "steak"
+   },
+   "breakdown": {
+    "production": {
+     "base": 2,
+     "trained": 5,
+     "contributions": [
+      {
+       "code": "craftsman",
+       "delta": 3
+      },
+      {
+       "code": "oldFriends",
+       "delta": 15,
+       "percent": true
+      },
+      {
+       "code": "tool",
+       "delta": 16,
+       "percent": true
+      }
+     ],
+     "total": 10
+    },
+    "luck": {
+     "base": 2,
+     "trained": 2,
+     "contributions": [],
+     "total": 4
+    },
+    "responsibility": {
+     "base": 3,
+     "trained": 3,
+     "contributions": [],
+     "total": 6
+    }
+   },
+   "happinessBreakdown": {
+    "base": 50,
+    "contributions": [
+     {
+      "reason": "responsibility",
+      "delta": 18
+     },
+     {
+      "reason": "incomeTax",
+      "delta": -2.02
+     },
+     {
+      "reason": "managerCare",
+      "delta": 5,
+      "until": "2026-12-05T05:26:43.610Z"
+     }
+    ],
+    "mitigated": 0,
+    "value": 60.980000000000004,
+    "quitChance": 0
+   },
+   "toolStatus": {
+    "rolledPercent": 16,
+    "isUsable": true,
+    "isBroken": false,
+    "bonusPercent": 16
+   },
+   "toolItem": {
+    "_id": "e67e3c7befba1863144bb8a2",
+    "owner": "64ca01a4ff5415a4cd2b0786",
+    "code": "flask3",
+    "skills": {
+     "production": 16
+    },
+    "state": 77.8,
+    "maxState": 100,
+    "createdAt": "2026-11-20T15:51:57.880Z",
+    "updatedAt": "2026-12-05T04:03:40.804Z",
+    "__v": 0,
+    "employee": "83c551f3075686ac5b4aa217"
+   },
+   "productionBonus": {
+    "total": 78.98,
+    "contributions": [
+     {
+      "source": "management",
+      "percent": 2
+     },
+     {
+      "source": "manager",
+      "percent": 10
+     },
+     {
+      "source": "coreRegion",
+      "percent": 5
+     }
+    ]
+   },
+   "trainingsPerDay": 3,
+   "companyDisabled": false
+  },
+  {
+   "_id": "1779c1d561851e7f62667f52",
+   "owner": "64ca01a4ff5415a4cd2b0786",
+   "company": "a90871d54560bba33dc0d3b7",
+   "name": "Example Name",
+   "gender": "male",
+   "age": 49,
+   "base": {
+    "production": 10,
+    "luck": 3,
+    "responsibility": 4
+   },
+   "trained": {
+    "production": 6,
+    "luck": 1,
+    "responsibility": 0
+   },
+   "traits": [
+    {
+     "code": "oldFriends",
+     "arg": "83c551f3075686ac5b4aa217"
+    }
+   ],
+   "potential": 9,
+   "potentialMax": 9,
+   "wage": 0.177183,
+   "wageExpectation": 0.758,
+   "nationality": "a345c5ad55b6f7a38f57c38c",
+   "lastAgedDay": "2026-12-05",
+   "retireInDays": 16,
+   "createdAt": "2026-11-04T11:30:09.492Z",
+   "updatedAt": "2026-12-05T00:03:57.810Z",
+   "__v": 0,
+   "lastSpecializedDay": "2026-12-05",
+   "specializations": {
+    "steak": 32
+   },
+   "lastTrainedAt": "2026-11-06T03:39:42.167Z",
+   "trainingsToday": 3,
+   "trainingHistory": [
+    {
+     "card": "negotiation",
+     "rarity": "rare",
+     "delta": 0.2,
+     "outcome": {
+      "wageExpectation": 0.958
+     },
+     "pickedAt": "2026-11-04T16:41:12.201Z"
+    },
+    {
+     "card": "negotiation",
+     "rarity": "rare",
+     "delta": 0.2,
+     "outcome": {
+      "wageExpectation": 0.758
+     },
+     "pickedAt": "2026-11-04T16:42:33.337Z"
+    },
+    {
+     "card": "rehab",
+     "rarity": "rare",
+     "trait": "climber",
+     "outcome": {
+      "lost": [
+       "climber"
+      ]
+     },
+     "pickedAt": "2026-11-04T18:19:40.118Z"
+    }
+   ],
+   "wageNegotiated": 0.4,
+   "careBoosts": [
+    "2026-12-04T05:50:31.245Z"
+   ],
+   "lastEventAt": "2026-12-02T04:00:04.839Z",
+   "eventModifiers": [
+    {
+     "code": "karaoke",
+     "kind": "happiness",
+     "delta": -5,
+     "until": "2026-12-04T04:00:04.839Z"
+    }
+   ],
+   "tool": "6bb013f71566bafc40567c84",
+   "estimate": {
+    "production": 4.8,
+    "wage": 0.177183,
+    "itemCode": "steak"
+   },
+   "breakdown": {
+    "production": {
+     "base": 4,
+     "trained": 6,
+     "contributions": [
+      {
+       "code": "oldFriends",
+       "delta": 15,
+       "percent": true
+      },
+      {
+       "code": "tool",
+       "delta": 16,
+       "percent": true
+      },
+      {
+       "code": "specialization",
+       "delta": 20,
+       "percent": true
+      }
+     ],
+     "total": 10
+    },
+    "luck": {
+     "base": 2,
+     "trained": 1,
+     "contributions": [],
+     "total": 3
+    },
+    "responsibility": {
+     "base": 4,
+     "trained": 0,
+     "contributions": [],
+     "total": 4
+    }
+   },
+   "happinessBreakdown": {
+    "base": 50,
+    "contributions": [
+     {
+      "reason": "responsibility",
+      "delta": 12
+     },
+     {
+      "reason": "incomeTax",
+      "delta": -2.02
+     },
+     {
+      "reason": "managerCare",
+      "delta": 5,
+      "until": "2026-12-06T05:50:31.245Z"
+     }
+    ],
+    "mitigated": 0,
+    "value": 73.98,
+    "quitChance": 0
+   },
+   "toolStatus": {
+    "rolledPercent": 16,
+    "isUsable": true,
+    "isBroken": false,
+    "bonusPercent": 16
+   },
+   "toolItem": {
+    "_id": "6bb013f71566bafc40567c84",
+    "owner": "64ca01a4ff5415a4cd2b0786",
+    "code": "hammer3",
+    "skills": {
+     "production": 16
+    },
+    "state": 77.8,
+    "maxState": 100,
+    "createdAt": "2026-11-04T16:39:33.261Z",
+    "updatedAt": "2026-12-05T04:03:40.804Z",
+    "__v": 0,
+    "employee": "1779c1d561851e7f62667f52"
+   },
+   "productionBonus": {
+    "total": 91.98,
+    "contributions": [
+     {
+      "source": "management",
+      "percent": 2
+     },
+     {
+      "source": "manager",
+      "percent": 10
+     },
+     {
+      "source": "coreRegion",
+      "percent": 5
+     }
+    ]
+   },
+   "trainingsPerDay": 3,
+   "companyDisabled": false
+  },
+  {
+   "_id": "e7196c2346524044f6b37fb3",
+   "owner": "64ca01a4ff5415a4cd2b0786",
+   "company": "a90871d54560bba33dc0d3b7",
+   "name": "Example Name",
+   "gender": "male",
+   "age": 46,
+   "base": {
+    "production": 10,
+    "luck": 9,
+    "responsibility": 5
+   },
+   "trained": {
+    "production": 6,
+    "luck": 6,
+    "responsibility": 2
+   },
+   "traits": [
+    {
+     "code": "wornOut"
+    },
+    {
+     "code": "claustrophobe"
+    },
+    {
+     "code": "trainer"
+    }
+   ],
+   "potential": 15,
+   "potentialMax": 15,
+   "wage": 0.166196,
+   "wageExpectation": 0.711,
+   "nationality": "a345c5ad55b6f7a38f57c38c",
+   "lastAgedDay": "2026-12-05",
+   "retireInDays": 19,
+   "createdAt": "2026-11-12T10:18:19.397Z",
+   "updatedAt": "2026-12-05T00:03:57.810Z",
+   "__v": 0,
+   "lastSpecializedDay": "2026-12-05",
+   "specializations": {
+    "steak": 24
+   },
+   "lastTrainedAt": "2026-11-26T03:14:11.989Z",
+   "trainingsToday": 1,
+   "trainingHistory": [
+    {
+     "card": "negotiation",
+     "rarity": "common",
+     "delta": 0.05,
+     "outcome": {
+      "wageExpectation": 0.911
+     },
+     "pickedAt": "2026-11-12T14:06:28.321Z"
+    },
+    {
+     "card": "secondWind",
+     "rarity": "epic",
+     "delta": 3,
+     "outcome": {
+      "potentialMax": 10
+     },
+     "pickedAt": "2026-11-13T02:54:18.562Z"
+    },
+    {
+     "card": "negotiation",
+     "rarity": "rare",
+     "delta": 0.2,
+     "outcome": {
+      "wageExpectation": 0.711
+     },
+     "pickedAt": "2026-11-14T02:51:17.473Z"
+    }
+   ],
+   "wageNegotiated": 0.25,
+   "careBoosts": [
+    "2026-12-02T04:59:45.510Z"
+   ],
+   "eventModifiers": [
+    {
+     "code": "karaoke",
+     "kind": "happiness",
+     "delta": -5,
+     "until": "2026-12-04T04:00:04.839Z"
+    }
+   ],
+   "lastEventAt": "2026-11-24T13:45:45.161Z",
+   "tool": "878d66aac6e7a10603aec149",
+   "estimate": {
+    "production": 4.35,
+    "wage": 0.166196,
+    "itemCode": "steak"
+   },
+   "breakdown": {
+    "production": {
+     "base": 4,
+     "trained": 6,
+     "contributions": [
+      {
+       "code": "tool",
+       "delta": 15,
+       "percent": true
+      },
+      {
+       "code": "specialization",
+       "delta": 20,
+       "percent": true
+      }
+     ],
+     "total": 10
+    },
+    "luck": {
+     "base": 3,
+     "trained": 6,
+     "contributions": [],
+     "total": 9
+    },
+    "responsibility": {
+     "base": 3,
+     "trained": 2,
+     "contributions": [],
+     "total": 5
+    }
+   },
+   "happinessBreakdown": {
+    "base": 50,
+    "contributions": [
+     {
+      "reason": "responsibility",
+      "delta": 15
+     },
+     {
+      "reason": "incomeTax",
+      "delta": -2.02
+     },
+     {
+      "reason": "trait",
+      "delta": 9,
+      "code": "foreman"
+     }
+    ],
+    "mitigated": 0,
+    "value": 71.98,
+    "quitChance": 0
+   },
+   "toolStatus": {
+    "rolledPercent": 15,
+    "isUsable": true,
+    "isBroken": false,
+    "bonusPercent": 15
+   },
+   "toolItem": {
+    "_id": "878d66aac6e7a10603aec149",
+    "owner": "64ca01a4ff5415a4cd2b0786",
+    "code": "hammer3",
+    "skills": {
+     "production": 15
+    },
+    "state": 77.8,
+    "maxState": 100,
+    "createdAt": "2026-11-28T13:51:10.798Z",
+    "updatedAt": "2026-12-05T04:03:40.804Z",
+    "__v": 0,
+    "employee": "e7196c2346524044f6b37fb3"
+   },
+   "productionBonus": {
+    "total": 73.98,
+    "contributions": [
+     {
+      "source": "management",
+      "percent": 2
+     },
+     {
+      "source": "manager",
+      "percent": 10
+     },
+     {
+      "source": "coreRegion",
+      "percent": 5
+     }
+    ]
+   },
+   "trainingsPerDay": 1,
+   "companyDisabled": false
+  }
+ ]
+}

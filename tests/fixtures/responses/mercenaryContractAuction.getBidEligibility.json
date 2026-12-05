@@ -1,0 +1,8 @@
+{
+ "procedure": "mercenaryContractAuction.getBidEligibility",
+ "input": {
+  "muId": "6b1390a9439b258d0eabeb39",
+  "auctionIds": []
+ },
+ "response": {}
+}

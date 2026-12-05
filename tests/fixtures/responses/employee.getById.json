@@ -1,0 +1,214 @@
+{
+ "procedure": "employee.getById",
+ "input": {
+  "employeeId": "6adf6c1ba94f21983414f483"
+ },
+ "response": {
+  "_id": "6adf6c1ba94f21983414f483",
+  "owner": "69635b3837d9d2bf6f331b22",
+  "company": "696fd77058b9cb99aa106eaa",
+  "name": "Nathaniel Hirthe",
+  "gender": "male",
+  "age": 72,
+  "base": {
+   "production": 11,
+   "luck": 3,
+   "responsibility": 4
+  },
+  "trained": {
+   "production": 7,
+   "luck": 2,
+   "responsibility": 2
+  },
+  "traits": [
+   {
+    "code": "diamondInTheRough",
+    "arg": "luck"
+   },
+   {
+    "code": "cosmopolitan"
+   }
+  ],
+  "potential": 12,
+  "potentialMax": 12,
+  "wage": 0.196444,
+  "wageExpectation": 0.764,
+  "nationality": "6873d0ea1758b40e712b5f34",
+  "createdAt": "2026-10-26T15:04:59.873Z",
+  "updatedAt": "2026-12-05T00:03:32.572Z",
+  "__v": 0,
+  "lastTrainedAt": "2026-11-06T03:21:14.999Z",
+  "trainingsToday": 1,
+  "trainingHistory": [
+   {
+    "card": "drill",
+    "rarity": "common",
+    "stat": "production",
+    "delta": 1,
+    "outcome": {
+     "stat": "production",
+     "statGain": 1
+    },
+    "pickedAt": "2026-10-26T15:05:29.163Z"
+   },
+   {
+    "card": "drill",
+    "rarity": "common",
+    "stat": "responsibility",
+    "delta": 1,
+    "outcome": {
+     "stat": "responsibility",
+     "statGain": 1
+    },
+    "pickedAt": "2026-10-27T03:39:49.908Z"
+   },
+   {
+    "card": "drill",
+    "rarity": "common",
+    "stat": "luck",
+    "delta": 1,
+    "outcome": {
+     "stat": "luck",
+     "statGain": 1
+    },
+    "pickedAt": "2026-10-28T03:14:54.071Z"
+   }
+  ],
+  "lastSpecializedDay": "2026-12-05",
+  "specializations": {
+   "cookedFish": 41
+  },
+  "charmLuck": {
+   "amount": 3,
+   "until": "2026-11-26T01:00:00.000Z"
+  },
+  "retireInDays": 3,
+  "lastAgedDay": "2026-12-05",
+  "eventModifiers": [
+   {
+    "code": "retirement",
+    "kind": "happiness",
+    "delta": 10,
+    "until": "2026-12-05T02:42:50.634Z"
+   },
+   {
+    "code": "kittens",
+    "kind": "happiness",
+    "delta": 5,
+    "until": "2026-12-16T05:35:09.116Z"
+   }
+  ],
+  "lastEventAt": "2026-11-28T02:42:50.634Z",
+  "wageNegotiated": 0.1,
+  "careBoosts": [
+   "2026-12-03T05:48:55.618Z",
+   "2026-12-04T06:48:58.174Z"
+  ],
+  "tool": "6b0502ec437177e215b2012c",
+  "estimate": {
+   "production": 5.57,
+   "wage": 0.196444,
+   "itemCode": "cookedFish"
+  },
+  "breakdown": {
+   "production": {
+    "base": 4,
+    "trained": 7,
+    "contributions": [
+     {
+      "code": "cosmopolitan",
+      "delta": 2
+     },
+     {
+      "code": "tool",
+      "delta": 14,
+      "percent": true
+     },
+     {
+      "code": "specialization",
+      "delta": 20,
+      "percent": true
+     }
+    ],
+    "total": 13
+   },
+   "luck": {
+    "base": 1,
+    "trained": 2,
+    "contributions": [
+     {
+      "code": "diamondInTheRough",
+      "delta": 3
+     }
+    ],
+    "total": 6
+   },
+   "responsibility": {
+    "base": 2,
+    "trained": 2,
+    "contributions": [],
+    "total": 4
+   }
+  },
+  "happinessBreakdown": {
+   "base": 50,
+   "contributions": [
+    {
+     "reason": "responsibility",
+     "delta": 12
+    },
+    {
+     "reason": "incomeTax",
+     "delta": -6.67
+    },
+    {
+     "reason": "managerCare",
+     "delta": 5,
+     "until": "2026-12-05T05:48:55.618Z"
+    }
+   ],
+   "mitigated": 0,
+   "value": 70.33,
+   "quitChance": 0
+  },
+  "toolStatus": {
+   "rolledPercent": 14,
+   "isUsable": true,
+   "isBroken": false,
+   "bonusPercent": 14
+  },
+  "toolItem": {
+   "_id": "6b0502ec437177e215b2012c",
+   "owner": "69635b3837d9d2bf6f331b22",
+   "code": "skillet3",
+   "skills": {
+    "production": 14
+   },
+   "state": 56,
+   "maxState": 100,
+   "createdAt": "2026-11-24T03:22:20.586Z",
+   "updatedAt": "2026-12-05T05:03:15.149Z",
+   "__v": 0,
+   "employee": "6adf6c1ba94f21983414f483"
+  },
+  "productionBonus": {
+   "total": 71.33,
+   "contributions": [
+    {
+     "source": "management",
+     "percent": 6
+    },
+    {
+     "source": "manager",
+     "percent": 6
+    },
+    {
+     "source": "coreRegion",
+     "percent": 5
+    }
+   ]
+  },
+  "trainingsPerDay": 1,
+  "companyDisabled": false
+ }
+}

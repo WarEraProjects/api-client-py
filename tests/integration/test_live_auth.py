@@ -17,7 +17,7 @@ import pytest
 import pytest_asyncio
 
 from warera import WareraClient, WareraForbiddenError
-from warera.models import Equipment, Transaction, Upgrade, Worker
+from warera.models import Equipment, Transaction, Upgrade
 
 EXAMPLE_USER_ID = "6999b242abdf5405edb36d57"
 
@@ -70,24 +70,6 @@ async def test_transactions_item_object_is_typed(client):
     item = with_item[0].item
     assert isinstance(item, Equipment)
     assert item.code is not None
-
-
-# ---------------------------------------------------------------------------
-# worker (auth-only)
-# ---------------------------------------------------------------------------
-
-
-async def test_get_workers_by_user(client):
-    workers = await client.worker.get_workers(user_id=EXAMPLE_USER_ID)
-    assert isinstance(workers, list)
-    if workers:
-        assert isinstance(workers[0], Worker)
-
-
-async def test_get_total_workers_count(client):
-    count = await client.worker.get_total_count(EXAMPLE_USER_ID)
-    assert isinstance(count, int)
-    assert count >= 0
 
 
 # ---------------------------------------------------------------------------

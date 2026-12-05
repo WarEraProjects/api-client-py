@@ -1,0 +1,183 @@
+{
+ "procedure": "map.getMapData",
+ "input": null,
+ "response": {
+  "map": {
+   "type": "Topology",
+   "arcs": [
+    [
+     [
+      94136,
+      78473
+     ],
+     [
+      -9,
+      24
+     ],
+     [
+      14,
+      70
+     ]
+    ],
+    [
+     [
+      94141,
+      78567
+     ],
+     [
+      16,
+      -15
+     ],
+     [
+      8,
+      -61
+     ]
+    ],
+    [
+     [
+      94165,
+      78399
+     ],
+     [
+      -30,
+      24
+     ]
+    ]
+   ],
+   "transform": {
+    "scale": [
+     0.002013146784322276,
+     0.001358660959811317
+    ],
+    "translate": [
+     -180.00500000000008,
+     -59.47123000463004
+    ]
+   },
+   "objects": {
+    "lands": {
+     "type": "GeometryCollection"
+    },
+    "regions": {
+     "type": "GeometryCollection"
+    },
+    "countries": {
+     "type": "GeometryCollection"
+    },
+    "regionsMeshes": {
+     "type": "GeometryCollection"
+    },
+    "countriesMesh": {
+     "type": "GeometryCollection"
+    },
+    "countriesNeutralMesh": {
+     "type": "GeometryCollection"
+    },
+    "countriesEnemiesMesh": {
+     "type": "GeometryCollection"
+    },
+    "countriesAlliesMesh": {
+     "type": "GeometryCollection"
+    },
+    "countriesWaterMesh": {
+     "type": "GeometryCollection"
+    },
+    "regionLabels": {
+     "type": "GeometryCollection"
+    },
+    "countryLabels": {
+     "type": "GeometryCollection"
+    }
+   }
+  },
+  "dynamicData": {
+   "attackLines": [
+    {},
+    {},
+    {}
+   ]
+  },
+  "innerCountriesTopo": {
+   "type": "Topology",
+   "objects": {
+    "innerCountries": {
+     "type": "GeometryCollection"
+    }
+   },
+   "arcs": [
+    [
+     [
+      5194,
+      7350
+     ],
+     [
+      3,
+      -5
+     ],
+     [
+      3,
+      -6
+     ]
+    ],
+    [
+     [
+      8361,
+      5638
+     ],
+     [
+      5,
+      -29
+     ],
+     [
+      2,
+      8
+     ]
+    ],
+    [
+     [
+      2979,
+      5366
+     ],
+     [
+      0,
+      -10
+     ],
+     [
+      1,
+      -9
+     ]
+    ]
+   ],
+   "bbox": [
+    -179.11555485022473,
+    -54.547134422541525,
+    179.17086455179492
+   ],
+   "transform": {
+    "scale": [
+     0.03583222516271824,
+     0.013782319767447962
+    ],
+    "translate": [
+     -179.11555485022473,
+     -54.547134422541525
+    ]
+   }
+  },
+  "overseasLinks": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature"
+    },
+    {
+     "type": "Feature"
+    },
+    {
+     "type": "Feature"
+    }
+   ]
+  },
+  "updatedAt": "2026-12-05T05:00:08.523Z"
+ }
+}

@@ -18,7 +18,7 @@ async def main():
 
 ## Features
 
-- **Full API coverage** — all endpoints across 32 resource namespaces.
+- **Full API coverage** — all endpoints across 50 resource namespaces, each covered by a contract test on a recorded live response.
 - **Fully Typed** — Pydantic v2 models for *every* request and response.
 - **Async-first** — built on `httpx.AsyncClient`; sync shim included.
 - **Cursor pagination** — transparent `auto_items=True` generator and `collect_all()` time-slicing engine.
@@ -117,7 +117,7 @@ async with WareraClient(api_key="YOUR_KEY") as client:
 
 ## All Resource Methods
 
-For a complete, detailed list of all 32 resource namespaces, their signatures, and the returned Pydantic models, please refer to the **[API Reference Documentation](https://wareraprojects.github.io/api-client-py/reference/)**.
+For a complete, detailed list of all 50 resource namespaces, their signatures, and the returned Pydantic models, please refer to the **[API Reference Documentation](https://wareraprojects.github.io/api-client-py/reference/)**.
 
 ---
 
@@ -136,9 +136,18 @@ print(page.has_more)     # bool
 async for battle in client.battle.get_many(is_active=True, auto_items=True):
     print(battle.id)
 
-# 3. Collect all pages into a flat list using the ultra-fast parallel time-slicing engine
+# 3. Collect all pages into a flat list using the parallel time-slicing engine
+#    (deprecated in favour of auto_items, kept for compatibility)
 all_battles = await client.battle.collect_all()
 ```
+
+With `auto_items=True` and no `limit`, the client asks for the largest page the server
+allows (100 for most lists, 50 for rankings, mercenary auctions, manager offers and
+constructions), so a full scan takes as few requests as possible. Pass `limit` to override.
+
+Some list endpoints cannot filter server-side. `mu.getManyPaginated` ignores `countryId`,
+so `client.mu.get_by_country(country_id)` pages through every unit (about 20 requests)
+and filters on the client.
 
 *(Note: The old `paginate()` wrapper and `auto_paginate=True` parameter have been fully removed in 0.2.0).*
 
@@ -338,10 +347,10 @@ warera/
 ├── exceptions.py        # error hierarchy
 ├── _enums.py            # all StrEnum classes from schema
 ├── _http.py             # httpx session, GET/POST, rate-limit headers, retry
-├── _pagination.py       # paginate(), collect_all()
+├── _pagination.py       # auto_paginate_items(), parallel_collect_all(), cursors
 ├── _batch.py            # BatchSession, BatchItem, fetch_many_by_ids
-├── models/              # Pydantic response models (31 files)
-└── resources/           # Resource classes (32 files)
+├── models/              # Pydantic response models (51 files)
+└── resources/           # Resource classes (50 files)
 ```
 
 ---
@@ -353,16 +362,24 @@ git clone https://github.com/wareraprojects/api-client-py
 cd api-client-py
 pip install -e ".[dev]"
 
-# Unit tests (no API key needed)
-pytest tests/unit/ -v
+# Offline tests: unit, contract (recorded live responses) and property tests
+pytest tests/unit tests/contract tests/property
 
-# Integration tests (live API)
-WARERA_API_KEY=your_key pytest tests/integration/ -v
+# Authenticated integration tests (skipped without a key)
+WARERA_API_KEY=your_key pytest tests/integration/
 
-# Lint + type check
-ruff check warera/
-mypy warera/
+# Drift check: run every contract test against the live API instead of fixtures
+WARERA_LIVE=1 WARERA_API_KEY=your_key pytest tests/contract
+
+# Lint, format, type check
+ruff check . && ruff format --check . && mypy .
 ```
+
+Contract tests live in `tests/contract/` and use the fixtures in
+`tests/fixtures/responses/<procedure>.json` (`{"procedure", "input", "response"}`, captured
+from the live API). Each test checks that the method calls the recorded procedure with the
+recorded input and that parsing loses no field. When you add an endpoint, add its fixture
+and a test: `tests/unit/test_invariants.py` fails for any procedure without one.
 
 ---
 

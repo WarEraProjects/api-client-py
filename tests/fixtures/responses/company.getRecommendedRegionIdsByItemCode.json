@@ -1,0 +1,7 @@
+{
+ "procedure": "company.getRecommendedRegionIdsByItemCode",
+ "input": {
+  "itemCode": "bread"
+ },
+ "response": []
+}

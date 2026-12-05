@@ -20,7 +20,7 @@ class TransactionResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         user_id: str | None = None,
         mu_id: str | None = None,
@@ -37,7 +37,7 @@ class TransactionResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         user_id: str | None = None,
         mu_id: str | None = None,
@@ -53,7 +53,7 @@ class TransactionResource(BaseResource):
     async def get_paginated(
         self,
         *,
-        limit: int = 10,
+        limit: int | None = None,
         cursor: str | None = None,
         user_id: str | None = None,
         mu_id: str | None = None,
@@ -72,14 +72,12 @@ class TransactionResource(BaseResource):
         valid per the API schema. When a list is passed it is serialised as-is.
         """
         if auto_items:
-            from .._pagination import auto_paginate_items
-
-            return auto_paginate_items(
+            return self._auto_items(
                 self.get_paginated,
                 max_pages=max_pages,
-                cursor=cursor,
                 cursor_end=cursor_end,
                 limit=limit,
+                cursor=cursor,
                 user_id=user_id,
                 mu_id=mu_id,
                 country_id=country_id,
@@ -105,7 +103,7 @@ class TransactionResource(BaseResource):
         self,
         *,
         oldest_date: datetime | str,
-        limit: int = 100,
+        limit: int | None = None,
         user_id: str | None = None,
         mu_id: str | None = None,
         country_id: str | None = None,

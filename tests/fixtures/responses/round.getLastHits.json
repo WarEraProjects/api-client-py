@@ -1,0 +1,313 @@
+{
+ "procedure": "round.getLastHits",
+ "input": {
+  "roundId": "6b138936c239dd13d1888e43"
+ },
+ "response": {
+  "attacker": [
+   {
+    "_id": "6b139ab199f9c5983f68f0ce",
+    "user": "6a67dbf0cf7761f554a36a1b",
+    "damages": 366,
+    "mu": "6b11b10552cf46783876394d",
+    "isCriticalHit": false,
+    "isMissed": false,
+    "hitAt": "2026-12-05T05:01:37.466Z",
+    "weapon": {
+     "_id": "6b0ff699f5a862659e8b21e1",
+     "code": "knife",
+     "skills": {
+      "attack": 40,
+      "criticalChance": 5
+     },
+     "state": 35,
+     "maxState": 100,
+     "quantity": 1,
+     "lastAcquisitionAt": "2026-10-08T13:37:32.649Z"
+    },
+    "equipments": [
+     {
+      "_id": "6b1120d8750d493b41c1dbde",
+      "type": "equipment",
+      "code": "chest3",
+      "skills": {
+       "armor": 15
+      },
+      "state": 14,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-12-03T07:57:12.110Z"
+     },
+     {
+      "_id": "6b10e06fc0418554220f1fd2",
+      "type": "equipment",
+      "code": "gloves3",
+      "skills": {
+       "precision": 15
+      },
+      "state": 35,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-12-02T21:49:01.427Z"
+     }
+    ],
+    "ammo": null
+   },
+   {
+    "_id": "6b139a8da8c6cf8e2e2d6d9d",
+    "user": "698b53c7e22e2bf705856614",
+    "damages": 371,
+    "mu": "69945252005159af0c9c520a",
+    "isCriticalHit": false,
+    "isMissed": false,
+    "hitAt": "2026-12-05T05:01:01.443Z",
+    "weapon": {
+     "_id": "6b074c95690c6485143f6061",
+     "code": "rifle",
+     "skills": {
+      "attack": 86,
+      "criticalChance": 11
+     },
+     "state": 12,
+     "maxState": 100,
+     "quantity": 1,
+     "lastAcquisitionAt": "2026-11-25T13:41:09.933Z"
+    },
+    "equipments": [
+     {
+      "_id": "6b0f6bb495f293d7510e31ec",
+      "type": "equipment",
+      "code": "helmet2",
+      "skills": {
+       "criticalDamages": 29
+      },
+      "state": 53,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-12-02T00:52:03.322Z"
+     },
+     {
+      "_id": "6b0f39a1f2592f0b1c9da76e",
+      "type": "equipment",
+      "code": "chest2",
+      "skills": {
+       "armor": 10
+      },
+      "state": 53,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-12-01T21:18:25.437Z"
+     },
+     {
+      "_id": "6b106dbf32a9d0356595a66d",
+      "type": "equipment",
+      "code": "pants2",
+      "skills": {
+       "armor": 10
+      },
+      "state": 53,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-12-02T19:13:02.879Z"
+     }
+    ],
+    "ammo": "lightAmmo"
+   },
+   {
+    "_id": "6b139a3ee57518645e811514",
+    "user": "69dc127534ebbbe8f9d6f3c9",
+    "damages": 963,
+    "mu": "69baa442643e58798d240be6",
+    "isCriticalHit": true,
+    "isMissed": false,
+    "hitAt": "2026-12-05T04:59:42.671Z",
+    "weapon": {
+     "_id": "6b1289ce9f162654b017218b",
+     "code": "knife",
+     "skills": {
+      "attack": 39,
+      "criticalChance": 2
+     },
+     "state": 61,
+     "maxState": 100,
+     "quantity": 1,
+     "lastAcquisitionAt": "2026-11-26T06:01:31.391Z"
+    },
+    "equipments": [
+     {
+      "_id": "6afcd6aba7f085d5e421003e",
+      "type": "equipment",
+      "code": "chest1",
+      "skills": {
+       "armor": 5
+      },
+      "state": 44,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-11-14T18:27:00.114Z"
+     },
+     {
+      "_id": "6afcd6b91468f699d31b4e53",
+      "type": "equipment",
+      "code": "pants1",
+      "skills": {
+       "armor": 5
+      },
+      "state": 44,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-11-17T11:22:13.350Z"
+     },
+     {
+      "_id": "6afcd6c21468f699d31b6035",
+      "type": "equipment",
+      "code": "boots1",
+      "skills": {
+       "dodge": 5
+      },
+      "state": 44,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-11-16T19:15:01.103Z"
+     }
+    ],
+    "ammo": null
+   }
+  ],
+  "defender": [
+   {
+    "_id": "6b139b067f4e4ac76b3ecd7b",
+    "user": "6a0a66e86c1d46f69128f856",
+    "damages": 2581,
+    "mu": "69977ebd82b1982b60e9139a",
+    "isCriticalHit": true,
+    "isMissed": false,
+    "hitAt": "2026-12-05T05:03:02.176Z",
+    "weapon": {
+     "_id": "6b0d4b3e558ac16246be1f04",
+     "code": "rifle",
+     "skills": {
+      "attack": 84,
+      "criticalChance": 11
+     },
+     "state": 91,
+     "maxState": 100,
+     "quantity": 1,
+     "lastAcquisitionAt": "2026-11-30T07:03:19.683Z"
+    },
+    "equipments": [
+     {
+      "_id": "6b0bd5e35d6c535ac292bdaf",
+      "type": "equipment",
+      "code": "helmet3",
+      "skills": {
+       "criticalDamages": 47
+      },
+      "state": 61,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-11-29T07:36:03.116Z"
+     },
+     {
+      "_id": "6b0fccb7186dd53be432fc82",
+      "type": "equipment",
+      "code": "chest4",
+      "skills": {
+       "armor": 27
+      },
+      "state": 33,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-12-02T07:45:59.902Z"
+     },
+     {
+      "_id": "6b0fccb6505feb49e5a7eca1",
+      "type": "equipment",
+      "code": "pants4",
+      "skills": {
+       "armor": 21
+      },
+      "state": 38,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-12-02T07:45:58.819Z"
+     }
+    ],
+    "ammo": "lightAmmo",
+    "muType": "stateArmy"
+   },
+   {
+    "_id": "6b139aca57bc80c8feeb584d",
+    "user": "69b385ff4922375a1b98dbd0",
+    "damages": 170,
+    "mu": "69ced3d6c23c7a8448383f28",
+    "isCriticalHit": false,
+    "isMissed": false,
+    "hitAt": "2026-12-05T05:02:02.500Z",
+    "weapon": null,
+    "equipments": [],
+    "ammo": null
+   },
+   {
+    "_id": "6b139953e1ac8b98033fb609",
+    "user": "6b0ef2d036aac0595b40015e",
+    "damages": 165,
+    "mu": "6aa88ecc310b0dd9b55185ea",
+    "isCriticalHit": false,
+    "isMissed": false,
+    "hitAt": "2026-12-05T04:55:47.203Z",
+    "weapon": {
+     "_id": "6b12ae21b138c00a62dff57c",
+     "code": "knife",
+     "skills": {
+      "attack": 32,
+      "criticalChance": 5
+     },
+     "state": 85,
+     "maxState": 100,
+     "quantity": 1,
+     "lastAcquisitionAt": "2026-12-04T12:12:17.794Z"
+    },
+    "equipments": [
+     {
+      "_id": "6b12ae2474d707941cfe296a",
+      "type": "equipment",
+      "code": "helmet2",
+      "skills": {
+       "criticalDamages": 28
+      },
+      "state": 90,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-12-04T12:12:20.453Z"
+     },
+     {
+      "_id": "6b0efe5c04dc2034c01cf4fb",
+      "type": "equipment",
+      "code": "chest2",
+      "skills": {
+       "armor": 9
+      },
+      "state": 60,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-12-01T17:05:32.231Z"
+     },
+     {
+      "_id": "6b12ae2b4fd544f6a539ded2",
+      "type": "equipment",
+      "code": "pants1",
+      "skills": {
+       "armor": 3
+      },
+      "state": 92,
+      "maxState": 100,
+      "quantity": 1,
+      "lastAcquisitionAt": "2026-12-04T12:12:27.636Z"
+     }
+    ],
+    "ammo": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,1262 @@
+{
+ "procedure": "gameStat.getMilestoneStats",
+ "input": null,
+ "response": {
+  "helpMuMembers": {
+   "1": {
+    "count": 14540,
+    "percent": 48.98
+   },
+   "2": {
+    "count": 14245,
+    "percent": 47.99
+   },
+   "3": {
+    "count": 13855,
+    "percent": 46.67
+   },
+   "4": {
+    "count": 13463,
+    "percent": 45.35
+   },
+   "5": {
+    "count": 12903,
+    "percent": 43.47
+   },
+   "6": {
+    "count": 12272,
+    "percent": 41.34
+   },
+   "7": {
+    "count": 11507,
+    "percent": 38.76
+   },
+   "8": {
+    "count": 10769,
+    "percent": 36.28
+   },
+   "9": {
+    "count": 10046,
+    "percent": 33.84
+   },
+   "10": {
+    "count": 9315,
+    "percent": 31.38
+   },
+   "11": {
+    "count": 8204,
+    "percent": 27.64
+   },
+   "12": {
+    "count": 6205,
+    "percent": 20.9
+   },
+   "13": {
+    "count": 2873,
+    "percent": 9.68
+   },
+   "14": {
+    "count": 357,
+    "percent": 1.2
+   },
+   "15": {
+    "count": 17,
+    "percent": 0.06
+   }
+  },
+  "hit": {
+   "1": {
+    "count": 16827,
+    "percent": 56.69
+   },
+   "2": {
+    "count": 15944,
+    "percent": 53.71
+   },
+   "3": {
+    "count": 15091,
+    "percent": 50.84
+   },
+   "4": {
+    "count": 14187,
+    "percent": 47.79
+   },
+   "5": {
+    "count": 12988,
+    "percent": 43.75
+   },
+   "6": {
+    "count": 11869,
+    "percent": 39.98
+   },
+   "7": {
+    "count": 10685,
+    "percent": 35.99
+   },
+   "8": {
+    "count": 10030,
+    "percent": 33.79
+   },
+   "9": {
+    "count": 9405,
+    "percent": 31.68
+   },
+   "10": {
+    "count": 8439,
+    "percent": 28.43
+   },
+   "11": {
+    "count": 7142,
+    "percent": 24.06
+   },
+   "12": {
+    "count": 5254,
+    "percent": 17.7
+   },
+   "13": {
+    "count": 3135,
+    "percent": 10.56
+   },
+   "14": {
+    "count": 989,
+    "percent": 3.33
+   },
+   "15": {
+    "count": 101,
+    "percent": 0.34
+   }
+  },
+  "reachXp": {
+   "1": {
+    "count": 22984,
+    "percent": 77.43
+   },
+   "2": {
+    "count": 22339,
+    "percent": 75.25
+   },
+   "3": {
+    "count": 21418,
+    "percent": 72.15
+   },
+   "4": {
+    "count": 20053,
+    "percent": 67.55
+   },
+   "5": {
+    "count": 18519,
+    "percent": 62.39
+   },
+   "6": {
+    "count": 17530,
+    "percent": 59.05
+   },
+   "7": {
+    "count": 16258,
+    "percent": 54.77
+   },
+   "8": {
+    "count": 15262,
+    "percent": 51.41
+   },
+   "9": {
+    "count": 14067,
+    "percent": 47.39
+   },
+   "10": {
+    "count": 11884,
+    "percent": 40.03
+   },
+   "11": {
+    "count": 10504,
+    "percent": 35.38
+   },
+   "12": {
+    "count": 9658,
+    "percent": 32.53
+   },
+   "13": {
+    "count": 8070,
+    "percent": 27.19
+   },
+   "14": {
+    "count": 3828,
+    "percent": 12.9
+   },
+   "15": {
+    "count": 749,
+    "percent": 2.52
+   }
+  },
+  "craft": {
+   "1": {
+    "count": 14822,
+    "percent": 49.93
+   },
+   "2": {
+    "count": 14011,
+    "percent": 47.2
+   },
+   "3": {
+    "count": 13259,
+    "percent": 44.67
+   },
+   "4": {
+    "count": 12570,
+    "percent": 42.34
+   },
+   "5": {
+    "count": 11753,
+    "percent": 39.59
+   },
+   "6": {
+    "count": 11003,
+    "percent": 37.07
+   },
+   "7": {
+    "count": 10150,
+    "percent": 34.19
+   },
+   "8": {
+    "count": 9283,
+    "percent": 31.27
+   },
+   "9": {
+    "count": 8153,
+    "percent": 27.47
+   },
+   "10": {
+    "count": 6352,
+    "percent": 21.4
+   },
+   "11": {
+    "count": 4240,
+    "percent": 14.28
+   },
+   "12": {
+    "count": 2291,
+    "percent": 7.72
+   },
+   "13": {
+    "count": 1032,
+    "percent": 3.48
+   },
+   "14": {
+    "count": 367,
+    "percent": 1.24
+   },
+   "15": {
+    "count": 186,
+    "percent": 0.63
+   },
+   "16": {
+    "count": 111,
+    "percent": 0.37
+   },
+   "17": {
+    "count": 69,
+    "percent": 0.23
+   },
+   "18": {
+    "count": 34,
+    "percent": 0.11
+   },
+   "19": {
+    "count": 17,
+    "percent": 0.06
+   },
+   "20": {
+    "count": 6,
+    "percent": 0.02
+   }
+  },
+  "resolveEmployeeEvent": {
+   "1": {
+    "count": 15782,
+    "percent": 53.16
+   },
+   "2": {
+    "count": 14749,
+    "percent": 49.69
+   },
+   "3": {
+    "count": 14058,
+    "percent": 47.36
+   },
+   "4": {
+    "count": 13571,
+    "percent": 45.72
+   },
+   "5": {
+    "count": 12684,
+    "percent": 42.73
+   },
+   "6": {
+    "count": 12064,
+    "percent": 40.64
+   },
+   "7": {
+    "count": 10761,
+    "percent": 36.25
+   },
+   "8": {
+    "count": 9422,
+    "percent": 31.74
+   },
+   "9": {
+    "count": 8196,
+    "percent": 27.61
+   },
+   "10": {
+    "count": 6463,
+    "percent": 21.77
+   },
+   "11": {
+    "count": 517,
+    "percent": 1.74
+   }
+  },
+  "dealDamages": {
+   "1": {
+    "count": 13338,
+    "percent": 44.93
+   },
+   "2": {
+    "count": 12381,
+    "percent": 41.71
+   },
+   "3": {
+    "count": 11478,
+    "percent": 38.67
+   },
+   "4": {
+    "count": 10662,
+    "percent": 35.92
+   },
+   "5": {
+    "count": 9990,
+    "percent": 33.65
+   },
+   "6": {
+    "count": 9509,
+    "percent": 32.03
+   },
+   "7": {
+    "count": 9076,
+    "percent": 30.57
+   },
+   "8": {
+    "count": 8630,
+    "percent": 29.07
+   },
+   "9": {
+    "count": 8192,
+    "percent": 27.6
+   },
+   "10": {
+    "count": 7505,
+    "percent": 25.28
+   },
+   "11": {
+    "count": 6762,
+    "percent": 22.78
+   },
+   "12": {
+    "count": 5752,
+    "percent": 19.38
+   },
+   "13": {
+    "count": 4565,
+    "percent": 15.38
+   },
+   "14": {
+    "count": 3026,
+    "percent": 10.19
+   },
+   "15": {
+    "count": 1551,
+    "percent": 5.22
+   },
+   "16": {
+    "count": 434,
+    "percent": 1.46
+   },
+   "17": {
+    "count": 84,
+    "percent": 0.28
+   },
+   "18": {
+    "count": 9,
+    "percent": 0.03
+   }
+  },
+  "regionsCrossed": {
+   "1": {
+    "count": 12211,
+    "percent": 41.14
+   },
+   "2": {
+    "count": 12063,
+    "percent": 40.64
+   },
+   "3": {
+    "count": 11881,
+    "percent": 40.02
+   },
+   "4": {
+    "count": 11682,
+    "percent": 39.35
+   },
+   "5": {
+    "count": 11447,
+    "percent": 38.56
+   },
+   "6": {
+    "count": 11206,
+    "percent": 37.75
+   },
+   "7": {
+    "count": 10768,
+    "percent": 36.27
+   },
+   "8": {
+    "count": 10364,
+    "percent": 34.91
+   },
+   "9": {
+    "count": 10001,
+    "percent": 33.69
+   },
+   "10": {
+    "count": 9371,
+    "percent": 31.57
+   },
+   "11": {
+    "count": 8214,
+    "percent": 27.67
+   },
+   "12": {
+    "count": 6633,
+    "percent": 22.34
+   },
+   "13": {
+    "count": 5030,
+    "percent": 16.94
+   },
+   "14": {
+    "count": 2332,
+    "percent": 7.86
+   },
+   "15": {
+    "count": 210,
+    "percent": 0.71
+   },
+   "16": {
+    "count": 41,
+    "percent": 0.14
+   },
+   "17": {
+    "count": 10,
+    "percent": 0.03
+   },
+   "18": {
+    "count": 5,
+    "percent": 0.02
+   },
+   "19": {
+    "count": 3,
+    "percent": 0.01
+   },
+   "20": {
+    "count": 1,
+    "percent": 0
+   }
+  },
+  "donate": {
+   "1": {
+    "count": 16061,
+    "percent": 54.1
+   },
+   "2": {
+    "count": 16015,
+    "percent": 53.95
+   },
+   "3": {
+    "count": 15963,
+    "percent": 53.77
+   },
+   "4": {
+    "count": 15320,
+    "percent": 51.61
+   },
+   "5": {
+    "count": 14989,
+    "percent": 50.49
+   },
+   "6": {
+    "count": 14583,
+    "percent": 49.13
+   },
+   "7": {
+    "count": 14087,
+    "percent": 47.45
+   },
+   "8": {
+    "count": 13510,
+    "percent": 45.51
+   },
+   "9": {
+    "count": 12871,
+    "percent": 43.36
+   },
+   "10": {
+    "count": 12111,
+    "percent": 40.8
+   },
+   "11": {
+    "count": 11292,
+    "percent": 38.04
+   },
+   "12": {
+    "count": 10367,
+    "percent": 34.92
+   },
+   "13": {
+    "count": 9223,
+    "percent": 31.07
+   },
+   "14": {
+    "count": 7805,
+    "percent": 26.29
+   },
+   "15": {
+    "count": 6265,
+    "percent": 21.1
+   },
+   "16": {
+    "count": 4334,
+    "percent": 14.6
+   },
+   "17": {
+    "count": 2740,
+    "percent": 9.23
+   },
+   "18": {
+    "count": 1571,
+    "percent": 5.29
+   },
+   "19": {
+    "count": 815,
+    "percent": 2.75
+   },
+   "20": {
+    "count": 384,
+    "percent": 1.29
+   }
+  },
+  "eat": {
+   "1": {
+    "count": 17092,
+    "percent": 57.58
+   },
+   "2": {
+    "count": 15970,
+    "percent": 53.8
+   },
+   "3": {
+    "count": 14866,
+    "percent": 50.08
+   },
+   "4": {
+    "count": 13739,
+    "percent": 46.28
+   },
+   "5": {
+    "count": 12543,
+    "percent": 42.25
+   },
+   "6": {
+    "count": 11420,
+    "percent": 38.47
+   },
+   "7": {
+    "count": 9789,
+    "percent": 32.98
+   },
+   "8": {
+    "count": 8290,
+    "percent": 27.93
+   },
+   "9": {
+    "count": 6557,
+    "percent": 22.09
+   },
+   "10": {
+    "count": 4061,
+    "percent": 13.68
+   },
+   "11": {
+    "count": 1314,
+    "percent": 4.43
+   },
+   "12": {
+    "count": 45,
+    "percent": 0.15
+   }
+  },
+  "findToolboxes": {
+   "1": {
+    "count": 12507,
+    "percent": 42.13
+   },
+   "2": {
+    "count": 11466,
+    "percent": 38.63
+   },
+   "3": {
+    "count": 10149,
+    "percent": 34.19
+   },
+   "4": {
+    "count": 9070,
+    "percent": 30.55
+   },
+   "5": {
+    "count": 8080,
+    "percent": 27.22
+   },
+   "6": {
+    "count": 6719,
+    "percent": 22.63
+   },
+   "7": {
+    "count": 4267,
+    "percent": 14.37
+   },
+   "8": {
+    "count": 1401,
+    "percent": 4.72
+   },
+   "9": {
+    "count": 178,
+    "percent": 0.6
+   },
+   "10": {
+    "count": 7,
+    "percent": 0.02
+   },
+   "11": {
+    "count": 1,
+    "percent": 0
+   }
+  },
+  "openCases": {
+   "1": {
+    "count": 17332,
+    "percent": 58.39
+   },
+   "2": {
+    "count": 16189,
+    "percent": 54.54
+   },
+   "3": {
+    "count": 15101,
+    "percent": 50.87
+   },
+   "4": {
+    "count": 13768,
+    "percent": 46.38
+   },
+   "5": {
+    "count": 12101,
+    "percent": 40.76
+   },
+   "6": {
+    "count": 10665,
+    "percent": 35.93
+   },
+   "7": {
+    "count": 9497,
+    "percent": 31.99
+   },
+   "8": {
+    "count": 8094,
+    "percent": 27.27
+   },
+   "9": {
+    "count": 6312,
+    "percent": 21.26
+   },
+   "10": {
+    "count": 4720,
+    "percent": 15.9
+   },
+   "11": {
+    "count": 3182,
+    "percent": 10.72
+   },
+   "12": {
+    "count": 1739,
+    "percent": 5.86
+   },
+   "13": {
+    "count": 853,
+    "percent": 2.87
+   },
+   "14": {
+    "count": 444,
+    "percent": 1.5
+   },
+   "15": {
+    "count": 276,
+    "percent": 0.93
+   },
+   "16": {
+    "count": 164,
+    "percent": 0.55
+   },
+   "17": {
+    "count": 90,
+    "percent": 0.3
+   },
+   "18": {
+    "count": 52,
+    "percent": 0.18
+   },
+   "19": {
+    "count": 30,
+    "percent": 0.1
+   },
+   "20": {
+    "count": 16,
+    "percent": 0.05
+   }
+  },
+  "dismantle": {
+   "1": {
+    "count": 15039,
+    "percent": 50.66
+   },
+   "2": {
+    "count": 14320,
+    "percent": 48.24
+   },
+   "3": {
+    "count": 13569,
+    "percent": 45.71
+   },
+   "4": {
+    "count": 12617,
+    "percent": 42.5
+   },
+   "5": {
+    "count": 11596,
+    "percent": 39.06
+   },
+   "6": {
+    "count": 10511,
+    "percent": 35.41
+   },
+   "7": {
+    "count": 9459,
+    "percent": 31.86
+   },
+   "8": {
+    "count": 8359,
+    "percent": 28.16
+   },
+   "9": {
+    "count": 7031,
+    "percent": 23.69
+   },
+   "10": {
+    "count": 5335,
+    "percent": 17.97
+   },
+   "11": {
+    "count": 3701,
+    "percent": 12.47
+   },
+   "12": {
+    "count": 2273,
+    "percent": 7.66
+   },
+   "13": {
+    "count": 1202,
+    "percent": 4.05
+   },
+   "14": {
+    "count": 582,
+    "percent": 1.96
+   },
+   "15": {
+    "count": 342,
+    "percent": 1.15
+   },
+   "16": {
+    "count": 197,
+    "percent": 0.66
+   },
+   "17": {
+    "count": 111,
+    "percent": 0.37
+   },
+   "18": {
+    "count": 59,
+    "percent": 0.2
+   },
+   "19": {
+    "count": 33,
+    "percent": 0.11
+   },
+   "20": {
+    "count": 19,
+    "percent": 0.06
+   }
+  },
+  "trainEmployee": {
+   "1": {
+    "count": 13449,
+    "percent": 45.31
+   },
+   "2": {
+    "count": 12749,
+    "percent": 42.95
+   },
+   "3": {
+    "count": 12124,
+    "percent": 40.84
+   },
+   "4": {
+    "count": 11347,
+    "percent": 38.22
+   },
+   "5": {
+    "count": 10423,
+    "percent": 35.11
+   },
+   "6": {
+    "count": 9210,
+    "percent": 31.03
+   },
+   "7": {
+    "count": 7995,
+    "percent": 26.93
+   },
+   "8": {
+    "count": 6119,
+    "percent": 20.61
+   },
+   "9": {
+    "count": 3219,
+    "percent": 10.84
+   },
+   "10": {
+    "count": 519,
+    "percent": 1.75
+   },
+   "11": {
+    "count": 19,
+    "percent": 0.06
+   },
+   "12": {
+    "count": 1,
+    "percent": 0
+   }
+  },
+  "participateInBattle": {
+   "1": {
+    "count": 20598,
+    "percent": 69.39
+   },
+   "2": {
+    "count": 19125,
+    "percent": 64.43
+   },
+   "3": {
+    "count": 17792,
+    "percent": 59.94
+   },
+   "4": {
+    "count": 16740,
+    "percent": 56.39
+   },
+   "5": {
+    "count": 15646,
+    "percent": 52.71
+   },
+   "6": {
+    "count": 14479,
+    "percent": 48.78
+   },
+   "7": {
+    "count": 13206,
+    "percent": 44.49
+   },
+   "8": {
+    "count": 12002,
+    "percent": 40.43
+   },
+   "9": {
+    "count": 10977,
+    "percent": 36.98
+   },
+   "10": {
+    "count": 10092,
+    "percent": 34
+   },
+   "11": {
+    "count": 9225,
+    "percent": 31.08
+   },
+   "12": {
+    "count": 7986,
+    "percent": 26.9
+   },
+   "13": {
+    "count": 5552,
+    "percent": 18.7
+   },
+   "14": {
+    "count": 2075,
+    "percent": 6.99
+   },
+   "15": {
+    "count": 593,
+    "percent": 2
+   },
+   "16": {
+    "count": 104,
+    "percent": 0.35
+   },
+   "17": {
+    "count": 15,
+    "percent": 0.05
+   }
+  },
+  "lootBattleItems": {
+   "1": {
+    "count": 19006,
+    "percent": 64.03
+   },
+   "2": {
+    "count": 17994,
+    "percent": 60.62
+   },
+   "3": {
+    "count": 17153,
+    "percent": 57.78
+   },
+   "4": {
+    "count": 16597,
+    "percent": 55.91
+   },
+   "5": {
+    "count": 15572,
+    "percent": 52.46
+   },
+   "6": {
+    "count": 14952,
+    "percent": 50.37
+   },
+   "7": {
+    "count": 13880,
+    "percent": 46.76
+   },
+   "8": {
+    "count": 12855,
+    "percent": 43.3
+   },
+   "9": {
+    "count": 11699,
+    "percent": 39.41
+   },
+   "10": {
+    "count": 10580,
+    "percent": 35.64
+   },
+   "11": {
+    "count": 9537,
+    "percent": 32.13
+   },
+   "12": {
+    "count": 8058,
+    "percent": 27.15
+   },
+   "13": {
+    "count": 6088,
+    "percent": 20.51
+   },
+   "14": {
+    "count": 3402,
+    "percent": 11.46
+   },
+   "15": {
+    "count": 976,
+    "percent": 3.29
+   },
+   "16": {
+    "count": 82,
+    "percent": 0.28
+   },
+   "17": {
+    "count": 10,
+    "percent": 0.03
+   }
+  },
+  "resist": {
+   "1": {
+    "count": 11629,
+    "percent": 39.17
+   },
+   "2": {
+    "count": 11366,
+    "percent": 38.29
+   },
+   "3": {
+    "count": 11035,
+    "percent": 37.17
+   },
+   "4": {
+    "count": 10560,
+    "percent": 35.57
+   },
+   "5": {
+    "count": 9899,
+    "percent": 33.35
+   },
+   "6": {
+    "count": 9026,
+    "percent": 30.41
+   },
+   "7": {
+    "count": 7818,
+    "percent": 26.34
+   },
+   "8": {
+    "count": 6535,
+    "percent": 22.01
+   },
+   "9": {
+    "count": 5182,
+    "percent": 17.46
+   },
+   "10": {
+    "count": 3715,
+    "percent": 12.51
+   },
+   "11": {
+    "count": 2487,
+    "percent": 8.38
+   },
+   "12": {
+    "count": 1441,
+    "percent": 4.85
+   },
+   "13": {
+    "count": 759,
+    "percent": 2.56
+   },
+   "14": {
+    "count": 296,
+    "percent": 1
+   },
+   "15": {
+    "count": 87,
+    "percent": 0.29
+   },
+   "16": {
+    "count": 16,
+    "percent": 0.05
+   },
+   "17": {
+    "count": 2,
+    "percent": 0.01
+   }
+  },
+  "careForEmployee": {
+   "1": {
+    "count": 15948,
+    "percent": 53.72
+   },
+   "2": {
+    "count": 14972,
+    "percent": 50.44
+   },
+   "3": {
+    "count": 14266,
+    "percent": 48.06
+   },
+   "4": {
+    "count": 13756,
+    "percent": 46.34
+   },
+   "5": {
+    "count": 12754,
+    "percent": 42.96
+   },
+   "6": {
+    "count": 11837,
+    "percent": 39.88
+   },
+   "7": {
+    "count": 9667,
+    "percent": 32.57
+   },
+   "8": {
+    "count": 7988,
+    "percent": 26.91
+   }
+  },
+  "collectMapLoot": {
+   "1": {
+    "count": 11318,
+    "percent": 38.13
+   },
+   "2": {
+    "count": 10976,
+    "percent": 36.97
+   },
+   "3": {
+    "count": 10551,
+    "percent": 35.54
+   },
+   "4": {
+    "count": 10094,
+    "percent": 34
+   },
+   "5": {
+    "count": 9507,
+    "percent": 32.03
+   },
+   "6": {
+    "count": 8832,
+    "percent": 29.75
+   },
+   "7": {
+    "count": 8007,
+    "percent": 26.97
+   },
+   "8": {
+    "count": 7082,
+    "percent": 23.86
+   },
+   "9": {
+    "count": 5799,
+    "percent": 19.54
+   },
+   "10": {
+    "count": 4000,
+    "percent": 13.47
+   },
+   "11": {
+    "count": 222,
+    "percent": 0.75
+   }
+  },
+  "employeeProduction": {
+   "1": {
+    "count": 11265,
+    "percent": 37.95
+   },
+   "2": {
+    "count": 10329,
+    "percent": 34.8
+   },
+   "3": {
+    "count": 9462,
+    "percent": 31.87
+   },
+   "4": {
+    "count": 8663,
+    "percent": 29.18
+   },
+   "5": {
+    "count": 7930,
+    "percent": 26.71
+   },
+   "6": {
+    "count": 6911,
+    "percent": 23.28
+   },
+   "7": {
+    "count": 5242,
+    "percent": 17.66
+   },
+   "8": {
+    "count": 2937,
+    "percent": 9.89
+   },
+   "9": {
+    "count": 927,
+    "percent": 3.12
+   },
+   "10": {
+    "count": 44,
+    "percent": 0.15
+   }
+  },
+  "loot": {
+   "1": {
+    "count": 14175,
+    "percent": 47.75
+   },
+   "2": {
+    "count": 13192,
+    "percent": 44.44
+   },
+   "3": {
+    "count": 12119,
+    "percent": 40.83
+   },
+   "4": {
+    "count": 11102,
+    "percent": 37.4
+   },
+   "5": {
+    "count": 10243,
+    "percent": 34.51
+   },
+   "6": {
+    "count": 9546,
+    "percent": 32.16
+   },
+   "7": {
+    "count": 8895,
+    "percent": 29.96
+   },
+   "8": {
+    "count": 8171,
+    "percent": 27.53
+   },
+   "9": {
+    "count": 7289,
+    "percent": 24.55
+   },
+   "10": {
+    "count": 6020,
+    "percent": 20.28
+   },
+   "11": {
+    "count": 4505,
+    "percent": 15.18
+   },
+   "12": {
+    "count": 2742,
+    "percent": 9.24
+   },
+   "13": {
+    "count": 1029,
+    "percent": 3.47
+   },
+   "14": {
+    "count": 188,
+    "percent": 0.63
+   },
+   "15": {
+    "count": 22,
+    "percent": 0.07
+   }
+  }
+ }
+}

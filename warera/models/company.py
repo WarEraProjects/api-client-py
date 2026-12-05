@@ -20,7 +20,7 @@ class CompanyActiveUpgradeLevels(WareraModel):
 class Company(WareraModel):
     name: str | None = None
     owner_id: str | None = Field(
-        default=None, validation_alias=AliasChoices("owner", "ownerId", "owner_id")
+        default=None, validation_alias=AliasChoices("user", "owner", "ownerId", "owner_id")
     )
     country_id: str | None = Field(
         default=None, validation_alias=AliasChoices("country", "countryId", "country_id")
@@ -45,6 +45,7 @@ class Company(WareraModel):
     moved_up_at: str | None = None
     region: str | None = None
     user: str | None = None
+    free_moves: int | None = None
     worker_count: int | None = None
     workers: list[Any] | None = None
     created_at: str | None = None

@@ -1,0 +1,7 @@
+{
+ "procedure": "country.getStrategicResourceBonuses",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c"
+ },
+ "response": null
+}

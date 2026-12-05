@@ -1,0 +1,13 @@
+{
+ "procedure": "country.getUnrestData",
+ "input": {
+  "countryId": "6813b6d546e731854c7ac85c"
+ },
+ "response": {
+  "bar": 60,
+  "barMax": 940,
+  "lastContributionAt": "2026-12-01T05:03:29.083Z",
+  "isFull": false,
+  "isOnRevolutionCooldown": false
+ }
+}

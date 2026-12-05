@@ -1,0 +1,105 @@
+{
+ "procedure": "mercenaryContractAuction.getPaginatedAuctions",
+ "input": {
+  "limit": 3,
+  "status": "won"
+ },
+ "response": {
+  "items": [
+   {
+    "_id": "6b1393fb5292656c5fb2b86e",
+    "country": "6813b6d546e731854c7ac845",
+    "createdBy": "69cbfb2870c44f98fc1cbdc5",
+    "battle": "6b137e996fb909c72ed8d3d6",
+    "forCountry": "6813b6d546e731854c7ac845",
+    "forCountrySide": "defender",
+    "minimumDamage": 1000000,
+    "budget": 50,
+    "initialPerK": 0.05,
+    "duration": 5,
+    "professionalsOnly": false,
+    "expiresAt": "2026-12-05T04:37:59.968Z",
+    "currentPerK": 0.05,
+    "currentPayout": 50,
+    "bids": [
+     {
+      "mu": "6ab78d1c6a37ed184d1ce5d0",
+      "user": "6aa576532cff7c084719cdcc",
+      "perK": 0.05,
+      "payout": 50,
+      "bidAt": "2026-12-05T04:33:14.874Z"
+     }
+    ],
+    "status": "won",
+    "createdAt": "2026-12-05T04:32:59.972Z",
+    "updatedAt": "2026-12-05T04:38:03.462Z",
+    "__v": 0,
+    "currentWinner": "6ab78d1c6a37ed184d1ce5d0",
+    "currentWinnerUser": "6aa576532cff7c084719cdcc"
+   },
+   {
+    "_id": "6b13927052cf467838515774",
+    "country": "6813b6d546e731854c7ac8cb",
+    "createdBy": "698cfe47d760b7d4947b6478",
+    "battle": "6b137e996fb909c72ed8d3d6",
+    "forCountry": "6813b6d546e731854c7ac8cb",
+    "forCountrySide": "attacker",
+    "minimumDamage": 5000000,
+    "budget": 500,
+    "initialPerK": 0.1,
+    "duration": 5,
+    "professionalsOnly": true,
+    "expiresAt": "2026-12-05T04:31:24.376Z",
+    "currentPerK": 0.1,
+    "currentPayout": 500,
+    "bids": [
+     {
+      "mu": "69a9544fff763221e163af0f",
+      "user": "698bc8f6305278d08566c68f",
+      "perK": 0.1,
+      "payout": 500,
+      "bidAt": "2026-12-05T04:26:46.749Z"
+     }
+    ],
+    "status": "won",
+    "createdAt": "2026-12-05T04:26:24.379Z",
+    "updatedAt": "2026-12-05T04:31:32.775Z",
+    "__v": 0,
+    "currentWinner": "69a9544fff763221e163af0f",
+    "currentWinnerUser": "698bc8f6305278d08566c68f"
+   },
+   {
+    "_id": "6b138fb8856dd8011fa9e502",
+    "country": "6813b6d546e731854c7ac845",
+    "createdBy": "6a5c1e58e6be3b582b0baf3e",
+    "battle": "6b137e996fb909c72ed8d3d6",
+    "forCountry": "6813b6d546e731854c7ac845",
+    "forCountrySide": "defender",
+    "minimumDamage": 30000000,
+    "budget": 2400,
+    "initialPerK": 0.08,
+    "duration": 5,
+    "professionalsOnly": true,
+    "expiresAt": "2026-12-05T04:19:48.552Z",
+    "currentPerK": 0.08,
+    "currentPayout": 2400,
+    "bids": [
+     {
+      "mu": "69929aa4ffd582efd98f64b3",
+      "user": "69b6b949221ca19684c52131",
+      "perK": 0.08,
+      "payout": 2400,
+      "bidAt": "2026-12-05T04:14:59.461Z"
+     }
+    ],
+    "status": "won",
+    "createdAt": "2026-12-05T04:14:48.554Z",
+    "updatedAt": "2026-12-05T04:20:03.623Z",
+    "__v": 0,
+    "currentWinner": "69929aa4ffd582efd98f64b3",
+    "currentWinnerUser": "69b6b949221ca19684c52131"
+   }
+  ],
+  "nextCursor": "v2.W3sidCI6ImRhdGUiLCJ2IjoiMjAyNi0xMi0wNVQwNDoxNDo0OC41NTRaIn0seyJ0Ijoic3RyIiwidiI6IjZiMTM4ZmI4ODU2ZGQ4MDExZmE5ZTUwMiJ9XQ"
+ }
+}

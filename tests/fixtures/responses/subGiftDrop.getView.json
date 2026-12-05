@@ -1,0 +1,26 @@
+{
+ "procedure": "subGiftDrop.getView",
+ "input": {
+  "dropId": "6b1301330ded92ece3dd4841"
+ },
+ "response": {
+  "dropId": "6b1301330ded92ece3dd4841",
+  "dropperUserId": "69cae5371b83ff37e7ad3d0d",
+  "articleId": "6b130142d1648658a763ff90",
+  "prize": "supporterPlan",
+  "count": 5,
+  "gems": 3000,
+  "durationHours": 24,
+  "isDraft": false,
+  "endsAt": "2026-12-05T18:07:07.506Z",
+  "entrantsCount": 47,
+  "recentEntrantIds": [
+   "6941821ab7ede1a3c23eee5f",
+   "69998e88cd99f15f0b6add3c",
+   "69fd25d0a8388150cb77ab3f"
+  ],
+  "isDrawn": false,
+  "winnerUserIds": [],
+  "hasJoined": false
+ }
+}

@@ -18,6 +18,7 @@ class War(WareraModel):
     """War model."""
 
     attacker: WarSide | None = None
+    last_battle_opened_at: str | None = None
     defender: WarSide | None = None
     battles: list[Any] | None = None
     is_active: bool | None = Field(default=None, alias="isActive")
